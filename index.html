@@ -952,7 +952,7 @@ html.beamer .blist li{font-size:21px}
     <div class="tile c-12 agenda">
       <div class="tile-h"><h2>Ablauf der 45 Minuten</h2><span class="live" id="live" aria-live="polite"><i aria-hidden="true"></i><span id="livetxt">Mo, 14.12., ab 14:15 Uhr</span></span></div>
       <div class="bar" id="bar"></div>
-      <div class="ticks" aria-hidden="true"><span>14:15</span><span>14:30</span><span>14:45</span><span>15:00</span></div>
+      <div class="ticks" aria-hidden="true"><span>14:15</span><span>14:25</span><span>14:35</span><span>14:45</span><span>14:55</span></div>
       <p class="note" style="margin-top:12px">Zeiten ungefähr. Ein Klick auf einen Block springt zum Thema.</p>
     </div>
 
@@ -1485,7 +1485,7 @@ const toast=$("toast");let tt;
 const say=(t,icon="check")=>{toast.innerHTML=ic(icon)+esc(t);toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)};
 
 /* Ablauf (Block „Anwenden“ springt zur Eintragliste „Wer macht was?“) */
-const agenda=[["Ankommen & Überblick",5,"#top","#3d6a8c"],["Office-Plugins",10,"#plugins","#1d5f8c"],["Skills & Projekte",10,"#skills","#2b7aa8"],["Anwenden",15,"#praxis","#ff6b4a"],["Austausch",5,"#vergleich","#4f6b82"]];
+const agenda=[["Ankommen & Überblick",5,"#top","#3d6a8c"],["Office-Add-ins",5,"#plugins","#1d5f8c"],["Skills & Projekte",5,"#skills","#2b7aa8"],["Anwenden →",15,"#praxis","#ff6b4a"],["Austausch",5,"#vergleich","#4f6b82"],["Ausblick",5,"#nrw","#2f4a63"]];
 /* Vergleichstabelle */
 const heads=["Thema","Claude","ChatGPT","Gemini"];
 const rows=[["Office-Plugin","Ja, „Claude for Microsoft 365“ für Word, Excel, PowerPoint","Ja, ein Add-in für Word, Excel, PowerPoint","-Nein, Gemini steckt in Google Docs, Tabellen, Präsentationen"],["Kosten Plugin","-Nur bezahltes Abo","+Auch kostenlos, mit Grenzen","-Google AI Pro oder Workspace"],["Gespeicherte Anleitungen","Skills, auch kostenlos","-Eigene GPTs, enden am 11.12.2026","Gems, auch kostenlos"],["Arbeitsbereiche","Projekte","Projekte","Notebooks"],["Sprachmodus","Sprachmodus, Modell wählbar","+Voice, am natürlichsten, unterbrechbar","+Gemini Live, mit Kamera und Bildschirm"],["Konto für Schüler*innen","Claude-Konto","ChatGPT-Konto","-Google-Konto, in Deutschland ab 16"],["Besonderheit","+Zusammenhang über alle Office-Programme","+Weit verbreitet, viele kennen es","+Gemini Notebook mit genauen Quellen"]];
