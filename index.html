@@ -677,6 +677,9 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 .bnote>.icon{flex:none;width:17px;height:17px;margin-top:2px}
 .btip{margin-top:18px;max-width:880px}
 .btip>.icon{color:var(--brand-fg)}
+.btip>div{flex:1;min-width:0}
+.callout .pbox-t{color:var(--code-ink)}
+.btip .copy{flex:none}
 .sec h2[tabindex]:focus{outline:none}
 #bstate.err{color:var(--err);font-weight:600}
 html.beamer .blist li{font-size:21px}
@@ -1127,6 +1130,10 @@ html.beamer .blist li{font-size:21px}
   </div>
   <p class="note bnote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Bitte nur den Namen oder das Kürzel eintragen, z. B. MUTA. Die Liste sehen alle, die diese Seite öffnen. Eigene Einträge löschst du mit dem ×. <span id="bstate"></span></span></p>
   <div class="callout info btip"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Tipp für den Unterricht</h3><p>Mit Schüler*innen bleibt so eine Liste datenschutzkonform, wenn sie nur ihre Initialen eintragen: Anfangsbuchstabe des Vornamens, Punkt, Anfangsbuchstabe des Nachnamens, Punkt, z. B. <b>R. M.</b></p></div></div>
+  <div class="callout info btip" id="ki-test"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><h3>Tipp: Lass die KI ihr Material testen</h3><p>Ist das Material fertig, lass die KI es selbst bearbeiten wie ein*e Schüler*in. So fallen unklare Arbeitsaufträge, fehlende Infos und Fehler in der Lösung fast immer auf. Danach reicht: „Setz deine Verbesserungen um.“</p>
+    <div class="pbox inline"><p class="pbox-t">Teste das Arbeitsblatt. Was fällt dir auf?</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+    <div class="pbox inline"><p class="pbox-t">Bearbeite die Aufgaben als schwache*r Schüler*in der Zielgruppe. Wo kommst du nicht weiter?</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+  </div></div>
 </div></section>
 
 <!-- ============ Webanwendung ============ -->
