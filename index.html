@@ -339,7 +339,6 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .copy.is-done{background:#1d7a46;border-color:#1d7a46;color:#fff}
 .pbox.inline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px;margin:10px 0 0}
 .pbox.inline .pbox-t{padding:6px 0;font-size:15px}
-#computeruse .pbox.inline .pbox-t{flex:1;min-width:0}#computeruse .pbox.inline .copy{flex:none}
 .mp-view{margin-top:12px}
 .mp-view>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--link);list-style:none;display:inline-flex;align-items:center;gap:6px}
 .mp-view>summary::-webkit-details-marker{display:none}
@@ -1018,47 +1017,34 @@ html.beamer .blist li{font-size:21px}
 
 <!-- ============ Computer use ============ -->
 <section id="computeruse" class="sec" aria-labelledby="h-cu"><div class="wrap">
-  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg></div><div class="eyebrow">Werkzeug · Computer use</div><h2 id="h-cu">Computer use: Wenn es kein Add-in gibt</h2><p class="lead">Für OneNote gibt es kein Claude-Add-in. Mit Computer use bedient Claude die OneNote-App auf deinem Rechner wie ein Mensch: Es schaut auf den Bildschirm, klickt und tippt. Viele Bildungsgänge am JDBK arbeiten mit OneNote, deshalb ist das hier unser Beispiel.</p></div>
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg></div><div class="eyebrow">Werkzeug · Computer use</div><h2 id="h-cu">Computer use: Wenn es kein Add-in gibt</h2><p class="lead">Für OneNote gibt es kein KI-Add-in. Mit Computer use bedient die KI Programme auf deinem Rechner selbst: Sie schaut auf den Bildschirm, klickt und tippt.</p></div>
   <div class="grid">
-    <article class="card c-4"><div class="card-head"><h3>Add-in</h3><span class="tag ok">Schnell und genau</span></div><p>Word, Excel, PowerPoint und Outlook. Claude arbeitet direkt in der geöffneten Datei. <b>OneNote ist nicht dabei.</b></p></article>
-    <article class="card c-4"><div class="card-head"><h3>Claude in Chrome</h3><span class="tag">Webseiten</span></div><p>Eine Browser-Erweiterung: Claude klickt sich durch Webseiten, mit deinen Anmeldungen. Klappt auch bei OneNote im Browser, aber dort lassen sich Seiten nicht in ein anderes Notizbuch kopieren.</p></article>
-    <article class="card c-4"><div class="card-head"><h3>Computer use</h3><span class="tag">Programme</span></div><p>Für alles ohne Add-in, zum Beispiel die OneNote-App am Mac oder unter Windows. Der langsamste Weg, aber der, der fast überall geht.</p></article>
-  </div>
-
-  <div class="grid mt" style="margin-top:clamp(20px,3vw,32px)">
-    <article class="card c-7"><h3>Beispiel aus der Praxis: Vorlagen in „Mein Notizbuch“ kopieren</h3>
-      <p>Acht Vorlagen-Seiten (Kann-Liste, Seitenlayout, Eselsbrücke, Begriffsbox …) lagen im Kursnotizbuch eines Bildungsgangs und sollten in das eigene Notizbuch. Im Browser bietet OneNote dafür nur Abschnitte <b>desselben</b> Notizbuchs an. Also hat Claude die OneNote-App übernommen:</p>
-      <ol class="steps"><li>Kursnotizbuch in der App geöffnet, Abschnitt „Vorlagen“ gewählt</li><li>Alle acht Seiten markiert (erste Seite anklicken, letzte mit Umschalt-Taste)</li><li>Rechtsklick → „Seite kopieren nach …“ → Mein Notizbuch › Vorlagen</li><li>Ergebnis im Ziel-Notizbuch geprüft. Die Originale bleiben unverändert.</li></ol>
-      <p class="note" style="margin-top:12px">Dauer: wenige Minuten, du kannst nebenbei weiterarbeiten. Nur für das Markieren mehrerer Seiten hat Claude kurz den ganzen Bildschirm übernommen. Das musstest du vorher bestätigen.</p>
-      <div class="pbox inline" style="margin-top:16px"><p class="pbox-t">Kopiere in der OneNote-App alle Seiten aus dem Abschnitt „Vorlagen“ im Notizbuch „[Name des Kursnotizbuchs]“ in „Mein Notizbuch“, Abschnitt „Vorlagen“.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+    <article class="card c-8">
+      <div class="tabhead"><span class="tablabel">Deine KI:</span><div class="tabs" role="tablist" aria-label="KI wählen: Computer use" data-ki>
+        <button type="button" role="tab" id="ct-claude" aria-controls="cp-claude" aria-selected="true" tabindex="0" data-k="claude">Claude</button>
+        <button type="button" role="tab" id="ct-chatgpt" aria-controls="cp-chatgpt" aria-selected="false" tabindex="-1" data-k="chatgpt">ChatGPT</button>
+        <button type="button" role="tab" id="ct-gemini" aria-controls="cp-gemini" aria-selected="false" tabindex="-1" data-k="gemini">Gemini</button>
+      </div></div>
+      <div role="tabpanel" id="cp-claude" aria-labelledby="ct-claude" tabindex="0" class="kipanel">
+        <div class="kp-a"><span class="logo"><img src="logo-claude.png" width="402" height="96" alt="Claude"></span><h3>Computer use</h3><span class="tag">Pro / Max</span>
+          <p class="say good"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bedient die OneNote-App am Mac und unter Windows. Fragt vor jedem Programm, ob es das bedienen darf.</span></p></div>
+        <ol class="steps"><li>Claude-Desktop-App installieren</li><li>Einstellungen → „Computer use“ einschalten</li><li>Aufgabe schreiben, OneNote freigeben</li></ol>
+      </div>
+      <div role="tabpanel" id="cp-chatgpt" aria-labelledby="ct-chatgpt" tabindex="0" class="kipanel" hidden>
+        <div class="kp-a"><span class="logo"><img src="logo-chatgpt.png" width="311" height="96" alt="ChatGPT"></span><h3>Computer Use in ChatGPT Work</h3><span class="tag">Bezahltes Abo</span>
+          <p class="say good"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Seit Juli 2026 in der ChatGPT-Desktop-App für Mac und Windows, je nach Region. Fragt ebenfalls vor jedem Programm.</span></p></div>
+        <ol class="steps"><li>ChatGPT-Desktop-App öffnen, „Work“ wählen</li><li>Plugins → „Computer Use“ installieren</li><li>Einstellungen → Computer use: OneNote freigeben</li></ol>
+      </div>
+      <div role="tabpanel" id="cp-gemini" aria-labelledby="ct-gemini" tabindex="0" class="kipanel" hidden>
+        <div class="kp-a"><span class="logo"><img src="logo-gemini.png" width="224" height="61" alt="Gemini"></span><h3>Kein Computer use</h3><span class="tag">Nur Browser</span>
+          <p class="say bad"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Gemini bedient keine Programme auf dem Rechner. „Auto Browse“ in Chrome arbeitet nur auf Webseiten und ist in Deutschland noch nicht verfügbar.</span></p></div>
+      </div>
     </article>
-    <article class="card c-5"><h3>So schaltest du es ein</h3>
-      <ol class="steps"><li>Claude-Desktop-App installieren (Mac oder Windows)</li><li>Einstellungen → „Computer use“ einschalten</li><li>Aufgabe in den Chat schreiben, z. B. mit dem Prompt links</li><li>Claude fragt, welche Programme es bedienen darf. Nur das nötige freigeben, hier: OneNote</li></ol>
-      <ul class="checks minus" style="margin-top:14px"><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Nur in bezahlten Einzel-Abos von Claude (Pro, Max), nicht im kostenlosen Konto, Funktion noch in der Testphase</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Rechner muss wach sein, die Claude-App geöffnet</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Langsamer als ein Add-in. Für Word, Excel und PowerPoint lieber das <a href="#plugins">Add-in</a> nehmen</span></li></ul>
-    </article>
+    <article class="card c-4"><h3>Beispiel OneNote</h3><p>Viele Bildungsgänge am JDBK arbeiten mit OneNote. Im Browser kopiert OneNote Seiten nur innerhalb desselben Notizbuchs. Claude hat deshalb die OneNote-App bedient und acht Vorlagen-Seiten aus einem Kursnotizbuch in „Mein Notizbuch“ kopiert, in wenigen Minuten.</p><p class="note" style="margin-top:10px">Gut für: Abschnitte anlegen, Vorlagen verteilen, aufräumen. Langsamer als ein Add-in.</p></article>
   </div>
-
-  <h3 class="sub">Weitere Ideen für OneNote</h3>
-  <p class="subp">Alles Aufgaben ohne Schülerdaten. Genau dafür ist Computer use gut geeignet.</p>
-  <div class="grid">
-    <article class="card c-4"><h3>Notizbuch einrichten</h3><p>Abschnitte für ein neues Schuljahr oder Lernfeld anlegen, benennen und sortieren.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Lege in „Mein Notizbuch“ in der OneNote-App die Abschnitte LF 1 bis LF 6 an.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
-    <article class="card c-4"><h3>Vorlagen weitergeben</h3><p>Fertige Arbeitsseiten aus „Mein Notizbuch“ in die Inhaltsbibliothek eines Kursnotizbuchs kopieren.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Kopiere die Seite „Kannliste“ aus „Mein Notizbuch“ in die Inhaltsbibliothek von „[Kursnotizbuch]“.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
-    <article class="card c-4"><h3>Aufräumen</h3><p>Leere oder doppelte Seiten finden und dir als Liste zeigen. Löschen machst du selbst.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Zeig mir in „Mein Notizbuch“ alle leeren oder doppelten Seiten. Lösche nichts.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
-  </div>
-
-  <div class="callout" style="margin-top:clamp(28px,4vw,48px)"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz: Hier wird es heikel</h3>
-    <p>Bei Computer use schickt Claude laufend <b>Bildschirmfotos</b> an Anthropic, bei Claude in Chrome den <b>Inhalt der Webseiten</b>. Claude sieht dabei alles, was im freigegebenen Programm steht, nicht nur das, was für die Aufgabe nötig ist.</p>
-    <ul class="checks minus" style="margin-top:12px">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>OneNote zeigt mehr als gedacht:</b> Ist die App freigegeben, sieht Claude alle Notizbücher. Beim Beispiel oben standen im Kopieren-Dialog die Abschnitte eines anderen Kursnotizbuchs, mit den Namen von Schüler*innen. Kursnotizbücher enthalten Arbeiten und Namen der Klasse, also personenbezogene Daten.</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Privates Abo, kein Schulvertrag:</b> Computer use gibt es nur in privaten Abos. Für Schülerdaten fehlt damit die Grundlage (Auftragsverarbeitung über die Schule). Ob und wofür die Nutzung erlaubt ist, klärt die*der Datenschutzbeauftragte der Schule.</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Claude in Chrome nutzt deine Anmeldungen:</b> Teams, OneNote, Mail und SharePoint der Schule sind damit erreichbar. Webseiten können außerdem versteckte Anweisungen an die KI enthalten.</span></li>
-    </ul>
-    <ul class="checks" style="margin-top:12px">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nur für Aufgaben <b>ohne Schülerdaten</b>: Vorlagen, eigenes Material, Ordnung im eigenen Notizbuch</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Vorher Fenster und Tabs mit Schülerdaten, Noten oder Gutachten schließen</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nur die Programme freigeben, die Claude wirklich braucht, und zuschauen, wenn es den Bildschirm übernimmt</span></li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In den Claude-Einstellungen unter Datenschutz prüfen, ob deine Chats zum Training genutzt werden dürfen, und das bei Bedarf ausschalten</span></li>
-    </ul>
+  <div class="callout" style="margin-top:clamp(20px,3vw,32px)"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz: Hier wird es heikel</h3>
+    <p>Die KI schickt laufend Bildschirmfotos an den Anbieter und sieht alles im freigegebenen Programm. Ein freigegebenes OneNote zeigt <b>alle</b> Notizbücher, auch Kursnotizbücher mit Namen und Arbeiten von Schüler*innen. Computer use gibt es nur in privaten Abos, ohne Vertrag über die Schule. Für Schülerdaten fehlt damit die Grundlage.</p>
+    <p style="margin-top:8px"><b>Also:</b> nur Aufgaben ohne Schülerdaten, Fenster mit Schülerdaten vorher schließen, nur die nötigen Programme freigeben. Im Zweifel die*den Datenschutzbeauftragte*n fragen.</p>
   </div></div>
 </div></section>
 
