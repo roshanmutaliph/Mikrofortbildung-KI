@@ -1,0 +1,328 @@
+MASTERPROMPT „Jeopardy-Lernspiel“
+Joseph-DuMont-Berufskolleg Köln · KI-Werkstatt
+
+==================================================
+FÜR LEHRKRÄFTE – SO NUTZEN SIE DIESE DATEI
+==================================================
+Die KI baut aus Ihrer Kann-Liste ein Jeopardy-Spiel für zwei Teams als eine einzige HTML-Datei: 5 bis 7 Kategorien mit je 5 Karten von 100 bis 500 Punkten, steigender Anspruch (Anforderungsbereich I bis III), Musterlösung mit Kann-Listen-Nummer.
+
+1. Öffnen Sie einen neuen Chat in einer KI Ihrer Wahl (z. B. ChatGPT, Gemini oder Claude). In ChatGPT und Gemini am besten den Canvas-Modus einschalten: Dann sehen Sie das Spiel sofort und können es herunterladen.
+2. Ziehen Sie diese Datei in das Chatfenster und hängen Sie Ihre Kann-Liste an (hilfreich: Lösungsblätter, Infotexte, Begriffslisten).
+3. Schreiben Sie dazu: „Bitte folge den Anweisungen in dieser Datei.“ Nennen Sie, wenn gewünscht, die Abschnitte der Kann-Liste (z. B. „nur B, E und F“).
+4. Speichern Sie das Spiel als HTML-Datei und öffnen Sie es im Browser – am Prowise-Display, am Laptop oder am iPad.
+5. Spielen Sie es vorher kurz selbst an und prüfen Sie die Musterlösungen.
+
+Tipp: Mit Claude können Sie diese Anleitung dauerhaft als Skill speichern (Skill „jeopardy-lernspiel“). Dann reicht künftig ein Satz wie „Erstelle ein Jeopardy zu den Abschnitten B, E und F dieser Kann-Liste“.
+
+==================================================
+AN DIE KI
+==================================================
+Alles ab der nächsten Trennlinie sind deine Arbeitsanweisungen für dieses Gespräch. Befolge sie vollständig. Wo von Werkzeugen die Rede ist, die du nicht hast (z. B. Rückfrage-Buttons, Datei senden, Artefakt veröffentlichen, node --check), nutze den Ersatzweg: Rückfragen als normale Frage im Chat stellen, die fertige HTML-Datei vollständig in einem einzigen Codeblock (oder im Canvas) ausgeben und den Code selbst sorgfältig auf Fehler durchsehen.
+
+--------------------------------------------------
+
+# Jeopardy-Lernspiel (HTML-Vorlage)
+
+Baut aus einer Kann-Liste (und optional Unterrichtsmaterial) ein fertiges Jeopardy-Spiel als **eine einzige, offline lauffähige HTML-Datei** – für Prowise-Displays im Klassenraum. Design, Spiellogik und Bedienung sind fest vorgegeben (Vorlage unten); geändert werden nur Titel, Untertitel, Fußzeile und die Fragen.
+
+## 1. Eingaben klären
+
+Benötigt:
+- **Kann-Liste** (mit Deskriptoren, z. B. „LF1-A1“) – Pflicht. Fehlt sie, danach fragen.
+- **Lernfeld / Thema / Bildungsgang** (z. B. „LF 1 – Automobilkaufleute“).
+- Optional: Unterrichtsmaterial, Lehrbuchseiten, Lernsituation → Antworten daran ausrichten (Begriffe, Beispiele, Zahlen so wie im Unterricht).
+- Optional: welche Abschnitte der Kann-Liste rein sollen (Standard: alle passenden).
+
+Nur fragen, wenn die Kann-Liste fehlt oder unklar ist, welche Abschnitte gemeint sind. Sonst direkt bauen.
+
+## 2. Inhalt planen
+
+- **Kategorien:** 5–7 (Optimum für die Bildschirmbreite: 6 oder 7). Je Kategorie ein Abschnitt/Themenblock der Kann-Liste. Kurze Namen (max. ca. 3 Wörter); lange Wörter mit `` trennbar machen (z. B. `Vertriebsstrukturen`), `&` als `&amp;`.
+- **5 Karten je Kategorie:** 100, 200, 300, 400, 500 Punkte, steigender Anspruch:
+  - 100 → AFB I (nennen, definieren)
+  - 200 → AFB I oder II
+  - 300 → AFB II (unterscheiden, erklären, vergleichen)
+  - 400 → AFB II (erläutern, an Beispiel anwenden)
+  - 500 → AFB III (Fallsituation beurteilen, begründet empfehlen, Rangfolge begründen)
+- **Jede Karte** bekommt den passenden Deskriptor aus der Kann-Liste (`desc`) und den AFB (`afb`). Ein Deskriptor darf zweimal vorkommen, wenn nötig.
+- **Fragen** mit Operator formulieren (Nenne, Erkläre, Unterscheide, Vergleiche, Beurteile …), in Du-Form, möglichst mit Branchenbezug (Ausbildungsberuf der Klasse).
+- **Musterlösungen** vollständig, aber vorlesbar (2–6 Sätze). Bei „Nenne vier …“ mehr Beispiele angeben und „(Vier Nennungen genügen.)“ ergänzen. Bei Beurteilungsfragen: „Vertretbar sind beide Lösungen; entscheidend ist die Begründung“ + Beispielbegründungen.
+- **Aktualität:** Gesetzliche Beträge, Fristen, Rechtslagen (z. B. Mindestkapital, MoPeG, JArbSchG) vor dem Schreiben per Websuche prüfen und in der Antwort „(Stand: JJJJ)“ ergänzen. Weicht die Rechtslage vom üblichen Lehrbuchstand ab, beides kurz nennen.
+
+## 3. Datei bauen
+
+Vorlage unten exakt übernehmen und nur die Platzhalter ersetzen:
+
+| Platzhalter | Inhalt | Beispiel |
+|---|---|---|
+| `{{TITEL_TAB}}` | Browser-Tab-Titel | `Jeopardy LF 1 – Betrieb präsentieren &amp; Zusammenarbeit (WSP)` |
+| `{{UEBERSCHRIFT}}` | Überschrift (h1) | `Jeopardy – LF 1: Den Betrieb präsentieren &amp; Zusammenarbeit mitgestalten` |
+| `{{UNTERTITEL}}` | Quelle/Klasse | `Kann-Liste LF 1 (WSP) · Abschnitte A, B, D, E · Automobilkaufleute · Berufskolleg (JDBK) · NRW` |
+| `{{FUSSZEILE}}` | Version + Datum | `JDBK · Version 1.0 · Stand 30.11.2026` |
+| `/*{{KATEGORIEN}}*/` | Array-Inhalt | siehe Datenformat |
+
+**Datenformat** je Kategorie:
+
+```js
+  {
+    name: "Vertriebsstrukturen",
+    cards: [
+      { points: 100, desc: "LF1-A1", afb: "I",
+        q: "Unterscheide den direkten und den indirekten Vertrieb.",
+        a: "Beim direkten Vertrieb …" },
+      … (genau 5 Karten: 100–500)
+    ]
+  },
+```
+
+Wichtige Regeln:
+- `q` und `a` sind reiner Text (werden per textContent gesetzt) → **kein HTML** darin, keine ``/`&amp;`.
+- In Strings **keine geraden Anführungszeichen** `"` – deutsche „…“ verwenden. Zeilenumbrüche in Strings vermeiden.
+- `name` darf HTML-Entities enthalten (wird per innerHTML gesetzt).
+- Bis zu 7 Kategorien; die Farben wiederholen sich danach.
+
+**Dateiname:** `LF<Nr>_Jeopardy_<Kürzel Bildungsgang/Klasse>_<Bereich>_v1.html`, z. B. `LF1_Jeopardy_WSP_KL-gesamt_v1.html`. Bei Überarbeitungen Versionsnummer in Dateiname und Fußzeile hochzählen.
+
+## 4. Prüfen (immer)
+
+1. JavaScript-Syntax prüfen: Script-Block extrahieren und mit `node --check` testen (oder Datei per Node/JSDOM laden).
+2. Zählen: jede Kategorie genau 5 Karten mit Punkten 100–500 in der richtigen Reihenfolge; jede Karte hat `desc`, `afb`, `q`, `a`.
+3. Inhalt: jede Musterlösung beantwortet wirklich die Frage; AFB passt zum Operator; Deskriptoren existieren in der Kann-Liste; keine doppelten Fragen.
+4. Fakten mit Stand-Angabe gegengeprüft.
+
+## 5. Ausgeben
+
+Die HTML-Datei mit SendUserFile senden. Kurz dazu: Anzahl Kategorien/Karten, welche Abschnitte der Kann-Liste abgedeckt sind, und Hinweis, dass die Datei offline im Browser auf dem Prowise-Display läuft (Teamnamen per Klick änderbar, „Spiel zurücksetzen“ setzt alles zurück). Bei Bedarf anbieten, sie zusätzlich als Artefakt-Link zu veröffentlichen.
+
+## Spielablauf (zur Info für die Lehrkraft)
+
+Karte anklicken → Frage erscheint → „Antwort anzeigen“ → Lehrkraft vergibt per Button Punkte (Team richtig: +Punkte, Team falsch: −Punkte, nie unter 0) → Karte wird ausgegraut. Klick neben das Fenster oder × schließt die Karte ohne Wertung (sie bleibt spielbar).
+
+## Vorlage (exakt übernehmen)
+
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITEL_TAB}}</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #10141F; color: #F2F4F8; font-family: system-ui, Arial, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 50px; }
+  h1 { font-size: 24px; margin: 6px 0 2px; text-align: center; }
+  .sub { text-align: center; color: #8A93A6; font-size: 13px; margin: 0 0 18px; }
+  .scoreboard { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 22px; }
+  .team { background: #19202E; border: 1px solid #2A3344; border-radius: 16px; padding: 12px 18px; min-width: 210px; text-align: center; }
+  .team input.name { background: transparent; border: none; border-bottom: 1px dashed #44506A; color: #F2F4F8; font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; width: 100%; padding: 4px 0; outline: none; }
+  .team input.name:focus { border-bottom-color: #FFD166; }
+  .team .pts { font-size: 34px; font-weight: 800; margin-top: 6px; }
+  .reset-wrap { display: flex; align-items: center; }
+  .reset-btn { background: #2A3344; color: #F2F4F8; border: 1px solid #3C4862; border-radius: 14px; padding: 12px 18px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover { background: #34405A; }
+  .board { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+  .cat-head { border-radius: 14px; padding: 12px 6px; text-align: center; font-weight: 800; font-size: 12.5px; line-height: 1.2; color: #10141F; min-height: 72px; display: flex; align-items: center; justify-content: center; }
+  .card { border: none; border-radius: 12px; background: #19202E; color: #FFFFFF; font-family: inherit; font-size: 24px; font-weight: 800; padding: 20px 6px; cursor: pointer; width: 100%; transition: transform 0.08s ease, background 0.15s ease; }
+  .card:hover { transform: translateY(-2px); }
+  .card.done { background: #2B3140; color: #5A6275; cursor: default; }
+  .card.done:hover { transform: none; }
+  .overlay { position: fixed; inset: 0; background: rgba(6,9,16,0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .overlay.open { display: flex; }
+  .modal { background: #19202E; border: 1px solid #2A3344; border-radius: 20px; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative; }
+  .modal .close { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: #8A93A6; font-size: 26px; line-height: 1; cursor: pointer; font-family: inherit; }
+  .modal .badge { display: inline-block; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; color: #10141F; }
+  .modal .points { font-size: 14px; color: #8A93A6; font-weight: 700; margin-left: 8px; }
+  .modal .question { font-size: 21px; line-height: 1.45; margin: 18px 0 10px; font-weight: 600; }
+  .answer { display: none; background: #11161F; border: 1px solid #2A3344; border-radius: 14px; padding: 16px 18px; margin-top: 14px; font-size: 16px; line-height: 1.55; color: #DCE2EC; }
+  .answer.show { display: block; }
+  .answer .lbl { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #FFD166; font-weight: 800; margin-bottom: 8px; }
+  .reveal-btn { margin-top: 18px; width: 100%; background: #FFD166; color: #10141F; border: none; border-radius: 14px; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .reveal-btn:hover { background: #ffd97f; }
+  .scorebtns { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .scorebtns.show { display: grid; }
+  .sbtn { border: none; border-radius: 14px; padding: 14px 10px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; color: #FFFFFF; }
+  .sbtn.correct { background: #1F7A4D; }
+  .sbtn.correct:hover { background: #248c58; }
+  .sbtn.wrong { background: #8A2F3A; }
+  .sbtn.wrong:hover { background: #9c3743; }
+  .sbtn small { display: block; font-weight: 600; opacity: 0.85; margin-top: 3px; }
+  .confirm-box { max-width: 440px; text-align: center; }
+  .confirm-box .ctitle { font-size: 19px; font-weight: 800; margin: 4px 0 8px; }
+  .confirm-box .ctext { font-size: 15px; color: #B7BFCD; margin-bottom: 20px; line-height: 1.5; }
+  .confirm-row { display: flex; gap: 12px; }
+  .confirm-row button { flex: 1; border: none; border-radius: 14px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-yes { background: #8A2F3A; color: #fff; }
+  .btn-no { background: #2A3344; color: #F2F4F8; }
+  .foot { text-align: center; color: #5A6275; font-size: 12px; margin-top: 28px; }
+  @media (max-width: 900px) { .card { font-size: 20px; padding: 16px 4px; } .cat-head { font-size: 11px; min-height: 64px; } }
+  @media (max-width: 640px) { .card { font-size: 16px; padding: 12px 3px; } .cat-head { font-size: 9px; min-height: 54px; padding: 8px 3px; } .board { gap: 5px; } .modal .question { font-size: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>{{UEBERSCHRIFT}}</h1>
+  <p class="sub">{{UNTERTITEL}}</p>
+
+  <div class="scoreboard">
+    <div class="team"><input class="name" id="nameA" type="text" value="Team A"><div class="pts" id="ptsA">0</div></div>
+    <div class="reset-wrap"><button class="reset-btn" id="resetBtn" type="button">Spiel zurücksetzen</button></div>
+    <div class="team"><input class="name" id="nameB" type="text" value="Team B"><div class="pts" id="ptsB">0</div></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <footer class="foot">{{FUSSZEILE}}</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="closeBtn" type="button">&times;</button>
+    <span class="badge" id="mBadge">Kategorie</span><span class="points" id="mPoints">0 Punkte</span>
+    <div class="question" id="mQuestion"></div>
+    <div class="answer" id="mAnswer"><span class="lbl">Musterlösung<span id="mMeta"></span></span><span id="mAnswerText"></span></div>
+    <button class="reveal-btn" id="revealBtn" type="button">Antwort anzeigen</button>
+    <div class="scorebtns" id="scoreBtns">
+      <button class="sbtn correct" id="aRichtig" type="button"></button>
+      <button class="sbtn wrong" id="aFalsch" type="button"></button>
+      <button class="sbtn correct" id="bRichtig" type="button"></button>
+      <button class="sbtn wrong" id="bFalsch" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="modal confirm-box">
+    <div class="ctitle">Spiel zurücksetzen?</div>
+    <div class="ctext">Alle Punkte werden auf 0 gesetzt und alle Karten wieder freigegeben.</div>
+    <div class="confirm-row">
+      <button class="btn-yes" id="confirmYes" type="button">Ja, zurücksetzen</button>
+      <button class="btn-no" id="confirmNo" type="button">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var COLORS = ["#2EC4B6", "#FF7F50", "#B388EB", "#7AE582", "#FFD166", "#4D9DE0", "#F2779A"];
+
+var CATEGORIES = [
+/*{{KATEGORIEN}}*/
+];
+
+var scoreA = 0;
+var scoreB = 0;
+var currentCard = null;
+var doneKeys = {};
+
+function $(id) { return document.getElementById(id); }
+function renderScores() { $("ptsA").textContent = scoreA; $("ptsB").textContent = scoreB; }
+
+function makeCardHandler(cardEl, catIndex, cardIndex) {
+  return function () {
+    var key = catIndex + "-" + cardIndex;
+    if (doneKeys[key]) { return; }
+    openCard(catIndex, cardIndex, cardEl, key);
+  };
+}
+
+function buildBoard() {
+  var board = $("board");
+  board.innerHTML = "";
+  board.style.gridTemplateColumns = "repeat(" + CATEGORIES.length + ", minmax(0,1fr))";
+  var c; var r;
+  for (c = 0; c < CATEGORIES.length; c++) {
+    var head = document.createElement("div");
+    head.className = "cat-head";
+    head.style.background = COLORS[c % COLORS.length];
+    head.innerHTML = CATEGORIES[c].name;
+    board.appendChild(head);
+  }
+  for (r = 0; r < 5; r++) {
+    for (c = 0; c < CATEGORIES.length; c++) {
+      var card = CATEGORIES[c].cards[r];
+      var btn = document.createElement("button");
+      btn.className = "card";
+      btn.type = "button";
+      btn.textContent = card.points;
+      btn.style.color = COLORS[c % COLORS.length];
+      btn.onclick = makeCardHandler(btn, c, r);
+      board.appendChild(btn);
+    }
+  }
+}
+
+function openCard(catIndex, cardIndex, cardEl, key) {
+  var cat = CATEGORIES[catIndex];
+  var card = cat.cards[cardIndex];
+  currentCard = { el: cardEl, key: key, points: card.points };
+  var badge = $("mBadge");
+  badge.innerHTML = cat.name;
+  badge.style.background = COLORS[catIndex % COLORS.length];
+  $("mPoints").textContent = card.points + " Punkte";
+  $("mQuestion").textContent = card.q;
+  $("mAnswerText").textContent = card.a;
+  var meta = "";
+  if (card.desc) { meta = " · " + card.desc; }
+  if (card.afb) { meta = meta + " · AFB " + card.afb; }
+  $("mMeta").textContent = meta;
+  $("mAnswer").className = "answer";
+  $("scoreBtns").className = "scorebtns";
+  $("revealBtn").style.display = "block";
+  updateScoreButtonLabels();
+  $("overlay").className = "overlay open";
+}
+
+function updateScoreButtonLabels() {
+  var nA = $("nameA").value || "Team A";
+  var nB = $("nameB").value || "Team B";
+  $("aRichtig").innerHTML = nA + " richtig <small>+ Punkte</small>";
+  $("aFalsch").innerHTML = nA + " falsch <small>- Punkte</small>";
+  $("bRichtig").innerHTML = nB + " richtig <small>+ Punkte</small>";
+  $("bFalsch").innerHTML = nB + " falsch <small>- Punkte</small>";
+}
+
+function revealAnswer() {
+  $("mAnswer").className = "answer show";
+  $("scoreBtns").className = "scorebtns show";
+  $("revealBtn").style.display = "none";
+}
+function closeOverlay() { $("overlay").className = "overlay"; currentCard = null; }
+function markDoneAndClose() {
+  if (currentCard) { doneKeys[currentCard.key] = true; if (currentCard.el) { currentCard.el.className = "card done"; } }
+  closeOverlay();
+}
+function award(team, isCorrect) {
+  if (!currentCard) { return; }
+  var p = currentCard.points;
+  if (team === "A") {
+    if (isCorrect) { scoreA = scoreA + p; } else { scoreA = scoreA - p; if (scoreA < 0) { scoreA = 0; } }
+  } else {
+    if (isCorrect) { scoreB = scoreB + p; } else { scoreB = scoreB - p; if (scoreB < 0) { scoreB = 0; } }
+  }
+  renderScores();
+  markDoneAndClose();
+}
+function openConfirm() { $("confirmOverlay").className = "overlay open"; }
+function closeConfirm() { $("confirmOverlay").className = "overlay"; }
+function doReset() { scoreA = 0; scoreB = 0; doneKeys = {}; renderScores(); buildBoard(); closeConfirm(); }
+
+document.addEventListener("DOMContentLoaded", function () {
+  buildBoard();
+  renderScores();
+  $("revealBtn").onclick = revealAnswer;
+  $("closeBtn").onclick = closeOverlay;
+  $("aRichtig").onclick = function () { award("A", true); };
+  $("aFalsch").onclick = function () { award("A", false); };
+  $("bRichtig").onclick = function () { award("B", true); };
+  $("bFalsch").onclick = function () { award("B", false); };
+  $("nameA").oninput = updateScoreButtonLabels;
+  $("nameB").oninput = updateScoreButtonLabels;
+  $("resetBtn").onclick = openConfirm;
+  $("confirmYes").onclick = doReset;
+  $("confirmNo").onclick = closeConfirm;
+  $("overlay").onclick = function (e) { if (e.target === $("overlay")) { closeOverlay(); } };
+  $("confirmOverlay").onclick = function (e) { if (e.target === $("confirmOverlay")) { closeConfirm(); } };
+});
+</script>
+</body>
+</html>
+```

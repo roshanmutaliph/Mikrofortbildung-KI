@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schiffe versenken LF1</title>
+<style>
+/* VOICE: lauter, fröhlicher Klassenraum-Wettkampf auf dem Prowise-Display
+   IDEA: ein Seekarten-Spieltisch – Rasterkarte links, Kommandobrücke rechts
+   PICTURE: das Spielfeld selbst, groß, mit Wellen, Splash-Ringen und Treffer-Feuer
+   COLOUR and TYPE: Meer-Türkis + Sandweiß, Signalrot für Treffer; Arial Black + Systemschrift (keine externen Schriften, Datenschutz)
+   LAYOUT: Feld links (quadratisch, max. Höhe), Punkte/Bereiche/Steuerung rechts; unter 900px gestapelt */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f3f4,#071c22);--panel:light-dark(#ffffff,#0f2b33);--ink:light-dark(#0b2a33,#e6f3f5);--mute:light-dark(#4d6a72,#9dbcc3);
+--sea:light-dark(#0f7089,#0b4f61);--sea2:light-dark(#138aa6,#0f6378);--line:light-dark(#cfe3e7,#1d4450);
+--hit:#ef4b3c;--sunk:#38474d;--gold:#f2b632;--ok:#1f9d57;--bad:#d8392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(2vw,14px) 6px}
+.top h1{font-size:clamp(24px,2.6vw,36px)}
+.top .sub{color:var(--mute);font-size:15px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(300px,1fr);gap:clamp(14px,2vw,28px);padding:6px max(2vw,14px) 20px;align-items:start}
+.boardbox{background:var(--sea);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgb(0 40 50/.25);position:relative;
+background-image:repeating-radial-gradient(circle at 20% 120%,transparent 0 22px,rgb(255 255 255/.05) 22px 24px)}
+.board{display:grid;gap:4px;width:min(calc(100vh - 120px),58vw);aspect-ratio:1}
+.lab{display:grid;place-items:center;color:#d8f1f6;font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(13px,1.4vw,20px)}
+.cell{position:relative;border-radius:8px;min-height:0;padding:0;background:var(--sea2);border:1px solid rgb(255 255 255/.12);transition:transform .12s}
+.aim .cell:not(.done):hover{transform:scale(1.06);background:#2bb0cf;box-shadow:0 0 0 3px var(--gold)}
+.aim .cell:not(.done){animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{background:#1b9dbb}}
+.cell.miss::after{content:"";position:absolute;inset:30%;border-radius:50%;border:3px solid #e6fbff;opacity:.85}
+.cell.hit{background:#7a2a22}
+.cell.hit::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,#ffe08a 0 22%,var(--hit) 23% 60%,transparent 62%)}
+.cell.sunk{background:var(--sunk)}
+.cell.sunk::after{content:"";position:absolute;inset:22% 10%;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;background:linear-gradient(#7f9298,#4b5c62);box-shadow:inset 0 3px 0 rgb(255 255 255/.25)}
+.cell.sunk::before{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 3px var(--hit);z-index:1}
+.cell.reveal{background:#4f6a72}
+.toast{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(40px,6vw,84px);color:#fff;
+text-shadow:0 4px 0 rgb(0 0 0/.35);pointer-events:none;opacity:0;white-space:nowrap}
+.toast.show{animation:pop 1.4s ease-out}
+@keyframes pop{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.1}70%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:20px;margin-bottom:10px}
+.turn{font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.2}
+.turn small{display:block;font-size:16px;font-weight:400;color:var(--mute);margin-top:4px}
+.teams{display:grid;gap:8px}
+.team{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:2px solid transparent}
+.team.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.team .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.team b{font-size:20px;white-space:nowrap}
+.team .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.area{background:var(--sea);color:#fff;text-align:left;display:grid;gap:2px;padding:10px 12px}
+.area b{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:22px}
+.area span{font-size:14px;line-height:1.2;opacity:.9;hyphens:auto;overflow-wrap:anywhere}
+.area:not(:disabled):hover{background:var(--sea2)}
+.fleet{display:flex;flex-wrap:wrap;gap:10px}
+.ship{display:flex;gap:3px;padding:4px;border-radius:8px}
+.ship i{width:18px;height:14px;border-radius:4px;background:var(--sea)}
+.ship.down i{background:var(--hit)}
+.ship.down{outline:2px dashed var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgb(3 20 26/.72);display:none;place-items:center;padding:16px;z-index:10}
+.modal.open{display:grid}
+.sheet{background:var(--panel);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,40px);width:min(1100px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgb(0 0 0/.4)}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:17px;margin-bottom:14px}
+.tag{background:var(--sea);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700}
+.who{font-weight:700;color:var(--c)}
+.qtext{font-size:clamp(26px,3vw,40px);line-height:1.2;font-weight:700;margin:6px 0 22px;text-wrap:balance}
+.sol{white-space:pre-line;font-size:clamp(19px,1.9vw,26px);line-height:1.35;background:color-mix(in srgb,var(--ok) 12%,transparent);border-left:6px solid var(--ok);border-radius:10px;padding:14px 18px;margin-bottom:20px}
+.btn-sol{background:var(--gold);color:#2a1d00;font-weight:700}
+.btn-ok{background:var(--ok);color:#fff;font-weight:700;font-size:22px;padding-inline:28px}
+.btn-bad{background:var(--bad);color:#fff;font-weight:700;font-size:22px;padding-inline:28px}
+.btn-main{background:var(--hit);color:#fff;font-weight:700;font-size:20px;padding-inline:26px}
+.steal{background:color-mix(in srgb,var(--gold) 25%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.setup{display:grid;gap:18px}
+.setup h2{font-size:clamp(28px,3vw,42px)}
+.field{display:grid;gap:6px}
+.field>span{font-weight:700}
+input[type=text],select{font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;cursor:pointer}
+.chip input{width:22px;height:22px}
+.rank{display:grid;gap:10px;margin:18px 0}
+.rank div{display:flex;justify-content:space-between;gap:12px;font-size:26px;font-weight:700;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,transparent);border-left:8px solid var(--c)}
+.note{color:var(--mute);font-size:15px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.board{width:min(92vw,620px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Schiffe versenken: LF 1</h1><div class="sub">Kann-Liste B, E, F, G, H · Joseph-DuMont-Berufskolleg</div></div>
+  <div class="row"><button class="ghost" id="undo">Rückgängig</button><button class="ghost" id="end">Spiel beenden</button><button class="ghost" id="newg">Neues Spiel</button></div>
+</header>
+<main class="wrap">
+  <section class="boardbox"><div class="board" id="board"></div><div class="toast" id="toast"></div></section>
+  <aside class="side">
+    <div class="card"><div class="turn" id="turn"></div></div>
+    <div class="card"><h2>Punkte</h2><div class="teams" id="teams"></div><p class="note">Treffer = 1 Punkt · Schiff versenkt = +2 Bonus</p></div>
+    <div class="card"><h2>Bereich wählen</h2><div class="areas" id="areas"></div></div>
+    <div class="card"><h2>Flotte</h2><div class="fleet" id="fleet"></div></div>
+  </aside>
+</main>
+
+<div class="modal" id="qm"><div class="sheet">
+  <div class="qhead"><span><span class="tag" id="qtag"></span> <span id="qnum"></span></span><span>Es antwortet: <span class="who" id="qwho"></span></span></div>
+  <div class="steal" id="qsteal" hidden></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="sol" id="qsol" hidden></div>
+  <div class="row"><button class="btn-sol" id="bsol">Lösung zeigen</button><span style="flex:1"></span><button class="btn-bad" id="bbad">Falsch</button><button class="btn-ok" id="bok">Richtig – Feuer frei!</button></div>
+</div></div>
+
+<div class="modal" id="sm"><div class="sheet setup">
+  <h2>Neues Spiel</h2>
+  <label class="field"><span>Anzahl Teams</span><select id="sn"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <div class="field"><span>Teamnamen</span><div class="names" id="snames"></div></div>
+  <div class="field"><span>Kann-Listen-Bereiche</span><div class="chips" id="sareas"></div></div>
+  <label class="field"><span>Spielfeld</span><select id="ssize"><option value="8" selected>8 × 8 – Flotte 4, 3, 3, 2, 2 (ca. 30–40 Min.)</option><option value="10">10 × 10 – Flotte 5, 4, 3, 3, 2, 2 (ca. 45–60 Min.)</option></select></label>
+  <label class="chip"><input type="checkbox" id="ssteal" checked> Klau-Chance: Bei falscher Antwort darf das nächste Team dieselbe Frage beantworten (nur solange die Lösung nicht gezeigt wurde).</label>
+  <div class="row"><button class="btn-main" id="sgo">Spiel starten</button></div>
+  <p class="note">Ablauf: Team wählt einen Bereich → Frage beantworten → bei „Richtig“ ein Feld auf der Karte antippen. Die Schiffe sind zufällig versteckt – auch schwächere Teams können einen Glückstreffer landen.</p>
+</div></div>
+
+<div class="modal" id="om"><div class="sheet">
+  <h2 style="font-size:clamp(32px,4vw,52px)">Spielende</h2>
+  <div class="rank" id="rank"></div>
+  <div class="row"><button class="btn-main" id="oagain">Neues Spiel</button><button class="ghost" id="oclose">Feld ansehen</button></div>
+</div></div>
+
+<script>
+{
+const AREAS={B:"Berufsausbildung",E:"Grundlagen des Wirtschaftens",F:"Unternehmensformen",G:"Kaufmann, HR & Firma",H:"Vollmachten"};
+const COLORS=["#e8453c","#1f7ae0","#2e9e5b","#8a4fd1"];
+const Q=[
+// B Berufsausbildung
+["B","Was versteht man unter dem „dualen Ausbildungssystem“?","Ausbildung an zwei Lernorten:\n• Ausbildungsbetrieb (Praxis)\n• Berufsschule (Theorie)"],
+["B","Was ist der Unterschied zwischen Ausbildungsrahmenplan und Rahmenlehrplan?","Ausbildungsrahmenplan: sachliche und zeitliche Gliederung der Ausbildung im Betrieb.\nRahmenlehrplan: Inhalte (Lernfelder) für die Berufsschule."],
+["B","Was beschreibt das Ausbildungsberufsbild?","Die Fertigkeiten, Kenntnisse und Fähigkeiten, die mindestens Gegenstand der Ausbildung sind (Teil der Ausbildungsordnung)."],
+["B","Nenne vier Inhalte, die in einem Ausbildungsvertrag stehen müssen.","z. B. Art und Ziel der Ausbildung, Beginn und Dauer, Dauer der Probezeit, Höhe der Vergütung, tägliche Ausbildungszeit, Urlaub, Kündigungsvoraussetzungen, Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte."],
+["B","Wie lange darf die Probezeit in der Ausbildung dauern?","Mindestens 1 Monat, höchstens 4 Monate."],
+["B","Wie kann ein Ausbildungsverhältnis während der Probezeit gekündigt werden?","Jederzeit, ohne Kündigungsfrist und ohne Angabe von Gründen – aber schriftlich."],
+["B","Wann darf ein Azubi nach der Probezeit kündigen?","Mit einer Frist von 4 Wochen, wenn er die Ausbildung aufgibt oder einen anderen Beruf erlernen will.\nFristlos (beide Seiten) aus wichtigem Grund.\nImmer schriftlich."],
+["B","Wann endet ein Ausbildungsverhältnis regulär?","Mit Ablauf der Ausbildungszeit bzw. schon vorher mit dem Bestehen der Abschlussprüfung (Bekanntgabe des Ergebnisses)."],
+["B","Nenne drei Pflichten des Auszubildenden.","z. B. Lernpflicht, Berufsschulpflicht, Weisungen befolgen, Ausbildungsnachweis führen, Schweigepflicht, Betriebsordnung einhalten, sorgfältiger Umgang mit Arbeitsmitteln."],
+["B","Nenne drei Pflichten des Ausbildenden (Betrieb).","z. B. Ausbildungspflicht, Vergütung zahlen, Freistellung für Berufsschule und Prüfungen, Ausbildungsmittel kostenlos stellen, nur ausbildungsbezogene Aufgaben übertragen, Zeugnis ausstellen."],
+["B","Wer ist dein Ansprechpartner, wenn es Probleme mit dem Ausbildungsbetrieb gibt?","Die Ausbildungsberaterin / der Ausbildungsberater der zuständigen Kammer (IHK).\nIm Betrieb auch: JAV bzw. Betriebsrat."],
+["B","JArbSchG: Wie lange dürfen Jugendliche höchstens pro Tag und pro Woche arbeiten?","8 Stunden pro Tag, 40 Stunden pro Woche (5-Tage-Woche)."],
+["B","JArbSchG: Welche Ruhepausen stehen Jugendlichen zu?","Mehr als 4,5 bis 6 Stunden Arbeit: 30 Minuten.\nMehr als 6 Stunden: 60 Minuten."],
+["B","JArbSchG: Wie wird ein Berufsschultag mit mehr als fünf Unterrichtsstunden (je 45 Min.) angerechnet?","Einmal pro Woche mit 8 Stunden Arbeitszeit – danach darf der Jugendliche nicht mehr im Betrieb beschäftigt werden."],
+["B","JArbSchG: Wie viele Urlaubstage bekommt ein Jugendlicher, der zu Beginn des Jahres noch nicht 18 ist?","Mindestens 25 Werktage.\n(noch nicht 17: 27 Werktage, noch nicht 16: 30 Werktage)"],
+["B","Wie kommt man vom Brutto- zum Nettogehalt? Nenne zwei Abzüge.","Netto = Brutto minus Steuern (Lohnsteuer, ggf. Kirchensteuer/Soli) und Sozialversicherungsbeiträge (Renten-, Kranken-, Pflege-, Arbeitslosenversicherung)."],
+["B","Nenne drei Weiterbildungsmöglichkeiten nach der Ausbildung.","z. B. Geprüfter Automobilverkäufer, Geprüfter Serviceberater, Handels- oder Wirtschaftsfachwirt, Bilanzbuchhalter, Studium der Automobilwirtschaft, Betriebsassistent im Handwerk."],
+// E Grundlagen des Wirtschaftens
+["E","Nenne die fünf Akteure einer Volkswirtschaft.","Private Haushalte, Unternehmen, Staat, Banken (Kreditinstitute), Ausland."],
+["E","Was ist der Unterschied zwischen freien Gütern und Wirtschaftsgütern? Nenne je ein Beispiel.","Freie Güter: unbegrenzt vorhanden, kostenlos (z. B. Luft, Sonnenlicht).\nWirtschaftsgüter: knapp, haben einen Preis (z. B. Auto, Benzin)."],
+["E","Konsumgut oder Produktionsgut? a) Hebebühne in der Werkstatt  b) privater Pkw","a) Produktionsgut\nb) Konsumgut (Gebrauchsgut)"],
+["E","Erkläre den Unterschied zwischen Gebrauchs- und Verbrauchsgütern mit je einem Beispiel.","Gebrauchsgüter werden mehrfach genutzt (z. B. Auto).\nVerbrauchsgüter werden beim Gebrauch verbraucht (z. B. Benzin)."],
+["E","Was sind Komplementärgüter, was sind Substitutionsgüter?","Komplementärgüter ergänzen sich (Auto + Reifen).\nSubstitutionsgüter ersetzen sich (Butter / Margarine, Bus / Bahn)."],
+["E","Erkläre das Minimalprinzip an einem Beispiel.","Ein festes Ziel mit möglichst geringem Mitteleinsatz erreichen.\nBsp.: Ein bestimmtes Auto zum niedrigsten Preis kaufen."],
+["E","Erkläre das Maximalprinzip an einem Beispiel.","Mit festen Mitteln einen möglichst großen Erfolg erreichen.\nBsp.: Mit 20.000 € das bestmöglich ausgestattete Auto kaufen."],
+["E","Was besagt das Extremumprinzip (Kosten-Nutzen-Prinzip)?","Weder Ziel noch Mittel sind festgelegt: Aufwand und Ertrag sollen in einem möglichst günstigen Verhältnis stehen."],
+["E","Was versteht man unter der Knappheit der Güter – und welche Folge hat sie?","Die Bedürfnisse sind unbegrenzt, die Güter begrenzt.\nFolge: Man muss wirtschaften (ökonomisches Prinzip), Güter haben Preise, man muss entscheiden und verzichten."],
+["E","Ordne den Wirtschaftssektoren zu: Eisenerzabbau – Montage im Autowerk – Verkauf im Autohaus.","Eisenerzabbau: primärer Sektor (Urproduktion)\nMontage: sekundärer Sektor (Weiterverarbeitung)\nAutohaus: tertiärer Sektor (Dienstleistung/Handel)"],
+["E","Grenze Bedürfnis, Bedarf und Nachfrage voneinander ab.","Bedürfnis: Gefühl eines Mangels.\nBedarf: Bedürfnis, das mit Kaufkraft gedeckt ist.\nNachfrage: Bedarf, der am Markt tatsächlich geäußert wird (Kauf)."],
+["E","Was ist ein Modell und wofür nutzt man es?","Ein vereinfachtes Abbild der Wirklichkeit. Es macht komplizierte Zusammenhänge überschaubar und verständlich."],
+["E","Welche Akteure und welche Ströme gibt es im einfachen Wirtschaftskreislauf?","Private Haushalte und Unternehmen.\nGüterströme: Arbeit (Faktorleistungen) → Unternehmen; Konsumgüter → Haushalte.\nGeldströme: Einkommen → Haushalte; Konsumausgaben → Unternehmen."],
+["E","Nenne die drei volkswirtschaftlichen Produktionsfaktoren.","Arbeit, Boden, Kapital."],
+// F Unternehmensformen
+["F","Ordne zu – Personen- oder Kapitalgesellschaft: OHG, KG, GmbH & Co. KG, GmbH, AG.","Personengesellschaften: OHG, KG, GmbH & Co. KG\nKapitalgesellschaften: GmbH, AG\n(e. K. = Einzelunternehmen)"],
+["F","Wie haften die Gesellschafter einer OHG?","Unbeschränkt (auch mit Privatvermögen), unmittelbar (direkt) und solidarisch (jeder für alle Schulden)."],
+["F","Worin unterscheiden sich Komplementär und Kommanditist in der KG?","Komplementär: haftet unbeschränkt, führt die Geschäfte und vertritt.\nKommanditist: haftet nur mit seiner Einlage, keine Geschäftsführung (nur Widerspruch bei außergewöhnlichen Geschäften)."],
+["F","Wie hoch ist das Mindest-Stammkapital einer GmbH?","25.000 € (bei Gründung mindestens 12.500 € einzahlen)."],
+["F","Wie hoch ist das Mindest-Grundkapital einer AG?","50.000 €."],
+["F","Wie viele Personen braucht man mindestens für eine GmbH – und wie viele für eine OHG?","GmbH: 1 Person reicht.\nOHG: mindestens 2 Personen."],
+["F","Nenne die drei Organe der AG und je eine Aufgabe.","Vorstand: führt die Geschäfte, vertritt nach außen.\nAufsichtsrat: überwacht den Vorstand, wählt ihn.\nHauptversammlung: entscheidet über Gewinnverwendung und Satzungsänderungen."],
+["F","Wer ist bei der GmbH & Co. KG Komplementär – und was bewirkt das?","Eine GmbH. Sie haftet „unbeschränkt“, aber nur mit ihrem Gesellschaftsvermögen → keine natürliche Person haftet mit Privatvermögen."],
+["F","Wie wird der Gewinn der OHG seit 2024 (MoPeG) verteilt, wenn nichts vereinbart ist?","Nach den vereinbarten Beteiligungsverhältnissen; fehlen diese, nach dem Verhältnis der Einlagen; sonst nach Köpfen.\nDie alte Regel „4 % + Rest nach Köpfen“ gilt nicht mehr."],
+["F","OHG: A bringt 200.000 €, B 100.000 € ein. Gewinn: 90.000 €. Verteilung nach Einlagen – wer bekommt wie viel?","Verhältnis 2 : 1\nA: 60.000 €\nB: 30.000 €"],
+["F","GmbH: 50.000 € Gewinn werden ausgeschüttet. Frau X hält 60 % der Geschäftsanteile. Wie viel erhält sie?","Gewinnverteilung nach Geschäftsanteilen: 60 % von 50.000 € = 30.000 €."],
+["F","Ein Kommanditist hat 50.000 € eingelegt. Die KG geht insolvent. Wie viel kann er höchstens verlieren?","50.000 € – er haftet nur mit seiner Einlage, nicht mit dem Privatvermögen."],
+["F","Ein Kfz-Meister will allein eine kleine Werkstatt eröffnen und alles selbst entscheiden. Welche Rechtsform passt? Nenne einen Nachteil.","e. K.: alleinige Entscheidung, voller Gewinn, kein Mindestkapital.\nNachteil: volle Haftung mit dem Privatvermögen."],
+["F","Zwei Freundinnen gründen ein Autohaus. Ein Onkel gibt Geld, will aber nicht mitarbeiten und nicht privat haften. Welche Rechtsform?","KG – die Freundinnen als Komplementärinnen, der Onkel als Kommanditist."],
+["F","Ein großes Unternehmen braucht sehr viel Kapital von vielen Anlegern. Welche Rechtsform eignet sich?","AG – Kapital über Aktien von vielen Aktionären, Aktien leicht übertragbar (Börse)."],
+// G Kaufmann, HR & Firma
+["G","Was ist das Handelsregister und wo wird es geführt?","Ein öffentliches Verzeichnis aller Kaufleute eines Bezirks. Es wird elektronisch beim Amtsgericht geführt; jeder darf Einsicht nehmen."],
+["G","Welche Unternehmen stehen in Abteilung A, welche in Abteilung B des Handelsregisters?","Abteilung A: e. K., OHG, KG, GmbH & Co. KG\nAbteilung B: GmbH, AG"],
+["G","Was ist der Unterschied zwischen deklaratorischer und konstitutiver Wirkung?","Deklaratorisch = rechtsbezeugend: Die Eintragung macht nur bekannt, was rechtlich schon gilt.\nKonstitutiv = rechtsbegründend: Erst die Eintragung erzeugt die Rechtswirkung."],
+["G","Wirkt die Eintragung einer GmbH ins Handelsregister deklaratorisch oder konstitutiv?","Konstitutiv – die GmbH entsteht als juristische Person erst mit der Eintragung."],
+["G","Wer ist „Kaufmann nach HGB“?","Wer ein Handelsgewerbe betreibt – also ein Gewerbe, das nach Art und Umfang einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb erfordert. Für ihn gilt das HGB."],
+["G","Unterscheide Ist-, Kann- und Formkaufmann.","Istkaufmann: ist Kaufmann wegen seines kaufmännisch eingerichteten Geschäftsbetriebs.\nKannkaufmann: Kleingewerbe, wird erst durch freiwillige Eintragung Kaufmann.\nFormkaufmann: Kaufmann durch die Rechtsform (GmbH, AG)."],
+["G","Ein Autohaus mit 40 Mitarbeitern und 15 Mio. € Umsatz ist (noch) nicht eingetragen. Ist es Kaufmann?","Ja – Istkaufmann. Die Eintragung ist Pflicht, wirkt aber nur deklaratorisch."],
+["G","Ein kleiner Kiosk lässt sich freiwillig ins Handelsregister eintragen. Welche Kaufmannsart – und wie wirkt die Eintragung?","Kannkaufmann – die Eintragung wirkt konstitutiv."],
+["G","Nenne drei Kriterien für einen „in kaufmännischer Weise eingerichteten Geschäftsbetrieb“.","z. B. Höhe des Umsatzes, Zahl der Mitarbeiter, Vermögen und Forderungen, Anzahl und Größe der Geschäftsräume, Vielfalt des Angebots.\nDie Kriterien sind nicht starr festgelegt."],
+["G","Meister Karl hat ein Kleingewerbe. Nenne je einen Vor- und Nachteil einer Eintragung ins Handelsregister.","Vorteile: mehr Ansehen und Kreditwürdigkeit, darf eine Firma führen, kann Prokura erteilen.\nNachteile: Buchführungs- und Bilanzierungspflicht nach HGB, Kosten, strengere HGB-Regeln."],
+["G","Was versteht man unter der „Firma“?","Den Namen des Kaufmanns, unter dem er seine Geschäfte betreibt, unterschreibt, klagt und verklagt werden kann.\nFirma = Firmenkern + Rechtsformzusatz."],
+["G","Welche Firmenart? a) Müller e. K.  b) Autoteile GmbH  c) Velox KG  d) Autohaus Müller OHG","a) Personenfirma\nb) Sachfirma\nc) Fantasiefirma\nd) Gemischte Firma"],
+["G","Herr Pietsch ist Einzelunternehmer, nennt sein Geschäft aber „Pietsch AG“. Welcher Firmengrundsatz wird verletzt?","Firmenwahrheit und -klarheit – die Firma muss den tatsächlichen Verhältnissen entsprechen."],
+["G","Im selben Ort will sich ein zweites „Autohaus Schmitz e. K.“ eintragen lassen. Welcher Firmengrundsatz steht dagegen?","Firmenausschließlichkeit – zwei gleiche Firmen am selben Ort / im selben Register sind nicht erlaubt."],
+["G","Die Tochter übernimmt die „Schreinerei Weber e. K.“ und behält den Namen. Welcher Firmengrundsatz erlaubt das?","Firmenbeständigkeit – bei Inhaberwechsel darf die Firma fortgeführt werden."],
+["G","Nenne die Firmengrundsätze.","Firmenwahrheit und -klarheit, Firmenausschließlichkeit, Firmenbeständigkeit, Firmenöffentlichkeit, Firmeneinheit."],
+// H Vollmachten
+["H","Was versteht man allgemein unter einer Vollmacht?","Eine durch Rechtsgeschäft erteilte Vertretungsmacht – die Erlaubnis, im Namen eines anderen zu handeln."],
+["H","Nenne die drei Arten der Prokura.","Einzelprokura, Gesamtprokura, Filialprokura."],
+["H","Was bedeutet Gesamtprokura?","Der Prokurist darf nur zusammen mit einem weiteren Prokuristen oder Geschäftsführer handeln (mindestens zwei Unterschriften)."],
+["H","Nenne die vier Arten der Handlungsvollmacht.","Allgemeine Handlungsvollmacht, Artvollmacht, Einzelvollmacht, Gesamthandlungsvollmacht."],
+["H","Was ist eine Artvollmacht? Nenne ein Beispiel.","Berechtigt dauerhaft zu einer bestimmten Art wiederkehrender Geschäfte – z. B. Kassierer, Verkäuferin, Einkäufer."],
+["H","Wer darf Prokura erteilen und wie muss sie erteilt werden?","Nur ein Kaufmann (Inhaber bzw. gesetzlicher Vertreter), ausdrücklich. Sie wird ins Handelsregister eingetragen (deklaratorisch)."],
+["H","Wie unterschreibt ein Prokurist – und wie ein Handlungsbevollmächtigter?","Prokurist: ppa.\nHandlungsbevollmächtigter: i. V. (bei Art-/Einzelvollmacht oft i. A.)"],
+["H","Nenne drei Dinge, die ein Prokurist NICHT darf.","z. B. Bilanz und Steuererklärung unterschreiben, Insolvenz anmelden, Prokura erteilen, Gesellschafter aufnehmen, das Geschäft verkaufen oder auflösen.\nGrundstücke verkaufen/belasten nur mit besonderer Befugnis."],
+["H","Darf ein Prokurist ein Grundstück kaufen? Darf er eins verkaufen?","Kaufen: ja.\nVerkaufen oder belasten: nur mit besonderer Befugnis."],
+["H","Was darf ein allgemeiner Handlungsbevollmächtigter ohne besondere Befugnis NICHT?","Grundstücke kaufen, verkaufen oder belasten, Darlehen aufnehmen, Wechselverbindlichkeiten eingehen, Prozesse führen – und alles, was auch ein Prokurist nicht darf."],
+["H","Was ist der Hauptunterschied zwischen Prokura und Handlungsvollmacht?","Prokura: alle Geschäfte, die irgendein Handelsgewerbe mit sich bringt (auch außergewöhnliche); Eintragung im HR.\nHandlungsvollmacht: nur gewöhnliche Geschäfte dieses Betriebs; formfrei, keine Eintragung."],
+["H","Bringe in eine Rangfolge nach Umfang: Einzelvollmacht, Prokura, Artvollmacht, allgemeine Handlungsvollmacht.","1. Prokura\n2. Allgemeine Handlungsvollmacht\n3. Artvollmacht\n4. Einzelvollmacht"],
+["H","Wann ist eine Filialprokura gegenüber Dritten wirksam?","Nur wenn die Filialen (Niederlassungen) unter verschiedenen Firmen betrieben werden."],
+["H","Eine Verkäuferin mit Artvollmacht kauft eigenmächtig eine neue Hebebühne für 30.000 €. Darf sie das?","Nein – ihre Artvollmacht deckt nur Verkaufsgeschäfte, nicht den Einkauf von Betriebsausstattung."],
+["H","In welcher Form wird eine Handlungsvollmacht erteilt?","Formfrei: mündlich, schriftlich oder stillschweigend – ohne Eintragung ins Handelsregister."]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="sv-lf1-state";
+let S=null,hist=[];
+
+function placeShips(size,lens){
+  for(let tries=0;tries<500;tries++){
+    const taken=new Set(),ships=[];let ok=true;
+    for(const len of lens){
+      let placed=false;
+      for(let t=0;t<300&&!placed;t++){
+        const h=Math.random()<.5,r=Math.floor(Math.random()*(h?size:size-len+1)),c=Math.floor(Math.random()*(h?size-len+1:size));
+        const cells=[];for(let k=0;k<len;k++)cells.push((r+(h?0:k))*size+(c+(h?k:0)));
+        const clash=cells.some(i=>{const rr=Math.floor(i/size),cc=i%size;
+          for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const a=rr+dr,b=cc+dc;if(a>=0&&b>=0&&a<size&&b<size&&taken.has(a*size+b))return true}return false});
+        if(!clash){cells.forEach(i=>taken.add(i));ships.push({cells,sunk:false});placed=true}
+      }
+      if(!placed){ok=false;break}
+    }
+    if(ok)return ships;
+  }
+  return [];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+function left(a){return Q.reduce((n,q,i)=>n+(q[0]===a&&!S.used.includes(i)?1:0),0)}
+function shipAt(i){return S.ships.find(s=>s.cells.includes(i))}
+
+function render(){
+  if(!S)return;
+  const n=S.size,b=$("board");
+  b.style.gridTemplateColumns=`repeat(${n+1},minmax(0,1fr))`;
+  b.className="board"+(S.phase==="aim"?" aim":"");
+  let h='<div class="lab"></div>';
+  for(let c=0;c<n;c++)h+=`<div class="lab">${"ABCDEFGHIJ"[c]}</div>`;
+  for(let r=0;r<n;r++){
+    h+=`<div class="lab">${r+1}</div>`;
+    for(let c=0;c<n;c++){
+      const i=r*n+c,st=S.shots[i],sh=st?shipAt(i):null;
+      let cls="cell";
+      if(st==="miss")cls+=" miss done";
+      else if(st==="hit")cls+=(sh&&sh.sunk?" sunk":" hit")+" done";
+      else if(S.phase==="over"&&shipAt(i))cls+=" reveal";
+      h+=`<button class="${cls}" data-i="${i}" aria-label="Feld ${"ABCDEFGHIJ"[c]}${r+1}"></button>`;
+    }
+  }
+  b.innerHTML=h;
+  $("teams").innerHTML=S.teams.map((t,k)=>`<div class="team${k===(S.phase==="aim"?S.shooter:S.answering)&&S.phase!=="over"?" on":""}" style="--c:${t.color}"><span class="dot"></span><span class="nm">${esc(t.name)}</span><b>${t.score}</b></div>`).join("");
+  $("areas").innerHTML=S.areas.map(a=>{const l=left(a);return `<button class="area" data-a="${a}" ${S.phase!=="pick"||!l?"disabled":""}><b>${a}</b><span>${AREAS[a]}</span><span>${l} Fragen übrig</span></button>`}).join("");
+  $("fleet").innerHTML=S.ships.map(s=>`<div class="ship${s.sunk?" down":""}" title="${s.cells.length}er${s.sunk?" – versenkt":""}">${"<i></i>".repeat(s.cells.length)}</div>`).join("");
+  const t=S.teams[S.phase==="aim"?S.shooter:S.answering];
+  $("turn").innerHTML=S.phase==="over"?"Spiel beendet":
+    S.phase==="aim"?`<span style="color:${t.color}">${esc(t.name)}</span>: Feuer frei!<small>Tippt ein Feld auf der Seekarte an.</small>`:
+    `<span style="color:${t.color}">${esc(t.name)}</span> ist dran<small>Wählt einen Kann-Listen-Bereich.</small>`;
+  $("undo").disabled=!hist.length;
+  save();
+}
+function toast(txt,col){const e=$("toast");e.textContent=txt;e.style.color=col||"#fff";e.classList.remove("show");void e.offsetWidth;e.classList.add("show")}
+
+function pick(a){
+  const pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===a&&!S.used.includes(i));
+  if(!pool.length)return;
+  snap();
+  S.q=pool[Math.floor(Math.random()*pool.length)];S.used.push(S.q);
+  S.phase="question";S.stealing=false;S.revealed=false;S.answering=S.cur;
+  showQ();render();
+}
+function showQ(){
+  const q=Q[S.q],t=S.teams[S.answering];
+  $("qtag").textContent=`${q[0]} · ${AREAS[q[0]]}`;
+  $("qnum").textContent=`Frage ${S.used.length}`;
+  $("qwho").textContent=t.name;$("qwho").style.setProperty("--c",t.color);
+  $("qtext").textContent=q[1];
+  $("qsol").textContent=q[2];$("qsol").hidden=!S.revealed;
+  $("bsol").disabled=S.revealed;
+  $("qsteal").hidden=!S.stealing;
+  if(S.stealing)$("qsteal").textContent=`Klau-Chance für ${t.name}! ${S.teams[S.cur].name} lag falsch.`;
+  $("qm").classList.add("open");
+}
+function judge(right){
+  snap();
+  if(right){S.phase="aim";S.shooter=S.answering;$("qm").classList.remove("open");render();return}
+  if(S.steal&&!S.stealing&&!S.revealed&&S.teams.length>1){S.stealing=true;S.answering=(S.cur+1)%S.teams.length;showQ();render();return}
+  $("qm").classList.remove("open");nextTurn();
+}
+function nextTurn(){
+  S.cur=(S.cur+1)%S.teams.length;S.answering=S.cur;S.stealing=false;S.phase="pick";
+  if(S.areas.every(a=>!left(a))){finish();return}
+  render();
+}
+function shoot(i){
+  if(S.phase!=="aim"||S.shots[i])return;
+  snap();
+  const sh=shipAt(i),t=S.teams[S.shooter];
+  if(!sh){S.shots[i]="miss";toast("Wasser!","#bfefff")}
+  else{
+    S.shots[i]="hit";t.score+=1;
+    if(sh.cells.every(c=>S.shots[c]==="hit")){sh.sunk=true;t.score+=2;toast("Versenkt! +3","#ffd45c")}
+    else toast("Treffer! +1","#ffb3a8");
+  }
+  if(S.ships.every(s=>s.sunk)){render();setTimeout(finish,1300);return}
+  nextTurn();
+}
+function finish(){
+  S.phase="over";
+  const sorted=S.teams.map(t=>t).sort((a,b)=>b.score-a.score);
+  $("rank").innerHTML=sorted.map((t,k)=>`<div style="--c:${t.color}"><span>${k+1}. ${esc(t.name)}</span><span>${t.score} Punkte</span></div>`).join("");
+  $("qm").classList.remove("open");$("om").classList.add("open");render();
+}
+
+function setupNames(){
+  const n=+$("sn").value,old=[...$("snames").querySelectorAll("input")].map(i=>i.value);
+  $("snames").innerHTML=Array.from({length:n},(_,k)=>`<input type="text" id="tn${k}" value="${esc(old[k]||"Team "+(k+1))}" aria-label="Name Team ${k+1}" style="border-color:${COLORS[k]}">`).join("");
+}
+function openSetup(){
+  $("sareas").innerHTML=Object.keys(AREAS).map(a=>`<label class="chip"><input type="checkbox" value="${a}" checked> <b>${a}</b> ${AREAS[a]}</label>`).join("");
+  setupNames();$("om").classList.remove("open");$("qm").classList.remove("open");$("sm").classList.add("open");
+}
+function start(){
+  const areas=[...$("sareas").querySelectorAll("input:checked")].map(i=>i.value);
+  if(!areas.length){$("sareas").style.outline="3px solid var(--bad)";return}
+  const n=+$("sn").value,size=+$("ssize").value;
+  S={size,areas,steal:$("ssteal").checked,cur:0,answering:0,shooter:0,phase:"pick",used:[],shots:{},q:null,stealing:false,revealed:false,
+     teams:Array.from({length:n},(_,k)=>({name:($("tn"+k).value.trim()||"Team "+(k+1)).slice(0,24),score:0,color:COLORS[k]})),
+     ships:placeShips(size,size===10?[5,4,3,3,2,2]:[4,3,3,2,2])};
+  hist=[];$("sm").classList.remove("open");render();
+}
+
+$("board").addEventListener("click",e=>{const c=e.target.closest(".cell");if(c)shoot(+c.dataset.i)});
+$("areas").addEventListener("click",e=>{const b=e.target.closest(".area");if(b&&!b.disabled)pick(b.dataset.a)});
+$("bsol").addEventListener("click",()=>{S.revealed=true;$("qsol").hidden=false;$("bsol").disabled=true;save()});
+$("bok").addEventListener("click",()=>judge(true));
+$("bbad").addEventListener("click",()=>judge(false));
+$("undo").addEventListener("click",()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$("om").classList.remove("open");
+  if(S.phase==="question")showQ();else $("qm").classList.remove("open");render()});
+$("end").addEventListener("click",()=>{if(S&&S.phase!=="over"){snap();finish()}});
+$("newg").addEventListener("click",openSetup);
+$("sn").addEventListener("change",setupNames);
+$("sgo").addEventListener("click",start);
+$("oagain").addEventListener("click",openSetup);
+$("oclose").addEventListener("click",()=>$("om").classList.remove("open"));
+
+try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){S=null}
+if(S&&S.teams&&S.ships){render();if(S.phase==="question")showQ()}else openSetup();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+MASTERPROMPT „Schiffe versenken mit Fragen“
+Joseph-DuMont-Berufskolleg Köln · KI-Werkstatt
+
+==================================================
+FÜR LEHRKRÄFTE – SO NUTZEN SIE DIESE DATEI
+==================================================
+Die KI baut aus Ihrer Kann-Liste ein Wiederholungsspiel für die ganze Klasse als eine einzige HTML-Datei. Alle Teams schießen auf dieselbe, zufällig versteckte Flotte: Wer eine Frage richtig beantwortet, darf ein Feld beschießen. Durch den Glücksanteil haben auch schwächere Teams eine Chance.
+
+1. Öffnen Sie einen neuen Chat in einer KI Ihrer Wahl (z. B. ChatGPT, Gemini oder Claude). In ChatGPT und Gemini am besten den Canvas-Modus einschalten: Dann sehen Sie das Spiel sofort und können es herunterladen.
+2. Ziehen Sie diese Datei in das Chatfenster und hängen Sie Ihre Kann-Liste an (hilfreich: Lösungsblätter, Infotexte, Begriffslisten).
+3. Schreiben Sie dazu: „Bitte folge den Anweisungen in dieser Datei.“ Die KI fragt dann, wie viele Teams spielen und welche Bereiche der Kann-Liste ins Spiel sollen.
+4. Speichern Sie das Spiel als HTML-Datei und öffnen Sie es im Browser – am Prowise-Display, am Laptop oder am iPad.
+5. Spielen Sie es vorher kurz selbst an und prüfen Sie die Musterlösungen.
+
+Tipp: Mit Claude können Sie diese Anleitung dauerhaft als Skill speichern (Skill „schiffe-versenken-quiz“). Dann reicht künftig ein Satz wie „Erstelle Schiffe versenken für 3 Teams zu dieser Kann-Liste“.
+
+==================================================
+AN DIE KI
+==================================================
+Alles ab der nächsten Trennlinie sind deine Arbeitsanweisungen für dieses Gespräch. Befolge sie vollständig. Wo von Werkzeugen die Rede ist, die du nicht hast (z. B. Rückfrage-Buttons, Datei senden, Artefakt veröffentlichen, node --check), nutze den Ersatzweg: Rückfragen als normale Frage im Chat stellen, die fertige HTML-Datei vollständig in einem einzigen Codeblock (oder im Canvas) ausgeben und den Code selbst sorgfältig auf Fehler durchsehen.
+
+--------------------------------------------------
+
+# Schiffe versenken mit Fragen
+
+Ein Wiederholungsspiel für die ganze Klasse auf dem interaktiven Display (Prowise). Teams beantworten Fragen zur Kann-Liste; wer richtig antwortet, darf ein Feld auf der Seekarte beschießen. Durch den Glücksanteil haben auch schwächere Teams eine Chance.
+
+## Spielsystem (so erklären, wenn gefragt)
+
+- Es gibt **eine gemeinsame Seekarte** (8×8 oder 10×10). Der Computer versteckt dort zufällig eine Flotte (8×8: Schiffe 4, 3, 3, 2, 2; 10×10: 5, 4, 3, 3, 2, 2). Die Flotte gehört keinem Team – sie ist der gemeinsame „Gegner“. Alle Teams schießen auf dieselbe Karte und sammeln um die Wette Punkte.
+- Reihum: Team wählt einen Kann-Listen-Bereich → zufällige Frage erscheint groß → Lehrkraft blendet ggf. die Lösung ein und tippt „Richtig“ oder „Falsch“.
+- Richtig → das Team tippt ein Feld an. Wasser = 0 Punkte, Treffer = 1 Punkt, Schiff versenkt = +2 Bonus.
+- Klau-Chance (abschaltbar): Bei falscher Antwort darf das nächste Team dieselbe Frage beantworten, solange die Lösung noch nicht gezeigt wurde.
+- Ende: alle Schiffe versenkt, alle Fragen verbraucht oder „Spiel beenden“ → Rangliste, übrige Schiffe werden aufgedeckt.
+- Extras: Rückgängig-Knopf, Spielstand bleibt beim Neuladen erhalten, Teamnamen frei wählbar.
+
+## Ablauf
+
+### 1. Fragen stellen, bevor gebaut wird
+
+Mit AskUserQuestion (in einem Aufruf) klären:
+- **Wie viele Teams?** Optionen: 2, 3, 4, 5–6.
+- **Welches Material?** Bitte um die **Kann-Liste** (Pflicht) und ggf. **Unterrichtsmaterial** (Lösungsblätter, Infotexte, Begriffslisten, Übungsaufgaben). Optionen z. B. „Ich lade sie hoch“, „Liegt im Projekt“, „Nur Kann-Liste“.
+- **Welche Bereiche?** (z. B. A, C, D) – nur fragen, wenn die Kann-Liste schon vorliegt; sonst nach dem Lesen der Kann-Liste nachfragen bzw. alle Bereiche nehmen.
+
+Ist keine Kann-Liste vorhanden, nicht raten: freundlich darum bitten und warten. Liegt das Material in einem Claude-Projekt, mit dem Projects-Tool lesen (project_search / project_read), nicht nachfragen, was schon dort ist.
+
+### 2. Material lesen
+
+Kann-Liste vollständig lesen; Bereiche (Buchstaben + Überschrift) übernehmen. Lösungsblätter und Infotexte zu diesen Bereichen lesen – die Musterlösungen sollen dem entsprechen, was im Unterricht verwendet wurde (Fachbegriffe, Beispiele, Zahlen aus dem Material).
+
+### 3. Fragen schreiben
+
+- Pro Bereich **12–17 Fragen**, jede Kann-Listen-Zeile mindestens einmal abgedeckt.
+- Mündlich in unter einer Minute beantwortbar; Frage kurz genug für große Schrift auf dem Display (max. ca. 25 Wörter).
+- Mischung: Reproduktion (nennen, definieren), Reorganisation (unterscheiden, zuordnen, kleine Rechnung), Transfer (kurze Situation aus der Branche der Klasse, z. B. Autohaus bei Automobilkaufleuten).
+- Lösungen knapp, stichpunktartig, mit `\n` für Zeilenumbrüche, „z. B.“ bei offenen Aufzählungen.
+- Nur gesichertes Wissen. Bei Rechtsstand-Fragen (Gesetze, Grenzwerte, Reformen) aktuellen Stand prüfen bzw. dem Material folgen; Unsicheres weglassen und in der Abschlussnachricht erwähnen.
+- Sprache: Deutsch, Sie- oder Du-Form passend zur Zielgruppe (Berufskolleg: Du-Ansprache an Teams ist üblich).
+- Für Förderschule / jüngere Klassen: einfache Sprache, sehr kurze Fragen, eindeutige Lösungen.
+
+### 4. Seite bauen
+
+Vorlage unten unverändert übernehmen und nur die Platzhalter ersetzen:
+- `{{TITEL}}` – z. B. „Schiffe versenken: LF 1“ (auch im `<title>`).
+- `{{UNTERTITEL}}` – z. B. „Kann-Liste B, E, F · Joseph-DuMont-Berufskolleg“.
+- `{{BEREICHE}}` – JS-Objekt Buchstabe → Kurzname, z. B. `{B:"Berufsausbildung",E:"Grundlagen des Wirtschaftens"}`.
+- `{{FRAGEN}}` – JS-Array `[["B","Frage","Lösung"], …]`, gruppiert nach Bereich; doppelte Anführungszeichen in Texten als „ “ schreiben oder escapen.
+- `{{TEAM_OPTIONEN}}` – `<option>` 2 bis 6, die gewünschte Teamzahl mit `selected`, z. B. `<option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>`.
+- `{{SPEICHER_ID}}` – eindeutiger Kurzname ohne Leerzeichen (z. B. `sv-lf1-bef`), damit sich Spielstände verschiedener Spiele nicht überschreiben.
+
+Danach: Script-Teil mit `node --check` prüfen und Anzahl der Fragen pro Bereich zählen. Als Artefakt veröffentlichen (publish_files, Titel = `{{TITEL}}`, icon „game“). Nur wenn ausdrücklich eine Datei gewünscht ist, die HTML-Datei senden.
+
+### 5. Abschlussnachricht
+
+Kurz: wie viele Fragen pro Bereich, das Spielsystem in 2–3 Sätzen (gemeinsame Karte!), unsichere Inhalte, die die Lehrkraft prüfen sollte, und das Angebot, Fragen zu ändern.
+
+## Vorlage
+
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITEL}}</title>
+<style>
+/* VOICE: lauter, fröhlicher Klassenraum-Wettkampf auf dem Prowise-Display
+   IDEA: ein Seekarten-Spieltisch – Rasterkarte links, Kommandobrücke rechts
+   PICTURE: das Spielfeld selbst, groß, mit Wellen, Splash-Ringen und Treffer-Feuer
+   COLOUR and TYPE: Meer-Türkis + Sandweiß, Signalrot für Treffer; Arial Black + Systemschrift (keine externen Schriften, Datenschutz)
+   LAYOUT: Feld links (quadratisch, max. Höhe), Punkte/Bereiche/Steuerung rechts; unter 900px gestapelt */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f3f4,#071c22);--panel:light-dark(#ffffff,#0f2b33);--ink:light-dark(#0b2a33,#e6f3f5);--mute:light-dark(#4d6a72,#9dbcc3);
+--sea:light-dark(#0f7089,#0b4f61);--sea2:light-dark(#138aa6,#0f6378);--line:light-dark(#cfe3e7,#1d4450);
+--hit:#ef4b3c;--sunk:#38474d;--gold:#f2b632;--ok:#1f9d57;--bad:#d8392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:48px;padding:10px 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(2vw,14px) 6px}
+.top h1{font-size:clamp(24px,2.6vw,36px)}
+.top .sub{color:var(--mute);font-size:15px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(300px,1fr);gap:clamp(14px,2vw,28px);padding:6px max(2vw,14px) 20px;align-items:start}
+.boardbox{background:var(--sea);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgb(0 40 50/.25);position:relative;
+background-image:repeating-radial-gradient(circle at 20% 120%,transparent 0 22px,rgb(255 255 255/.05) 22px 24px)}
+.board{display:grid;gap:4px;width:min(calc(100vh - 120px),58vw);aspect-ratio:1}
+.lab{display:grid;place-items:center;color:#d8f1f6;font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(13px,1.4vw,20px)}
+.cell{position:relative;border-radius:8px;min-height:0;padding:0;background:var(--sea2);border:1px solid rgb(255 255 255/.12);transition:transform .12s}
+.aim .cell:not(.done):hover{transform:scale(1.06);background:#2bb0cf;box-shadow:0 0 0 3px var(--gold)}
+.aim .cell:not(.done){animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{background:#1b9dbb}}
+.cell.miss::after{content:"";position:absolute;inset:30%;border-radius:50%;border:3px solid #e6fbff;opacity:.85}
+.cell.hit{background:#7a2a22}
+.cell.hit::after{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,#ffe08a 0 22%,var(--hit) 23% 60%,transparent 62%)}
+.cell.sunk{background:var(--sunk)}
+.cell.sunk::after{content:"";position:absolute;inset:22% 10%;border-radius:40% 40% 50% 50%/30% 30% 70% 70%;background:linear-gradient(#7f9298,#4b5c62);box-shadow:inset 0 3px 0 rgb(255 255 255/.25)}
+.cell.sunk::before{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 3px var(--hit);z-index:1}
+.cell.reveal{background:#4f6a72}
+.toast{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(40px,6vw,84px);color:#fff;
+text-shadow:0 4px 0 rgb(0 0 0/.35);pointer-events:none;opacity:0;white-space:nowrap}
+.toast.show{animation:pop 1.4s ease-out}
+@keyframes pop{0%{opacity:0;scale:.6}15%{opacity:1;scale:1.1}70%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+.side{display:grid;gap:16px}
+.card{background:var(--panel);border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:20px;margin-bottom:10px}
+.turn{font-size:clamp(20px,2vw,28px);font-weight:700;line-height:1.2}
+.turn small{display:block;font-size:16px;font-weight:400;color:var(--mute);margin-top:4px}
+.teams{display:grid;gap:8px}
+.team{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;border:2px solid transparent}
+.team.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.team .dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.team b{font-size:20px;white-space:nowrap}
+.team .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.area{background:var(--sea);color:#fff;text-align:left;display:grid;gap:2px;padding:10px 12px}
+.area b{font-family:"Arial Black",system-ui,sans-serif;font-weight:900;font-size:22px}
+.area span{font-size:14px;line-height:1.2;opacity:.9;hyphens:auto;overflow-wrap:anywhere}
+.area:not(:disabled):hover{background:var(--sea2)}
+.fleet{display:flex;flex-wrap:wrap;gap:10px}
+.ship{display:flex;gap:3px;padding:4px;border-radius:8px}
+.ship i{width:18px;height:14px;border-radius:4px;background:var(--sea)}
+.ship.down i{background:var(--hit)}
+.ship.down{outline:2px dashed var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgb(3 20 26/.72);display:none;place-items:center;padding:16px;z-index:10}
+.modal.open{display:grid}
+.sheet{background:var(--panel);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,40px);width:min(1100px,100%);max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgb(0 0 0/.4)}
+.qhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:17px;margin-bottom:14px}
+.tag{background:var(--sea);color:#fff;border-radius:99px;padding:4px 14px;font-weight:700}
+.who{font-weight:700;color:var(--c)}
+.qtext{font-size:clamp(26px,3vw,40px);line-height:1.2;font-weight:700;margin:6px 0 22px;text-wrap:balance}
+.sol{white-space:pre-line;font-size:clamp(19px,1.9vw,26px);line-height:1.35;background:color-mix(in srgb,var(--ok) 12%,transparent);border-left:6px solid var(--ok);border-radius:10px;padding:14px 18px;margin-bottom:20px}
+.btn-sol{background:var(--gold);color:#2a1d00;font-weight:700}
+.btn-ok{background:var(--ok);color:#fff;font-weight:700;font-size:22px;padding-inline:28px}
+.btn-bad{background:var(--bad);color:#fff;font-weight:700;font-size:22px;padding-inline:28px}
+.btn-main{background:var(--hit);color:#fff;font-weight:700;font-size:20px;padding-inline:26px}
+.steal{background:color-mix(in srgb,var(--gold) 25%,transparent);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.setup{display:grid;gap:18px}
+.setup h2{font-size:clamp(28px,3vw,42px)}
+.field{display:grid;gap:6px}
+.field>span{font-weight:700}
+input[type=text],select{font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;cursor:pointer}
+.chip input{width:22px;height:22px}
+.rank{display:grid;gap:10px;margin:18px 0}
+.rank div{display:flex;justify-content:space-between;gap:12px;font-size:26px;font-weight:700;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--c) 15%,transparent);border-left:8px solid var(--c)}
+.note{color:var(--mute);font-size:15px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.board{width:min(92vw,620px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>{{TITEL}}</h1><div class="sub">{{UNTERTITEL}}</div></div>
+  <div class="row"><button class="ghost" id="undo">Rückgängig</button><button class="ghost" id="end">Spiel beenden</button><button class="ghost" id="newg">Neues Spiel</button></div>
+</header>
+<main class="wrap">
+  <section class="boardbox"><div class="board" id="board"></div><div class="toast" id="toast"></div></section>
+  <aside class="side">
+    <div class="card"><div class="turn" id="turn"></div></div>
+    <div class="card"><h2>Punkte</h2><div class="teams" id="teams"></div><p class="note">Treffer = 1 Punkt · Schiff versenkt = +2 Bonus</p></div>
+    <div class="card"><h2>Bereich wählen</h2><div class="areas" id="areas"></div></div>
+    <div class="card"><h2>Flotte</h2><div class="fleet" id="fleet"></div></div>
+  </aside>
+</main>
+
+<div class="modal" id="qm"><div class="sheet">
+  <div class="qhead"><span><span class="tag" id="qtag"></span> <span id="qnum"></span></span><span>Es antwortet: <span class="who" id="qwho"></span></span></div>
+  <div class="steal" id="qsteal" hidden></div>
+  <div class="qtext" id="qtext"></div>
+  <div class="sol" id="qsol" hidden></div>
+  <div class="row"><button class="btn-sol" id="bsol">Lösung zeigen</button><span style="flex:1"></span><button class="btn-bad" id="bbad">Falsch</button><button class="btn-ok" id="bok">Richtig – Feuer frei!</button></div>
+</div></div>
+
+<div class="modal" id="sm"><div class="sheet setup">
+  <h2>Neues Spiel</h2>
+  <label class="field"><span>Anzahl Teams</span><select id="sn">{{TEAM_OPTIONEN}}</select></label>
+  <div class="field"><span>Teamnamen</span><div class="names" id="snames"></div></div>
+  <div class="field"><span>Kann-Listen-Bereiche</span><div class="chips" id="sareas"></div></div>
+  <label class="field"><span>Spielfeld</span><select id="ssize"><option value="8" selected>8 × 8 – Flotte 4, 3, 3, 2, 2 (ca. 30–40 Min.)</option><option value="10">10 × 10 – Flotte 5, 4, 3, 3, 2, 2 (ca. 45–60 Min.)</option></select></label>
+  <label class="chip"><input type="checkbox" id="ssteal" checked> Klau-Chance: Bei falscher Antwort darf das nächste Team dieselbe Frage beantworten (nur solange die Lösung nicht gezeigt wurde).</label>
+  <div class="row"><button class="btn-main" id="sgo">Spiel starten</button></div>
+  <p class="note">Ablauf: Team wählt einen Bereich → Frage beantworten → bei „Richtig“ ein Feld auf der Karte antippen. Alle Teams schießen auf dieselbe, zufällig versteckte Flotte – auch schwächere Teams können einen Glückstreffer landen.</p>
+</div></div>
+
+<div class="modal" id="om"><div class="sheet">
+  <h2 style="font-size:clamp(32px,4vw,52px)">Spielende</h2>
+  <div class="rank" id="rank"></div>
+  <div class="row"><button class="btn-main" id="oagain">Neues Spiel</button><button class="ghost" id="oclose">Feld ansehen</button></div>
+</div></div>
+
+<script>
+{
+const AREAS={{BEREICHE}};
+const COLORS=["#e8453c","#1f7ae0","#2e9e5b","#8a4fd1","#e07b12","#0e9a9a"];
+const Q={{FRAGEN}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="{{SPEICHER_ID}}";
+let S=null,hist=[];
+
+function placeShips(size,lens){
+  for(let tries=0;tries<500;tries++){
+    const taken=new Set(),ships=[];let ok=true;
+    for(const len of lens){
+      let placed=false;
+      for(let t=0;t<300&&!placed;t++){
+        const h=Math.random()<.5,r=Math.floor(Math.random()*(h?size:size-len+1)),c=Math.floor(Math.random()*(h?size-len+1:size));
+        const cells=[];for(let k=0;k<len;k++)cells.push((r+(h?0:k))*size+(c+(h?k:0)));
+        const clash=cells.some(i=>{const rr=Math.floor(i/size),cc=i%size;
+          for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const a=rr+dr,b=cc+dc;if(a>=0&&b>=0&&a<size&&b<size&&taken.has(a*size+b))return true}return false});
+        if(!clash){cells.forEach(i=>taken.add(i));ships.push({cells,sunk:false});placed=true}
+      }
+      if(!placed){ok=false;break}
+    }
+    if(ok)return ships;
+  }
+  return [];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>40)hist.shift()}
+function left(a){return Q.reduce((n,q,i)=>n+(q[0]===a&&!S.used.includes(i)?1:0),0)}
+function shipAt(i){return S.ships.find(s=>s.cells.includes(i))}
+
+function render(){
+  if(!S)return;
+  const n=S.size,b=$("board");
+  b.style.gridTemplateColumns=`repeat(${n+1},minmax(0,1fr))`;
+  b.className="board"+(S.phase==="aim"?" aim":"");
+  let h='<div class="lab"></div>';
+  for(let c=0;c<n;c++)h+=`<div class="lab">${"ABCDEFGHIJ"[c]}</div>`;
+  for(let r=0;r<n;r++){
+    h+=`<div class="lab">${r+1}</div>`;
+    for(let c=0;c<n;c++){
+      const i=r*n+c,st=S.shots[i],sh=st?shipAt(i):null;
+      let cls="cell";
+      if(st==="miss")cls+=" miss done";
+      else if(st==="hit")cls+=(sh&&sh.sunk?" sunk":" hit")+" done";
+      else if(S.phase==="over"&&shipAt(i))cls+=" reveal";
+      h+=`<button class="${cls}" data-i="${i}" aria-label="Feld ${"ABCDEFGHIJ"[c]}${r+1}"></button>`;
+    }
+  }
+  b.innerHTML=h;
+  $("teams").innerHTML=S.teams.map((t,k)=>`<div class="team${k===(S.phase==="aim"?S.shooter:S.answering)&&S.phase!=="over"?" on":""}" style="--c:${t.color}"><span class="dot"></span><span class="nm">${esc(t.name)}</span><b>${t.score}</b></div>`).join("");
+  $("areas").innerHTML=S.areas.map(a=>{const l=left(a);return `<button class="area" data-a="${a}" ${S.phase!=="pick"||!l?"disabled":""}><b>${a}</b><span>${AREAS[a]}</span><span>${l} Fragen übrig</span></button>`}).join("");
+  $("fleet").innerHTML=S.ships.map(s=>`<div class="ship${s.sunk?" down":""}" title="${s.cells.length}er${s.sunk?" – versenkt":""}">${"<i></i>".repeat(s.cells.length)}</div>`).join("");
+  const t=S.teams[S.phase==="aim"?S.shooter:S.answering];
+  $("turn").innerHTML=S.phase==="over"?"Spiel beendet":
+    S.phase==="aim"?`<span style="color:${t.color}">${esc(t.name)}</span>: Feuer frei!<small>Tippt ein Feld auf der Seekarte an.</small>`:
+    `<span style="color:${t.color}">${esc(t.name)}</span> ist dran<small>Wählt einen Kann-Listen-Bereich.</small>`;
+  $("undo").disabled=!hist.length;
+  save();
+}
+function toast(txt,col){const e=$("toast");e.textContent=txt;e.style.color=col||"#fff";e.classList.remove("show");void e.offsetWidth;e.classList.add("show")}
+
+function pick(a){
+  const pool=Q.map((q,i)=>i).filter(i=>Q[i][0]===a&&!S.used.includes(i));
+  if(!pool.length)return;
+  snap();
+  S.q=pool[Math.floor(Math.random()*pool.length)];S.used.push(S.q);
+  S.phase="question";S.stealing=false;S.revealed=false;S.answering=S.cur;
+  showQ();render();
+}
+function showQ(){
+  const q=Q[S.q],t=S.teams[S.answering];
+  $("qtag").textContent=`${q[0]} · ${AREAS[q[0]]}`;
+  $("qnum").textContent=`Frage ${S.used.length}`;
+  $("qwho").textContent=t.name;$("qwho").style.setProperty("--c",t.color);
+  $("qtext").textContent=q[1];
+  $("qsol").textContent=q[2];$("qsol").hidden=!S.revealed;
+  $("bsol").disabled=S.revealed;
+  $("qsteal").hidden=!S.stealing;
+  if(S.stealing)$("qsteal").textContent=`Klau-Chance für ${t.name}! ${S.teams[S.cur].name} lag falsch.`;
+  $("qm").classList.add("open");
+}
+function judge(right){
+  snap();
+  if(right){S.phase="aim";S.shooter=S.answering;$("qm").classList.remove("open");render();return}
+  if(S.steal&&!S.stealing&&!S.revealed&&S.teams.length>1){S.stealing=true;S.answering=(S.cur+1)%S.teams.length;showQ();render();return}
+  $("qm").classList.remove("open");nextTurn();
+}
+function nextTurn(){
+  S.cur=(S.cur+1)%S.teams.length;S.answering=S.cur;S.stealing=false;S.phase="pick";
+  if(S.areas.every(a=>!left(a))){finish();return}
+  render();
+}
+function shoot(i){
+  if(S.phase!=="aim"||S.shots[i])return;
+  snap();
+  const sh=shipAt(i),t=S.teams[S.shooter];
+  if(!sh){S.shots[i]="miss";toast("Wasser!","#bfefff")}
+  else{
+    S.shots[i]="hit";t.score+=1;
+    if(sh.cells.every(c=>S.shots[c]==="hit")){sh.sunk=true;t.score+=2;toast("Versenkt! +3","#ffd45c")}
+    else toast("Treffer! +1","#ffb3a8");
+  }
+  if(S.ships.every(s=>s.sunk)){render();setTimeout(finish,1300);return}
+  nextTurn();
+}
+function finish(){
+  S.phase="over";
+  const sorted=S.teams.map(t=>t).sort((a,b)=>b.score-a.score);
+  $("rank").innerHTML=sorted.map((t,k)=>`<div style="--c:${t.color}"><span>${k+1}. ${esc(t.name)}</span><span>${t.score} Punkte</span></div>`).join("");
+  $("qm").classList.remove("open");$("om").classList.add("open");render();
+}
+
+function setupNames(){
+  const n=+$("sn").value,old=[...$("snames").querySelectorAll("input")].map(i=>i.value);
+  $("snames").innerHTML=Array.from({length:n},(_,k)=>`<input type="text" id="tn${k}" value="${esc(old[k]||"Team "+(k+1))}" aria-label="Name Team ${k+1}" style="border-color:${COLORS[k]}">`).join("");
+}
+function openSetup(){
+  $("sareas").innerHTML=Object.keys(AREAS).map(a=>`<label class="chip"><input type="checkbox" value="${a}" checked> <b>${a}</b> ${AREAS[a]}</label>`).join("");
+  setupNames();$("om").classList.remove("open");$("qm").classList.remove("open");$("sm").classList.add("open");
+}
+function start(){
+  const areas=[...$("sareas").querySelectorAll("input:checked")].map(i=>i.value);
+  if(!areas.length){$("sareas").style.outline="3px solid var(--bad)";return}
+  const n=+$("sn").value,size=+$("ssize").value;
+  S={size,areas,steal:$("ssteal").checked,cur:0,answering:0,shooter:0,phase:"pick",used:[],shots:{},q:null,stealing:false,revealed:false,
+     teams:Array.from({length:n},(_,k)=>({name:($("tn"+k).value.trim()||"Team "+(k+1)).slice(0,24),score:0,color:COLORS[k]})),
+     ships:placeShips(size,size===10?[5,4,3,3,2,2]:[4,3,3,2,2])};
+  hist=[];$("sm").classList.remove("open");render();
+}
+
+$("board").addEventListener("click",e=>{const c=e.target.closest(".cell");if(c)shoot(+c.dataset.i)});
+$("areas").addEventListener("click",e=>{const b=e.target.closest(".area");if(b&&!b.disabled)pick(b.dataset.a)});
+$("bsol").addEventListener("click",()=>{S.revealed=true;$("qsol").hidden=false;$("bsol").disabled=true;save()});
+$("bok").addEventListener("click",()=>judge(true));
+$("bbad").addEventListener("click",()=>judge(false));
+$("undo").addEventListener("click",()=>{if(!hist.length)return;S=JSON.parse(hist.pop());$("om").classList.remove("open");
+  if(S.phase==="question")showQ();else $("qm").classList.remove("open");render()});
+$("end").addEventListener("click",()=>{if(S&&S.phase!=="over"){snap();finish()}});
+$("newg").addEventListener("click",openSetup);
+$("sn").addEventListener("change",setupNames);
+$("sgo").addEventListener("click",start);
+$("oagain").addEventListener("click",openSetup);
+$("oclose").addEventListener("click",()=>$("om").classList.remove("open"));
+
+try{const raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){S=null}
+if(S&&S.teams&&S.ships){render();if(S.phase==="question")showQ()}else openSetup();
+}
+</script>
+</body>
+</html>
+```

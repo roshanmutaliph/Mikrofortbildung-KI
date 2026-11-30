@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeopardy LF 1 – Kann-Liste B, E, F, G, H</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #10141F; color: #F2F4F8; font-family: system-ui, Arial, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 50px; }
+  h1 { font-size: 24px; margin: 6px 0 2px; text-align: center; }
+  .sub { text-align: center; color: #8A93A6; font-size: 13px; margin: 0 0 18px; }
+  .scoreboard { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 22px; }
+  .team { background: #19202E; border: 1px solid #2A3344; border-radius: 16px; padding: 12px 18px; min-width: 210px; text-align: center; }
+  .team input.name { background: transparent; border: none; border-bottom: 1px dashed #44506A; color: #F2F4F8; font-family: inherit; font-size: 16px; font-weight: 700; text-align: center; width: 100%; padding: 4px 0; outline: none; }
+  .team input.name:focus { border-bottom-color: #FFD166; }
+  .team .pts { font-size: 34px; font-weight: 800; margin-top: 6px; }
+  .reset-wrap { display: flex; align-items: center; }
+  .reset-btn { background: #2A3344; color: #F2F4F8; border: 1px solid #3C4862; border-radius: 14px; padding: 12px 18px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover { background: #34405A; }
+  .board { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 8px; }
+  .cat-head { border-radius: 14px; padding: 12px 6px; text-align: center; font-weight: 800; font-size: 12.5px; line-height: 1.2; color: #10141F; min-height: 72px; display: flex; align-items: center; justify-content: center; }
+  .card { border: none; border-radius: 12px; background: #19202E; color: #FFFFFF; font-family: inherit; font-size: 24px; font-weight: 800; padding: 20px 6px; cursor: pointer; width: 100%; transition: transform 0.08s ease, background 0.15s ease; }
+  .card:hover { transform: translateY(-2px); }
+  .card.done { background: #2B3140; color: #5A6275; cursor: default; }
+  .card.done:hover { transform: none; }
+  .overlay { position: fixed; inset: 0; background: rgba(6,9,16,0.82); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .overlay.open { display: flex; }
+  .modal { background: #19202E; border: 1px solid #2A3344; border-radius: 20px; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 24px; position: relative; }
+  .modal .close { position: absolute; top: 14px; right: 16px; background: transparent; border: none; color: #8A93A6; font-size: 26px; line-height: 1; cursor: pointer; font-family: inherit; }
+  .modal .badge { display: inline-block; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; color: #10141F; }
+  .modal .points { font-size: 14px; color: #8A93A6; font-weight: 700; margin-left: 8px; }
+  .modal .question { font-size: 21px; line-height: 1.45; margin: 18px 0 10px; font-weight: 600; }
+  .answer { display: none; background: #11161F; border: 1px solid #2A3344; border-radius: 14px; padding: 16px 18px; margin-top: 14px; font-size: 16px; line-height: 1.55; color: #DCE2EC; }
+  .answer.show { display: block; }
+  .answer .lbl { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #FFD166; font-weight: 800; margin-bottom: 8px; }
+  .reveal-btn { margin-top: 18px; width: 100%; background: #FFD166; color: #10141F; border: none; border-radius: 14px; padding: 14px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+  .reveal-btn:hover { background: #ffd97f; }
+  .scorebtns { display: none; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .scorebtns.show { display: grid; }
+  .sbtn { border: none; border-radius: 14px; padding: 14px 10px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; color: #FFFFFF; }
+  .sbtn.correct { background: #1F7A4D; }
+  .sbtn.correct:hover { background: #248c58; }
+  .sbtn.wrong { background: #8A2F3A; }
+  .sbtn.wrong:hover { background: #9c3743; }
+  .sbtn small { display: block; font-weight: 600; opacity: 0.85; margin-top: 3px; }
+  .confirm-box { max-width: 440px; text-align: center; }
+  .confirm-box .ctitle { font-size: 19px; font-weight: 800; margin: 4px 0 8px; }
+  .confirm-box .ctext { font-size: 15px; color: #B7BFCD; margin-bottom: 20px; line-height: 1.5; }
+  .confirm-row { display: flex; gap: 12px; }
+  .confirm-row button { flex: 1; border: none; border-radius: 14px; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-yes { background: #8A2F3A; color: #fff; }
+  .btn-no { background: #2A3344; color: #F2F4F8; }
+  .foot { text-align: center; color: #5A6275; font-size: 12px; margin-top: 28px; }
+  @media (max-width: 900px) { .card { font-size: 20px; padding: 16px 4px; } .cat-head { font-size: 11px; min-height: 64px; } }
+  @media (max-width: 640px) { .card { font-size: 16px; padding: 12px 3px; } .cat-head { font-size: 9px; min-height: 54px; padding: 8px 3px; } .board { gap: 5px; } .modal .question { font-size: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jeopardy – LF 1: Den Betrieb präsentieren &amp; Zusammenarbeit mitgestalten</h1>
+  <p class="sub">Kann-Liste LF 1 (WSP) · Abschnitte B, E, F, G, H · Automobilkaufleute · Joseph-DuMont-Berufskolleg</p>
+
+  <div class="scoreboard">
+    <div class="team"><input class="name" id="nameA" type="text" value="Team A"><div class="pts" id="ptsA">0</div></div>
+    <div class="reset-wrap"><button class="reset-btn" id="resetBtn" type="button">Spiel zurücksetzen</button></div>
+    <div class="team"><input class="name" id="nameB" type="text" value="Team B"><div class="pts" id="ptsB">0</div></div>
+  </div>
+
+  <div class="board" id="board"></div>
+  <footer class="foot">JDBK · Version 1.0 · Stand 30.11.2026</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="closeBtn" type="button">&times;</button>
+    <span class="badge" id="mBadge">Kategorie</span><span class="points" id="mPoints">0 Punkte</span>
+    <div class="question" id="mQuestion"></div>
+    <div class="answer" id="mAnswer"><span class="lbl">Musterlösung<span id="mMeta"></span></span><span id="mAnswerText"></span></div>
+    <button class="reveal-btn" id="revealBtn" type="button">Antwort anzeigen</button>
+    <div class="scorebtns" id="scoreBtns">
+      <button class="sbtn correct" id="aRichtig" type="button"></button>
+      <button class="sbtn wrong" id="aFalsch" type="button"></button>
+      <button class="sbtn correct" id="bRichtig" type="button"></button>
+      <button class="sbtn wrong" id="bFalsch" type="button"></button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="modal confirm-box">
+    <div class="ctitle">Spiel zurücksetzen?</div>
+    <div class="ctext">Alle Punkte werden auf 0 gesetzt und alle Karten wieder freigegeben.</div>
+    <div class="confirm-row">
+      <button class="btn-yes" id="confirmYes" type="button">Ja, zurücksetzen</button>
+      <button class="btn-no" id="confirmNo" type="button">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var COLORS = ["#2EC4B6", "#FF7F50", "#B388EB", "#7AE582", "#FFD166", "#4D9DE0", "#F2779A"];
+
+var CATEGORIES = [
+  {
+    name: "Berufs&shy;ausbildung",
+    cards: [
+      { points: 100, desc: "LF1-B1", afb: "I",
+        q: "Erkläre den Begriff „duales Ausbildungssystem“.",
+        a: "Die Ausbildung findet an zwei Lernorten statt: im Ausbildungsbetrieb (Praxis) und in der Berufsschule (Theorie). Grundlagen sind das Berufsbildungsgesetz und die Ausbildungsordnung für den Betrieb sowie der Rahmenlehrplan für die Schule." },
+      { points: 200, desc: "LF1-B7", afb: "I",
+        q: "Nenne drei Regelungen des Jugendarbeitsschutzgesetzes.",
+        a: "Zum Beispiel: höchstens 8 Stunden pro Tag und 40 Stunden pro Woche; Pausen von 30 Minuten (mehr als 4,5 bis 6 Stunden) bzw. 60 Minuten (mehr als 6 Stunden); ein Berufsschultag mit mehr als fünf Unterrichtsstunden zählt einmal pro Woche als 8 Stunden; mindestens 25 bis 30 Werktage Urlaub je nach Alter; 12 Stunden Freizeit zwischen zwei Arbeitstagen; Nachtruhe von 20 bis 6 Uhr. (Drei Nennungen genügen.)" },
+      { points: 300, desc: "LF1-B2", afb: "II",
+        q: "Unterscheide den Ausbildungsrahmenplan und den Rahmenlehrplan.",
+        a: "Der Ausbildungsrahmenplan gehört zur Ausbildungsordnung und gliedert sachlich und zeitlich, was im Betrieb vermittelt wird. Der Rahmenlehrplan der Kultusministerkonferenz legt die Lernfelder und Inhalte für die Berufsschule fest. Beide sind aufeinander abgestimmt." },
+      { points: 400, desc: "LF1-B3", afb: "II",
+        q: "Erläutere, wie ein Ausbildungsverhältnis nach der Probezeit enden kann.",
+        a: "Regulär endet es mit Ablauf der Ausbildungszeit oder schon vorher mit dem Bestehen der Abschlussprüfung. Der Azubi kann mit einer Frist von vier Wochen kündigen, wenn er die Ausbildung aufgibt oder einen anderen Beruf lernen will. Beide Seiten können fristlos aus wichtigem Grund kündigen. Außerdem ist ein Aufhebungsvertrag möglich. Kündigungen müssen schriftlich erfolgen, nach der Probezeit mit Angabe der Gründe." },
+      { points: 500, desc: "LF1-B5", afb: "III",
+        q: "Seit Wochen lässt dich dein Ausbilder im Autohaus nur Fahrzeuge waschen und überführen. Dein Ausbildungsnachweis bleibt ungeprüft. Beurteile die Lage und schlage ein Vorgehen vor.",
+        a: "Der Betrieb verletzt seine Pflichten: Er darf nur Aufgaben übertragen, die dem Ausbildungszweck dienen, und muss den Ausbildungsnachweis durchsehen und abzeichnen (wichtig für die Prüfungszulassung). Vorgehen: zuerst das Gespräch mit dem Ausbilder suchen, dann JAV oder Betriebsrat einschalten, bei Bedarf den Ausbildungsberater der IHK und die Berufsschule informieren. Vertretbar sind verschiedene Reihenfolgen; entscheidend ist die Begründung." }
+    ]
+  },
+  {
+    name: "Grundlagen des Wirtschaftens",
+    cards: [
+      { points: 100, desc: "LF1-E1", afb: "I",
+        q: "Nenne die fünf Akteure einer Volkswirtschaft.",
+        a: "Private Haushalte, Unternehmen, Staat, Banken (Kreditinstitute) und Ausland." },
+      { points: 200, desc: "LF1-E8", afb: "II",
+        q: "Grenze die Begriffe Bedürfnis, Bedarf und Nachfrage voneinander ab.",
+        a: "Ein Bedürfnis ist das Gefühl eines Mangels, verbunden mit dem Wunsch, ihn zu beseitigen. Bedarf ist ein Bedürfnis, für das Kaufkraft vorhanden ist. Nachfrage ist der Bedarf, der tatsächlich am Markt geäußert wird, also der Kauf." },
+      { points: 300, desc: "LF1-E4", afb: "II",
+        q: "Unterscheide Minimal- und Maximalprinzip an je einem Beispiel aus dem Autohaus.",
+        a: "Minimalprinzip: ein festes Ziel mit möglichst geringem Mitteleinsatz erreichen, z. B. eine bestimmte Hebebühne zum günstigsten Preis kaufen. Maximalprinzip: mit festen Mitteln einen möglichst großen Erfolg erreichen, z. B. mit einem Werbebudget von 5.000 Euro möglichst viele Kundinnen und Kunden erreichen." },
+      { points: 400, desc: "LF1-E10", afb: "II",
+        q: "Erläutere den einfachen Wirtschaftskreislauf mit seinen Güter- und Geldströmen.",
+        a: "Im einfachen Modell gibt es nur private Haushalte und Unternehmen. Güterströme: Die Haushalte stellen Arbeit (Faktorleistungen) zur Verfügung, die Unternehmen liefern Konsumgüter. Geldströme fließen entgegengesetzt: Die Unternehmen zahlen Einkommen an die Haushalte, die Haushalte geben es als Konsumausgaben an die Unternehmen zurück." },
+      { points: 500, desc: "LF1-E7", afb: "III",
+        q: "Ordne die Entstehung eines Neuwagens – vom Eisenerz bis zur Übergabe im Autohaus – den drei Wirtschaftssektoren zu. Beurteile, welcher Sektor heute in Deutschland die meisten Erwerbstätigen hat, und begründe.",
+        a: "Primärer Sektor: Abbau von Eisenerz und anderen Rohstoffen. Sekundärer Sektor: Stahlherstellung, Teilefertigung bei Zulieferern, Montage beim Hersteller. Tertiärer Sektor: Handel im Autohaus, Werkstatt, Finanzierung, Versicherung, Logistik. Die meisten Erwerbstätigen hat der tertiäre Sektor (rund drei Viertel), weil Arbeitsteilung und Automatisierung in der Produktion Arbeitskräfte freisetzen und Dienstleistungen wichtiger werden." }
+    ]
+  },
+  {
+    name: "Unternehmens&shy;formen",
+    cards: [
+      { points: 100, desc: "LF1-F2", afb: "I",
+        q: "Ordne e. K., OHG, KG, GmbH & Co. KG, GmbH und AG den Personen- bzw. Kapitalgesellschaften zu.",
+        a: "Personengesellschaften: OHG, KG, GmbH & Co. KG. Kapitalgesellschaften: GmbH und AG. Der e. K. ist ein Einzelunternehmen und keine Gesellschaft." },
+      { points: 200, desc: "LF1-F1", afb: "I",
+        q: "Nenne das Mindestkapital der GmbH und der AG.",
+        a: "GmbH: 25.000 Euro Stammkapital, bei Gründung mindestens 12.500 Euro eingezahlt. AG: 50.000 Euro Grundkapital. (Stand: 2026)" },
+      { points: 300, desc: "LF1-F1", afb: "II",
+        q: "Unterscheide Komplementär und Kommanditist in Bezug auf Haftung und Geschäftsführung.",
+        a: "Der Komplementär haftet unbeschränkt, unmittelbar und solidarisch, auch mit seinem Privatvermögen, und führt die Geschäfte. Der Kommanditist haftet nur bis zur Höhe seiner Einlage, ist von der Geschäftsführung ausgeschlossen und kann nur außergewöhnlichen Geschäften widersprechen." },
+      { points: 400, desc: "LF1-F3", afb: "II",
+        q: "OHG: A bringt 200.000 Euro ein, B 100.000 Euro. Es gibt 90.000 Euro Gewinn, der Vertrag regelt nur die Einlagen. Erläutere die Gewinnverteilung.",
+        a: "Seit dem MoPeG (1.1.2024) richtet sich die Verteilung nach den vereinbarten Beteiligungsverhältnissen, sonst nach dem Verhältnis der Einlagen. Verhältnis 2 : 1, also erhält A 60.000 Euro und B 30.000 Euro. Die alte Regel (4 % auf die Einlage, Rest nach Köpfen) gilt nicht mehr. (Stand: 2026)" },
+      { points: 500, desc: "LF1-F9", afb: "III",
+        q: "Familie Becker übernimmt ein Autohaus. Niemand soll mit dem Privatvermögen haften, die Familie will die Leitung behalten, ein Börsengang ist nicht geplant. Empfiehl begründet eine Rechtsform.",
+        a: "Gut vertretbar ist die GmbH & Co. KG: Komplementärin ist eine GmbH, sodass keine natürliche Person unbeschränkt haftet; die Familie steuert über die Geschäftsführung der GmbH und kann als Kommanditisten beteiligt sein. Vertretbar ist auch eine GmbH (beschränkte Haftung, 25.000 Euro Stammkapital). Eine AG passt weniger, weil sie aufwendiger ist und kein Börsengang geplant ist. Entscheidend ist die Begründung." }
+    ]
+  },
+  {
+    name: "Kaufmann, HR &amp; Firma",
+    cards: [
+      { points: 100, desc: "LF1-G7", afb: "I",
+        q: "Definiere den Begriff „Firma“.",
+        a: "Die Firma ist der Name eines Kaufmanns, unter dem er seine Geschäfte betreibt, unterschreibt, klagen und verklagt werden kann. Sie besteht aus Firmenkern und Rechtsformzusatz." },
+      { points: 200, desc: "LF1-G1", afb: "I",
+        q: "Erkläre, was das Handelsregister ist, wo es geführt wird und wie es aufgebaut ist.",
+        a: "Ein öffentliches Verzeichnis aller Kaufleute eines Bezirks, elektronisch geführt beim Amtsgericht; jeder darf Einsicht nehmen. Abteilung A: e. K., OHG, KG, GmbH & Co. KG. Abteilung B: GmbH und AG." },
+      { points: 300, desc: "LF1-G2", afb: "II",
+        q: "Unterscheide deklaratorische und konstitutive Wirkung einer Eintragung an je einem Beispiel.",
+        a: "Deklaratorisch (rechtsbezeugend): Die Eintragung macht nur bekannt, was schon gilt, z. B. beim Istkaufmann oder bei der Prokura. Konstitutiv (rechtsbegründend): Erst die Eintragung erzeugt die Rechtswirkung, z. B. bei der GmbH oder beim Kannkaufmann." },
+      { points: 400, desc: "LF1-G4", afb: "II",
+        q: "Unterscheide Ist-, Kann- und Formkaufmann und nenne je ein Beispiel.",
+        a: "Istkaufmann: Kaufmann wegen seines kaufmännisch eingerichteten Geschäftsbetriebs, z. B. ein großes Autohaus. Kannkaufmann: Kleingewerbe, wird erst durch freiwillige Eintragung Kaufmann, z. B. ein kleiner Kiosk. Formkaufmann: Kaufmann durch die Rechtsform, z. B. GmbH oder AG." },
+      { points: 500, desc: "LF1-G6", afb: "III",
+        q: "Meister Karl betreibt eine kleine Werkstatt ohne Eintragung. Berate ihn begründet, ob er sich ins Handelsregister eintragen lassen sollte.",
+        a: "Vorteile: mehr Ansehen und Kreditwürdigkeit, Führen einer Firma, Prokura erteilen, Schutz des Firmennamens. Nachteile: Buchführungs- und Bilanzierungspflicht nach HGB, Kosten, strengere Regeln des HGB. Vertretbar sind beide Empfehlungen, z. B. „eintragen, wenn er wachsen und Kredite aufnehmen will“; entscheidend ist die Begründung." }
+    ]
+  },
+  {
+    name: "Voll&shy;machten",
+    cards: [
+      { points: 100, desc: "LF1-H1", afb: "I",
+        q: "Erkläre, was man allgemein unter einer Vollmacht versteht.",
+        a: "Eine durch Rechtsgeschäft erteilte Vertretungsmacht: Der Bevollmächtigte darf im Namen eines anderen handeln, z. B. Verträge abschließen." },
+      { points: 200, desc: "LF1-H2", afb: "I",
+        q: "Nenne die drei Arten der Prokura.",
+        a: "Einzelprokura, Gesamtprokura und Filialprokura." },
+      { points: 300, desc: "LF1-H4", afb: "II",
+        q: "Erkläre den Unterschied zwischen Prokura und Handlungsvollmacht.",
+        a: "Prokura berechtigt zu allen Geschäften, die irgendein Handelsgewerbe mit sich bringt, auch zu außergewöhnlichen. Sie wird ausdrücklich erteilt, ins Handelsregister eingetragen, Unterschrift mit ppa. Die Handlungsvollmacht umfasst nur gewöhnliche Geschäfte des eigenen Betriebs, ist formfrei und wird nicht eingetragen, Unterschrift mit i. V. oder i. A." },
+      { points: 400, desc: "LF1-H5", afb: "II",
+        q: "Prokurist Meier will a) ein Grundstück kaufen, b) ein Betriebsgrundstück verkaufen, c) die Bilanz unterschreiben, d) einen Kredit aufnehmen. Was darf er?",
+        a: "a) Ja. b) Nur mit besonderer Befugnis. c) Nein, das ist dem Inhaber vorbehalten. d) Ja, Kreditaufnahme ist von der Prokura gedeckt (anders als bei der Handlungsvollmacht)." },
+      { points: 500, desc: "LF1-H6", afb: "III",
+        q: "Ordne alle Vollmachten nach ihrem Umfang. Welche Vollmacht würdest du einer neuen Leiterin der Teileabteilung geben, die dort alle üblichen Geschäfte selbstständig erledigen soll? Begründe.",
+        a: "Rangfolge: Prokura, allgemeine Handlungsvollmacht, Artvollmacht, Einzelvollmacht. Für die Leiterin passt eine Artvollmacht (alle wiederkehrenden Geschäfte der Teileabteilung) oder eine allgemeine Handlungsvollmacht, wenn sie auch darüber hinaus handeln soll. Prokura wäre zu weitgehend. Entscheidend ist die Begründung." }
+    ]
+  }
+];
+
+var scoreA = 0;
+var scoreB = 0;
+var currentCard = null;
+var doneKeys = {};
+
+function $(id) { return document.getElementById(id); }
+function renderScores() { $("ptsA").textContent = scoreA; $("ptsB").textContent = scoreB; }
+
+function makeCardHandler(cardEl, catIndex, cardIndex) {
+  return function () {
+    var key = catIndex + "-" + cardIndex;
+    if (doneKeys[key]) { return; }
+    openCard(catIndex, cardIndex, cardEl, key);
+  };
+}
+
+function buildBoard() {
+  var board = $("board");
+  board.innerHTML = "";
+  board.style.gridTemplateColumns = "repeat(" + CATEGORIES.length + ", minmax(0,1fr))";
+  var c; var r;
+  for (c = 0; c < CATEGORIES.length; c++) {
+    var head = document.createElement("div");
+    head.className = "cat-head";
+    head.style.background = COLORS[c % COLORS.length];
+    head.innerHTML = CATEGORIES[c].name;
+    board.appendChild(head);
+  }
+  for (r = 0; r < 5; r++) {
+    for (c = 0; c < CATEGORIES.length; c++) {
+      var card = CATEGORIES[c].cards[r];
+      var btn = document.createElement("button");
+      btn.className = "card";
+      btn.type = "button";
+      btn.textContent = card.points;
+      btn.style.color = COLORS[c % COLORS.length];
+      btn.onclick = makeCardHandler(btn, c, r);
+      board.appendChild(btn);
+    }
+  }
+}
+
+function openCard(catIndex, cardIndex, cardEl, key) {
+  var cat = CATEGORIES[catIndex];
+  var card = cat.cards[cardIndex];
+  currentCard = { el: cardEl, key: key, points: card.points };
+  var badge = $("mBadge");
+  badge.innerHTML = cat.name;
+  badge.style.background = COLORS[catIndex % COLORS.length];
+  $("mPoints").textContent = card.points + " Punkte";
+  $("mQuestion").textContent = card.q;
+  $("mAnswerText").textContent = card.a;
+  var meta = "";
+  if (card.desc) { meta = " · " + card.desc; }
+  if (card.afb) { meta = meta + " · AFB " + card.afb; }
+  $("mMeta").textContent = meta;
+  $("mAnswer").className = "answer";
+  $("scoreBtns").className = "scorebtns";
+  $("revealBtn").style.display = "block";
+  updateScoreButtonLabels();
+  $("overlay").className = "overlay open";
+}
+
+function updateScoreButtonLabels() {
+  var nA = $("nameA").value || "Team A";
+  var nB = $("nameB").value || "Team B";
+  $("aRichtig").innerHTML = nA + " richtig <small>+ Punkte</small>";
+  $("aFalsch").innerHTML = nA + " falsch <small>- Punkte</small>";
+  $("bRichtig").innerHTML = nB + " richtig <small>+ Punkte</small>";
+  $("bFalsch").innerHTML = nB + " falsch <small>- Punkte</small>";
+}
+
+function revealAnswer() {
+  $("mAnswer").className = "answer show";
+  $("scoreBtns").className = "scorebtns show";
+  $("revealBtn").style.display = "none";
+}
+function closeOverlay() { $("overlay").className = "overlay"; currentCard = null; }
+function markDoneAndClose() {
+  if (currentCard) { doneKeys[currentCard.key] = true; if (currentCard.el) { currentCard.el.className = "card done"; } }
+  closeOverlay();
+}
+function award(team, isCorrect) {
+  if (!currentCard) { return; }
+  var p = currentCard.points;
+  if (team === "A") {
+    if (isCorrect) { scoreA = scoreA + p; } else { scoreA = scoreA - p; if (scoreA < 0) { scoreA = 0; } }
+  } else {
+    if (isCorrect) { scoreB = scoreB + p; } else { scoreB = scoreB - p; if (scoreB < 0) { scoreB = 0; } }
+  }
+  renderScores();
+  markDoneAndClose();
+}
+function openConfirm() { $("confirmOverlay").className = "overlay open"; }
+function closeConfirm() { $("confirmOverlay").className = "overlay"; }
+function doReset() { scoreA = 0; scoreB = 0; doneKeys = {}; renderScores(); buildBoard(); closeConfirm(); }
+
+document.addEventListener("DOMContentLoaded", function () {
+  buildBoard();
+  renderScores();
+  $("revealBtn").onclick = revealAnswer;
+  $("closeBtn").onclick = closeOverlay;
+  $("aRichtig").onclick = function () { award("A", true); };
+  $("aFalsch").onclick = function () { award("A", false); };
+  $("bRichtig").onclick = function () { award("B", true); };
+  $("bFalsch").onclick = function () { award("B", false); };
+  $("nameA").oninput = updateScoreButtonLabels;
+  $("nameB").oninput = updateScoreButtonLabels;
+  $("resetBtn").onclick = openConfirm;
+  $("confirmYes").onclick = doReset;
+  $("confirmNo").onclick = closeConfirm;
+  $("overlay").onclick = function (e) { if (e.target === $("overlay")) { closeOverlay(); } };
+  $("confirmOverlay").onclick = function (e) { if (e.target === $("confirmOverlay")) { closeConfirm(); } };
+});
+</script>
+</body>
+</html>
