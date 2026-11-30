@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="KI-Werkstatt des Joseph-DuMont-Berufskollegs: Office-Plugins, Skills, Kahoot, Lernspaziergang, HTML-E-Mails und gemeinsame Ablage zur Mikrofortbildung KI in der Schule.">
+<meta name="description" content="KI-Werkstatt des Joseph-DuMont-Berufskollegs: Office-Plugins, Computer use, Skills, Kahoot, Lernspaziergang, HTML-E-Mails und gemeinsame Ablage zur Mikrofortbildung KI in der Schule.">
 <meta name="theme-color" content="#113954">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
@@ -339,6 +339,7 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .copy.is-done{background:#1d7a46;border-color:#1d7a46;color:#fff}
 .pbox.inline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 6px 6px 14px;margin:10px 0 0}
 .pbox.inline .pbox-t{padding:6px 0;font-size:15px}
+#computeruse .pbox.inline .pbox-t{flex:1;min-width:0}#computeruse .pbox.inline .copy{flex:none}
 .mp-view{margin-top:12px}
 .mp-view>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--link);list-style:none;display:inline-flex;align-items:center;gap:6px}
 .mp-view>summary::-webkit-details-marker{display:none}
@@ -883,6 +884,7 @@ html.beamer .blist li{font-size:21px}
   <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/><path d="M13 12l6 6"/></symbol>
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.6 1.6 1.4.4-1.4.6L19 19l-.6-1.4-1.4-.6 1.4-.4z"/></symbol>
 </svg>
@@ -896,6 +898,7 @@ html.beamer .blist li{font-size:21px}
     <div class="nav-links" id="tabs">
       <span class="nav-ind" id="navind" aria-hidden="true"></span>
       <a href="#plugins"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>Plugins</a>
+      <a href="#computeruse"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg>Computer use</a>
       <a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Skills &amp; Projekte</a>
       <a href="#kahoot"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg>Kahoot</a>
       <a href="#spiele"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Lernspiele</a>
@@ -1011,6 +1014,52 @@ html.beamer .blist li{font-size:21px}
     </article>
     <article class="card callout c-4"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz bei Plugins</h3><p>Sobald die Seitenleiste offen ist, liest das Plugin die geöffnete Datei und schickt sie an den Anbieter. Also nie in Notenlisten, Gutachten oder anderen Dateien mit Schülerdaten öffnen. Wenn nötig: Kopie mit erfundenen Namen. Die Schul-IT kann Add-ins im Schulkonto sperren.</p></div></article>
   </div>
+</div></section>
+
+<!-- ============ Computer use ============ -->
+<section id="computeruse" class="sec" aria-labelledby="h-cu"><div class="wrap">
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg></div><div class="eyebrow">Werkzeug · Computer use</div><h2 id="h-cu">Computer use: Wenn es kein Add-in gibt</h2><p class="lead">Für OneNote gibt es kein Claude-Add-in. Mit Computer use bedient Claude die OneNote-App auf deinem Rechner wie ein Mensch: Es schaut auf den Bildschirm, klickt und tippt. Viele Bildungsgänge am JDBK arbeiten mit OneNote, deshalb ist das hier unser Beispiel.</p></div>
+  <div class="grid">
+    <article class="card c-4"><div class="card-head"><h3>Add-in</h3><span class="tag ok">Schnell und genau</span></div><p>Word, Excel, PowerPoint und Outlook. Claude arbeitet direkt in der geöffneten Datei. <b>OneNote ist nicht dabei.</b></p></article>
+    <article class="card c-4"><div class="card-head"><h3>Claude in Chrome</h3><span class="tag">Webseiten</span></div><p>Eine Browser-Erweiterung: Claude klickt sich durch Webseiten, mit deinen Anmeldungen. Klappt auch bei OneNote im Browser, aber dort lassen sich Seiten nicht in ein anderes Notizbuch kopieren.</p></article>
+    <article class="card c-4"><div class="card-head"><h3>Computer use</h3><span class="tag">Programme</span></div><p>Für alles ohne Add-in, zum Beispiel die OneNote-App am Mac oder unter Windows. Der langsamste Weg, aber der, der fast überall geht.</p></article>
+  </div>
+
+  <div class="grid mt" style="margin-top:clamp(20px,3vw,32px)">
+    <article class="card c-7"><h3>Beispiel aus der Praxis: Vorlagen in „Mein Notizbuch“ kopieren</h3>
+      <p>Acht Vorlagen-Seiten (Kann-Liste, Seitenlayout, Eselsbrücke, Begriffsbox …) lagen im Kursnotizbuch eines Bildungsgangs und sollten in das eigene Notizbuch. Im Browser bietet OneNote dafür nur Abschnitte <b>desselben</b> Notizbuchs an. Also hat Claude die OneNote-App übernommen:</p>
+      <ol class="steps"><li>Kursnotizbuch in der App geöffnet, Abschnitt „Vorlagen“ gewählt</li><li>Alle acht Seiten markiert (erste Seite anklicken, letzte mit Umschalt-Taste)</li><li>Rechtsklick → „Seite kopieren nach …“ → Mein Notizbuch › Vorlagen</li><li>Ergebnis im Ziel-Notizbuch geprüft. Die Originale bleiben unverändert.</li></ol>
+      <p class="note" style="margin-top:12px">Dauer: wenige Minuten, du kannst nebenbei weiterarbeiten. Nur für das Markieren mehrerer Seiten hat Claude kurz den ganzen Bildschirm übernommen. Das musstest du vorher bestätigen.</p>
+      <div class="pbox inline" style="margin-top:16px"><p class="pbox-t">Kopiere in der OneNote-App alle Seiten aus dem Abschnitt „Vorlagen“ im Notizbuch „[Name des Kursnotizbuchs]“ in „Mein Notizbuch“, Abschnitt „Vorlagen“.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+    </article>
+    <article class="card c-5"><h3>So schaltest du es ein</h3>
+      <ol class="steps"><li>Claude-Desktop-App installieren (Mac oder Windows)</li><li>Einstellungen → „Computer use“ einschalten</li><li>Aufgabe in den Chat schreiben, z. B. mit dem Prompt links</li><li>Claude fragt, welche Programme es bedienen darf. Nur das nötige freigeben, hier: OneNote</li></ol>
+      <ul class="checks minus" style="margin-top:14px"><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Nur in bezahlten Einzel-Abos von Claude (Pro, Max), nicht im kostenlosen Konto, Funktion noch in der Testphase</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Rechner muss wach sein, die Claude-App geöffnet</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Langsamer als ein Add-in. Für Word, Excel und PowerPoint lieber das <a href="#plugins">Add-in</a> nehmen</span></li></ul>
+    </article>
+  </div>
+
+  <h3 class="sub">Weitere Ideen für OneNote</h3>
+  <p class="subp">Alles Aufgaben ohne Schülerdaten. Genau dafür ist Computer use gut geeignet.</p>
+  <div class="grid">
+    <article class="card c-4"><h3>Notizbuch einrichten</h3><p>Abschnitte für ein neues Schuljahr oder Lernfeld anlegen, benennen und sortieren.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Lege in „Mein Notizbuch“ in der OneNote-App die Abschnitte LF 1 bis LF 6 an.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
+    <article class="card c-4"><h3>Vorlagen weitergeben</h3><p>Fertige Arbeitsseiten aus „Mein Notizbuch“ in die Inhaltsbibliothek eines Kursnotizbuchs kopieren.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Kopiere die Seite „Kannliste“ aus „Mein Notizbuch“ in die Inhaltsbibliothek von „[Kursnotizbuch]“.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
+    <article class="card c-4"><h3>Aufräumen</h3><p>Leere oder doppelte Seiten finden und dir als Liste zeigen. Löschen machst du selbst.</p><div class="pbox inline" style="margin-top:12px"><p class="pbox-t">Zeig mir in „Mein Notizbuch“ alle leeren oder doppelten Seiten. Lösche nichts.</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div></article>
+  </div>
+
+  <div class="callout" style="margin-top:clamp(28px,4vw,48px)"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz: Hier wird es heikel</h3>
+    <p>Bei Computer use schickt Claude laufend <b>Bildschirmfotos</b> an Anthropic, bei Claude in Chrome den <b>Inhalt der Webseiten</b>. Claude sieht dabei alles, was im freigegebenen Programm steht, nicht nur das, was für die Aufgabe nötig ist.</p>
+    <ul class="checks minus" style="margin-top:12px">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>OneNote zeigt mehr als gedacht:</b> Ist die App freigegeben, sieht Claude alle Notizbücher. Beim Beispiel oben standen im Kopieren-Dialog die Abschnitte eines anderen Kursnotizbuchs, mit den Namen von Schüler*innen. Kursnotizbücher enthalten Arbeiten und Namen der Klasse, also personenbezogene Daten.</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Privates Abo, kein Schulvertrag:</b> Computer use gibt es nur in privaten Abos. Für Schülerdaten fehlt damit die Grundlage (Auftragsverarbeitung über die Schule). Ob und wofür die Nutzung erlaubt ist, klärt die*der Datenschutzbeauftragte der Schule.</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span><b>Claude in Chrome nutzt deine Anmeldungen:</b> Teams, OneNote, Mail und SharePoint der Schule sind damit erreichbar. Webseiten können außerdem versteckte Anweisungen an die KI enthalten.</span></li>
+    </ul>
+    <ul class="checks" style="margin-top:12px">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nur für Aufgaben <b>ohne Schülerdaten</b>: Vorlagen, eigenes Material, Ordnung im eigenen Notizbuch</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Vorher Fenster und Tabs mit Schülerdaten, Noten oder Gutachten schließen</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Nur die Programme freigeben, die Claude wirklich braucht, und zuschauen, wenn es den Bildschirm übernimmt</span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In den Claude-Einstellungen unter Datenschutz prüfen, ob deine Chats zum Training genutzt werden dürfen, und das bei Bedarf ausschalten</span></li>
+    </ul>
+  </div></div>
 </div></section>
 
 <!-- ============ Skills und Projekte ============ -->
