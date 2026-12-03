@@ -227,7 +227,12 @@ button{font:inherit;color:inherit}
 .sec:nth-of-type(even){background:var(--surface-2)}
 :root[data-theme=dark] .sec:nth-of-type(even){background:#0c1522}
 .sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;margin-bottom:clamp(36px,4.5vw,56px)}
-.sec-head>.eyebrow,.sec-head>h2,.sec-head>.lead{grid-column:2}
+.sec-head>.eyebrow,.sec-head>h2,.sec-head>h3,.sec-head>.lead{grid-column:2}
+.subtopic{margin-top:clamp(56px,6vw,88px);padding-top:clamp(36px,4.5vw,56px);border-top:1px dashed var(--line)}
+.sec-head.subhead{margin-bottom:clamp(24px,3vw,36px)}
+.sec-head.subhead h3{margin:0;font-size:clamp(1.4rem,2.4vw,1.95rem);letter-spacing:-.025em;line-height:1.2}
+.sec-head.subhead .sec-ic{width:44px;height:44px;border-radius:13px}
+.sec-head.subhead .sec-ic .icon{width:21px;height:21px}
 .sec-ic{grid-row:span 3;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--primary);color:#fff;box-shadow:var(--shadow-sm),inset 0 0 0 1px rgba(255,255,255,.12)}
 .sec-ic .icon{width:25px;height:25px}
 .eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -821,7 +826,7 @@ html.beamer .blist li{font-size:21px}
 }
 @media (max-width:760px){
   .sec-head{grid-template-columns:minmax(0,1fr)}
-  .sec-head>.eyebrow,.sec-head>h2,.sec-head>.lead,.exwrap{grid-column:1}
+  .sec-head>.eyebrow,.sec-head>h2,.sec-head>h3,.sec-head>.lead,.exwrap{grid-column:1}
   .sec-ic{-webkit-box-reflect:below 0 linear-gradient(transparent,transparent)}
   .tabhead .ki-hint{display:none}
 }
@@ -924,7 +929,6 @@ html.beamer .blist li{font-size:21px}
       <a href="#plugins"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg>Plugins</a>
       <a href="#computeruse"><svg class="icon" aria-hidden="true"><use href="#i-cursor"/></svg>Computer use</a>
       <a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Skills &amp; Projekte</a>
-      <a href="#kahoot"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg>Kahoot</a>
       <a href="#spiele"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Lernspiele</a>
       <a href="#klassenarbeit"><svg class="icon" aria-hidden="true"><use href="#i-exam"/></svg>Klassenarbeit</a>
       <a href="#webanwendung"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Webanwendung</a>
@@ -974,8 +978,8 @@ html.beamer .blist li{font-size:21px}
         <li><label><input type="checkbox" data-id="word"><span>Ich habe das Plugin für Word installiert.</span></label><a href="#plugins" aria-label="Zum Abschnitt Office-Plugins"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="skillwas"><span>Ich weiß, was ein Skill ist.</span></label><a href="#skills" aria-label="Zum Abschnitt Skills und Projekte"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="skillnutzen"><span>Ich nutze Skills.</span></label><a href="#skills" aria-label="Zum Abschnitt Skills und Projekte"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><label><input type="checkbox" data-id="kahootschnell"><span>Ich weiß, wie ich schnell ein Kahoot erstelle und verfügbar mache.</span></label><a href="#kahoot" aria-label="Zum Abschnitt Kahoot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        <li><label><input type="checkbox" data-id="kahootplugin"><span>Ich habe das Plugin für Kahoot installiert.</span></label><a href="#kahoot" aria-label="Zum Abschnitt Kahoot"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><label><input type="checkbox" data-id="kahootschnell"><span>Ich weiß, wie ich schnell ein Kahoot erstelle und verfügbar mache.</span></label><a href="#kahoot" aria-label="Zum Unterthema Kahoot bei den Plugins"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><label><input type="checkbox" data-id="kahootplugin"><span>Ich habe das Plugin für Kahoot installiert.</span></label><a href="#kahoot" aria-label="Zum Unterthema Kahoot bei den Plugins"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="computeruse"><span>Ich kenne die Funktion Computer use.</span></label><a href="#computeruse" aria-label="Zum Abschnitt Computer use"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="webapps"><span>Ich habe Webanwendungen für meine Schüler*innen erstellt.</span></label><a href="#webanwendung" aria-label="Zum Abschnitt Webanwendung"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="htmlmail"><span>Ich kann eine HTML-Mail erstellen und versenden.</span></label><a href="#mails" aria-label="Zum Abschnitt E-Mails"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -1013,7 +1017,7 @@ html.beamer .blist li{font-size:21px}
 
 <!-- ============ Office-Plugins ============ -->
 <section id="plugins" class="sec" aria-labelledby="h-plugins"><div class="wrap">
-  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></div><div class="eyebrow">Grundlagen · 01</div><h2 id="h-plugins">Office-Plugins</h2><p class="lead">Die KI arbeitet direkt in Word, Excel und PowerPoint. Kein Kopieren mehr zwischen Fenstern.</p></div>
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></div><div class="eyebrow">Grundlagen · 01</div><h2 id="h-plugins">Plugins: Office und Kahoot</h2><p class="lead">Die KI arbeitet direkt in Word, Excel und PowerPoint. Kein Kopieren mehr zwischen Fenstern. Als Unterthema: Kahoot-Quizze direkt aus dem eigenen Material.</p></div>
   <div class="grid">
     <article class="card c-8">
       <div class="tabhead"><span class="tablabel">Deine KI:</span><div class="tabs" role="tablist" aria-label="KI wählen: Office-Plugins" data-ki>
@@ -1038,6 +1042,51 @@ html.beamer .blist li{font-size:21px}
       </div>
     </article>
     <article class="card callout c-4"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz bei Plugins</h3><p>Sobald die Seitenleiste offen ist, liest das Plugin die geöffnete Datei und schickt sie an den Anbieter. Also nie in Notenlisten, Gutachten oder anderen Dateien mit Schülerdaten öffnen. Wenn nötig: Kopie mit erfundenen Namen. Die Schul-IT kann Add-ins im Schulkonto sperren.</p></div></article>
+  </div>
+
+  <!-- Unterthema: Kahoot -->
+  <div class="subtopic" id="kahoot" aria-labelledby="h-kahoot" role="region">
+  <div class="sec-head subhead"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg></div><div class="eyebrow"><span class="tag">Unterthema</span>Plugins · Kahoot</div><h3 id="h-kahoot">Kahoot-Plugin: Quiz aus dem eigenen Material</h3><p class="lead">Aus Arbeitsblatt, Lernsituation oder Kann-Liste wird ein spielbares Quiz. Mit Claude und ChatGPT landet es per Plugin direkt im Kahoot-Konto, mit Gemini über die Excel-Vorlage.</p></div>
+  <article class="card">
+    <div class="tabhead"><span class="tablabel">Deine KI:</span><div class="tabs" role="tablist" aria-label="KI wählen: Kahoot" data-ki>
+      <button type="button" role="tab" id="kt-claude" aria-controls="kp-claude" aria-selected="true" tabindex="0" data-k="claude">Claude</button>
+      <button type="button" role="tab" id="kt-chatgpt" aria-controls="kp-chatgpt" aria-selected="false" tabindex="-1" data-k="chatgpt">ChatGPT</button>
+      <button type="button" role="tab" id="kt-gemini" aria-controls="kp-gemini" aria-selected="false" tabindex="-1" data-k="gemini">Gemini</button>
+    </div><span class="ki-hint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Gilt für alle KI-Reiter der Seite</span></div>
+    <div role="tabpanel" id="kp-claude" aria-labelledby="kt-claude" tabindex="0" class="kipanel">
+      <div>
+        <div class="card-head"><h3>Kahoot-Verbindung</h3><span class="tag ok">Direkt ins Kahoot-Konto</span></div>
+        <ol class="steps"><li>In Claude unter <b>Einstellungen → Konnektoren</b> „Kahoot“ verbinden</li><li>Material anhängen: „Erstelle ein Kahoot mit 15 Fragen dazu“</li><li>Claude legt das Quiz in deinem Kahoot-Konto an</li></ol>
+        <div class="pbox inline"><p class="pbox-t">Erstelle ein Kahoot mit 15 Fragen dazu</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+        <p class="note" style="margin-top:14px">Ohne Verbindung: Der Skill „Kahoot-Vorlage“ (im Reiter Gemini) erstellt eine Excel-Datei zum Importieren.</p>
+      </div>
+      <img class="pic wide" src="kahoot.jpg" width="1000" height="667" alt="Kahoot-Illustration: Menschen spielen ein Quiz auf Tablets und Handys" loading="lazy">
+    </div>
+    <div role="tabpanel" id="kp-chatgpt" aria-labelledby="kt-chatgpt" tabindex="0" class="kipanel" hidden>
+      <div>
+        <div class="card-head"><h3>App „Kahoot Creator“</h3><span class="tag ok">Direkt ins Kahoot-Konto</span></div>
+        <ol class="steps"><li>Neuen Chat starten, auf <b>„+“ → „Mehr“ → „Kahoot Creator“</b> klicken</li><li>Material anhängen, z. B. „Mach daraus 10 Fragen“</li><li>Entwurf über den Button im Kahoot-Konto öffnen und fertigstellen</li></ol>
+        <div class="pbox inline"><p class="pbox-t">Mach daraus 10 Fragen</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
+        <p class="note" style="margin-top:14px">Bis zu 20 Fragen pro Anfrage, Entwurf im Chat weiter bearbeitbar.</p>
+      </div>
+      <img class="pic wide" src="kahoot.jpg" width="1000" height="667" alt="Kahoot-Illustration: Menschen spielen ein Quiz auf Tablets und Handys" loading="lazy">
+    </div>
+    <div role="tabpanel" id="kp-gemini" aria-labelledby="kt-gemini" tabindex="0" hidden>
+      <div class="kipanel">
+        <div>
+          <div class="card-head"><h3>Über die Excel-Vorlage</h3><span class="tag">Keine Kahoot-Anbindung</span></div>
+          <ol class="steps"><li>Masterprompt „Kahoot-Vorlage“ (hier im Reiter) und Material in Gemini hochladen</li><li>Gemini erstellt die Fragen als Excel-Datei (.xlsx)</li><li>In Kahoot: <b>Hinzufügen → Importieren → Tabelle importieren</b></li></ol>
+          <p class="note" style="margin-top:14px">Importiert werden nur Quizfragen. Wahr/Falsch kommt als Quizfrage mit zwei Antworten an.</p>
+        </div>
+        <div id="kahootcards" class="stackcol"></div>
+      </div>
+      <div class="inset mt">
+        <h3>So kommt die Excel-Datei in Kahoot</h3>
+        <ol class="steps"><li>In Kahoot auf <b>Erstellen</b> klicken</li><li>Links auf <b>Hinzufügen</b> → <b>Importieren</b></li><li><b>Tabelle importieren</b> wählen und die Datei „… (Import).xlsx“ hochladen</li><li>Fragen prüfen, ggf. Bilder ergänzen, speichern</li></ol>
+        <p class="note" style="margin-top:16px">Die Lösungsdatei mit Belegen bleibt bei dir und wird nicht importiert. Der Masterprompt funktioniert in jeder KI. Je nach Kahoot-Tarif hat Kahoot auch einen eigenen KI-Generator, z. B. aus einer PDF.</p>
+      </div>
+    </div>
+  </article>
   </div>
 </div></section>
 
@@ -1120,51 +1169,6 @@ html.beamer .blist li{font-size:21px}
     <details class="acc card c-6"><summary><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Gemini Notebook (früher NotebookLM)</summary><div class="acc-body"><p>Stark bei genauen Quellenangaben und Audio- oder Video-Zusammenfassungen. Eng mit Gemini verbunden, keine offizielle Verbindung zu Claude.</p></div></details>
     <article class="card callout c-6"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Datenschutz bei Skills und Prompts</h3><p>Material, das du hochlädst, landet beim KI-Anbieter. Keine Schülerdaten, keine echten Namen, keine Noten.</p></div></article>
   </div>
-</div></section>
-
-<!-- ============ Kahoot ============ -->
-<section id="kahoot" class="sec" aria-labelledby="h-kahoot"><div class="wrap">
-  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg></div><div class="eyebrow">Werkzeug · 03</div><h2 id="h-kahoot">Kahoot aus dem eigenen Material</h2><p class="lead">Aus Arbeitsblatt, Lernsituation oder Kann-Liste wird ein spielbares Quiz. So geht es mit jeder der drei KIs.</p></div>
-  <article class="card">
-    <div class="tabhead"><span class="tablabel">Deine KI:</span><div class="tabs" role="tablist" aria-label="KI wählen: Kahoot" data-ki>
-      <button type="button" role="tab" id="kt-claude" aria-controls="kp-claude" aria-selected="true" tabindex="0" data-k="claude">Claude</button>
-      <button type="button" role="tab" id="kt-chatgpt" aria-controls="kp-chatgpt" aria-selected="false" tabindex="-1" data-k="chatgpt">ChatGPT</button>
-      <button type="button" role="tab" id="kt-gemini" aria-controls="kp-gemini" aria-selected="false" tabindex="-1" data-k="gemini">Gemini</button>
-    </div><span class="ki-hint"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>Gilt für alle KI-Reiter der Seite</span></div>
-    <div role="tabpanel" id="kp-claude" aria-labelledby="kt-claude" tabindex="0" class="kipanel">
-      <div>
-        <div class="card-head"><h3>Kahoot-Verbindung</h3><span class="tag ok">Direkt ins Kahoot-Konto</span></div>
-        <ol class="steps"><li>In Claude unter <b>Einstellungen → Konnektoren</b> „Kahoot“ verbinden</li><li>Material anhängen: „Erstelle ein Kahoot mit 15 Fragen dazu“</li><li>Claude legt das Quiz in deinem Kahoot-Konto an</li></ol>
-        <div class="pbox inline"><p class="pbox-t">Erstelle ein Kahoot mit 15 Fragen dazu</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
-        <p class="note" style="margin-top:14px">Ohne Verbindung: Der Skill „Kahoot-Vorlage“ (im Reiter Gemini) erstellt eine Excel-Datei zum Importieren.</p>
-      </div>
-      <img class="pic wide" src="kahoot.jpg" width="1000" height="667" alt="Kahoot-Illustration: Menschen spielen ein Quiz auf Tablets und Handys" loading="lazy">
-    </div>
-    <div role="tabpanel" id="kp-chatgpt" aria-labelledby="kt-chatgpt" tabindex="0" class="kipanel" hidden>
-      <div>
-        <div class="card-head"><h3>App „Kahoot Creator“</h3><span class="tag ok">Direkt ins Kahoot-Konto</span></div>
-        <ol class="steps"><li>Neuen Chat starten, auf <b>„+“ → „Mehr“ → „Kahoot Creator“</b> klicken</li><li>Material anhängen, z. B. „Mach daraus 10 Fragen“</li><li>Entwurf über den Button im Kahoot-Konto öffnen und fertigstellen</li></ol>
-        <div class="pbox inline"><p class="pbox-t">Mach daraus 10 Fragen</p><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div>
-        <p class="note" style="margin-top:14px">Bis zu 20 Fragen pro Anfrage, Entwurf im Chat weiter bearbeitbar.</p>
-      </div>
-      <img class="pic wide" src="kahoot.jpg" width="1000" height="667" alt="Kahoot-Illustration: Menschen spielen ein Quiz auf Tablets und Handys" loading="lazy">
-    </div>
-    <div role="tabpanel" id="kp-gemini" aria-labelledby="kt-gemini" tabindex="0" hidden>
-      <div class="kipanel">
-        <div>
-          <div class="card-head"><h3>Über die Excel-Vorlage</h3><span class="tag">Keine Kahoot-Anbindung</span></div>
-          <ol class="steps"><li>Masterprompt „Kahoot-Vorlage“ (hier im Reiter) und Material in Gemini hochladen</li><li>Gemini erstellt die Fragen als Excel-Datei (.xlsx)</li><li>In Kahoot: <b>Hinzufügen → Importieren → Tabelle importieren</b></li></ol>
-          <p class="note" style="margin-top:14px">Importiert werden nur Quizfragen. Wahr/Falsch kommt als Quizfrage mit zwei Antworten an.</p>
-        </div>
-        <div id="kahootcards" class="stackcol"></div>
-      </div>
-      <div class="inset mt">
-        <h3>So kommt die Excel-Datei in Kahoot</h3>
-        <ol class="steps"><li>In Kahoot auf <b>Erstellen</b> klicken</li><li>Links auf <b>Hinzufügen</b> → <b>Importieren</b></li><li><b>Tabelle importieren</b> wählen und die Datei „… (Import).xlsx“ hochladen</li><li>Fragen prüfen, ggf. Bilder ergänzen, speichern</li></ol>
-        <p class="note" style="margin-top:16px">Die Lösungsdatei mit Belegen bleibt bei dir und wird nicht importiert. Der Masterprompt funktioniert in jeder KI. Je nach Kahoot-Tarif hat Kahoot auch einen eigenen KI-Generator, z. B. aus einer PDF.</p>
-      </div>
-    </div>
-  </article>
 </div></section>
 
 <!-- ============ Lernspiele im Klassenverband ============ -->
@@ -2230,11 +2234,12 @@ function reveal(){
 }
 function runSearch(){
   const t=q.value.trim();clearMarks();
-  if(t.length<2){cards.forEach(c=>c.classList.remove("hidden"));sections.forEach(s=>s.classList.remove("hidden"));nohits.classList.remove("on");hits.textContent=t?"Bitte mindestens 2 Zeichen eingeben":"";spyNow();return}
+  if(t.length<2){cards.forEach(c=>c.classList.remove("hidden"));sections.forEach(s=>s.classList.remove("hidden"));document.querySelectorAll(".subtopic").forEach(p=>p.classList.remove("hidden"));nohits.classList.remove("on");hits.textContent=t?"Bitte mindestens 2 Zeichen eingeben":"";spyNow();return}
   let n=0;const low=t.toLowerCase();
   cards.forEach(c=>{const ok=textOf(c).toLowerCase().includes(low);c.classList.toggle("hidden",!ok);if(ok){n++;markIn(c,t)}});
   sections.forEach(s=>{const head=s.querySelector(".sec-head");if(head&&textOf(head).toLowerCase().includes(low))s.querySelectorAll(".hidden").forEach(c=>{if(cards.includes(c))c.classList.remove("hidden")});
     const any=cards.some(c=>s.contains(c)&&!c.classList.contains("hidden"));s.classList.toggle("hidden",!any)});
+  document.querySelectorAll(".subtopic").forEach(p=>p.classList.toggle("hidden",!cards.some(c=>p.contains(c)&&!c.classList.contains("hidden"))));
   reveal();
   hits.textContent=n===1?"1 Treffer für „"+t+"“":n+" Treffer für „"+t+"“";nohits.classList.toggle("on",!sections.some(s=>!s.classList.contains("hidden")));
   spyNow();
