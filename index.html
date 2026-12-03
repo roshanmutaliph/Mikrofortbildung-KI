@@ -854,6 +854,8 @@ html.beamer .blist li{font-size:21px}
 .ka-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
 .ka-fig{margin:0}
 .ka-wide{grid-column:1/-1}
+.ka-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+@media (max-width:760px){.ka-cols{grid-template-columns:minmax(0,1fr)}}
 .ka-fig a{display:block;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(17,57,84,.45);transition:transform .2s,box-shadow .2s}
 .ka-fig a:hover{transform:translateY(-2px);box-shadow:0 16px 36px -18px rgba(17,57,84,.55)}
 .ka-img{display:block;width:100%;height:auto}
@@ -1279,6 +1281,22 @@ html.beamer .blist li{font-size:21px}
     <div class="callout c-6"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div><h3>Datenschutz und Verantwortung</h3>
       <p>Keine Namen, nur Kennungen. Die Antworten liegen in einer Google-Tabelle im Konto der Lehrkraft. Für die KI-Korrektur gehen Aufgabe, Raster und Antworttext an Claude (bei Fotos auch Bild und Kennung). Vor dem Einschalten die*den Datenschutzbeauftragte*n fragen. Den Lehrer-Link nie weitergeben. Die KI macht nur Vorschläge: <b>Die Note legst du fest.</b></p></div></div>
   </div>
+
+  <article class="card ka-adv" style="margin-top:clamp(20px,3vw,32px)">
+    <div class="card-head"><h3>Gut zu wissen: eine Advanced-Anwendung</h3><span class="tag acc">Advanced</span></div>
+    <p>Die App ist kein fertiges Produkt zum Herunterladen, sondern ein eigenes Programm. Wer sie nachbauen will, braucht Zeit und etwas Technikverständnis:</p>
+    <ul class="ka-list ka-cols">
+      <li><b>Google Apps Script:</b> Der ganze Code läuft als Skript im eigenen Google-Konto. Er muss als Web-App bereitgestellt werden („Ausführen als: Ich“, „Zugriff: Jeder“), und nach jeder Änderung braucht es eine neue Version der Bereitstellung</li>
+      <li><b>Einrichtung im Skript-Editor:</b> Google-Tabelle, Drive-Ordner und der geheime Lehrer-Link entstehen durch Funktionen, die man einmal selbst ausführt und dabei Berechtigungen für Drive, Tabellen und externe Abrufe erteilt</li>
+      <li><b>API-Schnittstelle zu Claude:</b> Für die KI-Korrektur braucht es einen eigenen API-Schlüssel aus der Claude Console, hinterlegt in den Skripteigenschaften. Die API wird nach Nutzung bezahlt, das Guthaben muss aufgeladen sein. Das ist ein anderer Zugang als ein Claude-Abo</li>
+      <li><b>GitHub:</b> Die Begleitseite, die du gerade liest, liegt bei GitHub (GitHub Pages). Die App selbst läuft komplett über Google</li>
+      <li><b>Technik im Raum:</b> Ein iPad je Schüler*in und WLAN, das 30 Geräte gleichzeitig trägt. Fällt das WLAN aus, sichert die App lokal, aber Start und Abgabe brauchen Verbindung</li>
+      <li><b>Grenzen von Google:</b> Apps Script hat Tageskontingente und Laufzeitgrenzen. Bei vielen gleichzeitigen Abgaben mit KI-Korrektur kann es einige Sekunden dauern</li>
+      <li><b>Datenschutz klären:</b> Die Daten liegen im eigenen Google-Konto, die KI-Korrektur schickt Antworttexte an Anthropic. Beides vorher mit Schulleitung und Datenschutzbeauftragten abstimmen</li>
+      <li><b>Pflege:</b> Kein Support und keine automatischen Updates. Fehler und Anpassungen (z. B. neue Aufgabenformate) behebt man selbst, am besten mit Hilfe einer KI</li>
+    </ul>
+    <p class="note" style="margin-top:14px">Tipp: Vor dem ersten Ernstfall mit ein paar Test-Kennungen einen kompletten Durchgang spielen und die Test-Teilnahmen danach löschen.</p>
+  </article>
 </div></section>
 
 <!-- ============ Praxis: Wer macht was? ============ -->
