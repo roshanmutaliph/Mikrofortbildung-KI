@@ -843,6 +843,27 @@ html.beamer .blist li{font-size:21px}
 .gm-sea i.h{background:#7a2a22}.gm-sea i.h::after{content:"";position:absolute;inset:20%;border-radius:50%;background:#ef4b3c}
 .gm-sea i.s{background:#4b5c62;box-shadow:inset 0 0 0 2px #ef4b3c}
 .gm-play{margin-top:16px}
+
+/* Klassenarbeit-App */
+.c-3{grid-column:span 3}
+.ka-flow .card{padding-top:clamp(20px,2.2vw,26px)}
+.ka-nr{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand-fg);border:1px solid var(--brand-line);font-weight:800;margin-bottom:10px}
+.ka-list{list-style:none;display:grid;gap:8px;margin:10px 0 0;padding:0}
+.ka-list li{position:relative;padding-left:16px;color:var(--ink-2);line-height:1.5;font-size:15px}
+.ka-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand-fg)}
+.ka-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.ka-fig{margin:0}
+.ka-wide{grid-column:1/-1}
+.ka-fig a{display:block;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(17,57,84,.45);transition:transform .2s,box-shadow .2s}
+.ka-fig a:hover{transform:translateY(-2px);box-shadow:0 16px 36px -18px rgba(17,57,84,.55)}
+.ka-img{display:block;width:100%;height:auto}
+.ka-fig figcaption{margin-top:10px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.card.ka-fig figcaption{margin-top:12px}
+.ka-dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 16px;margin:12px 0 0}
+.ka-dl dt{font-weight:700;color:var(--ink)}
+.ka-dl dd{margin:0;color:var(--ink-2);line-height:1.5}
+@media (max-width:1100px){.c-3{grid-column:span 6}}
+@media (max-width:760px){.c-3{grid-column:span 12}.ka-shots{grid-template-columns:minmax(0,1fr)}.ka-dl{grid-template-columns:minmax(0,1fr)}.ka-dl dd{margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -856,6 +877,7 @@ html.beamer .blist li{font-size:21px}
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
   <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
   <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 4.9l-1 4.2a2.3 2.3 0 0 1-4 .9L14.3 16H9.7L8.1 18a2.3 2.3 0 0 1-4-.9l-1-4.2A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></symbol>
   <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></symbol>
   <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 22l2-7 3 3v6M9 12l2-4 4 2 2 3M7 13l2-5"/></symbol>
   <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
@@ -901,6 +923,7 @@ html.beamer .blist li{font-size:21px}
       <a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Skills &amp; Projekte</a>
       <a href="#kahoot"><svg class="icon" aria-hidden="true"><use href="#i-quiz"/></svg>Kahoot</a>
       <a href="#spiele"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>Lernspiele</a>
+      <a href="#klassenarbeit"><svg class="icon" aria-hidden="true"><use href="#i-exam"/></svg>Klassenarbeit</a>
       <a href="#webanwendung"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Webanwendung</a>
       <a href="#lernspaziergang"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Lernspaziergang</a>
       <a href="#mails"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>E-Mails</a>
@@ -1176,6 +1199,85 @@ html.beamer .blist li{font-size:21px}
     <article class="card c-5"><h3>Welches Spiel wann?</h3>
       <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Jeopardy:</b> wenn es um Leistung geht. Wer mehr kann, holt mehr Punkte. Gut kurz vor der Klassenarbeit</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Schiffe versenken:</b> wenn alle mitfiebern sollen. Der Zufall gleicht aus, auch bei sehr gemischten Klassen</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Beide laufen offline im Browser, Spielstände bleiben nur auf dem Gerät</span></li></ul>
       <ul class="checks minus" style="margin-top:12px"><li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Musterlösungen vor dem Einsatz prüfen, besonders bei Gesetzen und Beträgen</span></li></ul></article>
+  </div>
+</div></section>
+
+<!-- ============ Klassenarbeit-App ============ -->
+<section id="klassenarbeit" class="sec" aria-labelledby="h-ka"><div class="wrap">
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-exam"/></svg></div><div class="eyebrow">Werkzeug · Klassenarbeit-App</div><h2 id="h-ka">Klassenarbeiten auf dem iPad schreiben</h2><p class="lead">Eine eigene Web-App (Google Apps Script) für digitale Klassenarbeiten: Die Schüler*innen scannen einen QR-Code und schreiben im Browser. Geschlossene Aufgaben bewertet die App sofort, offene Antworten bewertet eine KI vorläufig nach deinem Raster. Du siehst alles live und entscheidest am Ende selbst über die Punkte.</p></div>
+
+  <div class="grid ka-flow">
+    <article class="card c-3"><span class="ka-nr">1</span><h3>Vorbereiten</h3>
+      <ul class="ka-list"><li><b>Durchgang anlegen:</b> Klasse, Tag, Dauer (1 bis 240 Min.), Klassenarbeit oder Nachschreiben</li><li><b>Aufgaben</b> im Editor anlegen, als Excel-Vorlage hochladen oder aus einem anderen Durchgang übernehmen</li><li><b>Einstellungen:</b> Nebenrechnungsblatt, Foto danach, Taschenrechner, Notenschlüssel</li></ul></article>
+    <article class="card c-3"><span class="ka-nr">2</span><h3>Anmelden lassen</h3>
+      <ul class="ka-list"><li>Reiter <b>„Folien für den Prowise“</b> öffnen: Der QR-Code für diese Klasse ist schon fertig</li><li><b>„Im Vollbild zeigen“</b> und an die Wand werfen</li><li>Schüler*innen scannen und melden sich mit ihrer <b>Kennung</b> an, z. B. 7MM</li></ul></article>
+    <article class="card c-3"><span class="ka-nr">3</span><h3>Starten und beobachten</h3>
+      <ul class="ka-list"><li>In der Lehrer-Übersicht <b>„für alle starten“</b> tippen (zur Sicherheit zweimal)</li><li>Alle iPads springen gleichzeitig zu den Aufgaben, die Zeit läuft</li><li>Die <b>Live-Übersicht</b> zeigt alle 10 Sekunden den Stand</li></ul></article>
+    <article class="card c-3"><span class="ka-nr">4</span><h3>Auswerten und zurückgeben</h3>
+      <ul class="ka-list"><li><b>KI-Vorschläge</b> für offene Aufgaben prüfen und bestätigen</li><li>Teilpunkte für <b>Rechenwege</b> nach Foto oder Papier vergeben</li><li><b>Rückgabe-PDFs</b>, Excel-Datei und Rückmeldebögen zur Kann-Liste erstellen</li></ul></article>
+  </div>
+
+  <h3 class="sub">Der QR-Code für die Anmeldung</h3>
+  <p class="subp">Für jeden Durchgang erzeugt die Lehrer-Übersicht automatisch eine Folie mit QR-Code und Kurzanleitung. Der Code führt <b>direkt in die Klassenarbeit dieser Klasse</b>: Wer ihn scannt, muss nichts auswählen und landet nie in der Arbeit einer anderen Klasse.</p>
+  <div class="grid">
+    <figure class="card c-8 ka-fig"><a href="ka-lehrer-qr-vollbild.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-lehrer-qr-vollbild.jpg" width="1400" height="875" alt="Vollbild-Folie: links ein großer QR-Code, rechts fünf Schritte „So geht’s los“: scannen, Kennung eingeben, warten, Seite nicht verlassen, am Ende abgeben" loading="lazy"></a>
+      <figcaption>Die QR-Folie im Vollbild am Prowise-Display (Beispiel, der Code führt hier nirgendwohin)</figcaption></figure>
+    <article class="card c-4"><h3>So zeigst du die Folie</h3>
+      <ol class="steps"><li>Oben den Durchgang (die Klasse) wählen</li><li>Reiter „Folien für den Prowise“ öffnen</li><li>„Im Vollbild zeigen“ tippen</li><li>Blättern mit Pfeiltasten oder Tippen links/rechts, schließen mit Esc oder „Beenden“</li></ol>
+      <ul class="checks" style="margin-top:16px"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Folie 2 zeigt das <b>Nebenrechnungsblatt</b> mit Feldern für jede Rechenaufgabe</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Beide Folien als PNG herunterladen oder in Google Drive speichern</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Der Code entsteht im Browser, ohne fremden Dienst</span></li></ul></article>
+  </div>
+
+  <h3 class="sub">So sieht es für die Schüler*innen aus</h3>
+  <p class="subp">Die Seite läuft im Browser des iPads, ohne Installation und ohne Konto. Statt eines Namens gibt es nur eine <b>Kennung</b>: Nummer in der Klassenliste (1 bis 30) und Anfangsbuchstaben von Vor- und Nachname, z. B. <b>7MM</b>.</p>
+  <div class="ka-shots">
+    <figure class="ka-fig"><a href="ka-schueler-warten.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-schueler-warten.jpg" width="1400" height="973" alt="Schüleransicht nach der Anmeldung: „Sie sind angemeldet als 7MM“, Bearbeitungszeit 90 Minuten, 100 Punkte, gelber Hinweis zum Protokoll, Kreis „Warten auf den Start“" loading="lazy"></a>
+      <figcaption><b>1 · Angemeldet und warten.</b> Bearbeitungszeit, Gesamtpunkte und eine Übersicht der Aufgabenarten. Die Zeit startet erst mit deinem Startsignal.</figcaption></figure>
+    <figure class="ka-fig"><a href="ka-schueler-aufgabe.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-schueler-aufgabe.jpg" width="1400" height="973" alt="Schüleransicht während der Arbeit: oben Restzeit 56:58 und Balken „Geschafft: 45 %“, darunter eine offene Aufgabe, ein Fall zur Gewinnverteilung und eine Rechenaufgabe mit aufgeklapptem Taschenrechner" loading="lazy"></a>
+      <figcaption><b>2 · Bearbeiten.</b> Restzeit, Fortschrittsbalken und auf Wunsch ein Tempo-Hinweis. Bei Rechenaufgaben nur das Ergebnis, auf Wunsch mit Taschenrechner.</figcaption></figure>
+    <figure class="ka-fig"><a href="ka-schueler-warnung.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-schueler-warnung.jpg" width="1400" height="973" alt="Hinweisfenster „Sie haben die Klassenarbeit verlassen (14 Sekunden, 1. Mal)“ über einer Aufgabenseite" loading="lazy"></a>
+      <figcaption><b>3 · Seite verlassen.</b> Wer die Seite verlässt oder Text einfügt, bekommt sofort einen Hinweis. Du siehst es live mit Uhrzeit.</figcaption></figure>
+    <figure class="ka-fig"><a href="ka-schueler-ergebnis.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-schueler-ergebnis.jpg" width="1400" height="973" alt="Abschlussseite: „Vielen Dank – Ihre Klassenarbeit wurde abgegeben“, vorläufig 74,5 von 100 Punkten, vorläufige Note 3, Notentabelle mit markierter Zeile" loading="lazy"></a>
+      <figcaption><b>4 · Abgegeben.</b> Vorläufige Punktzahl und Notentendenz, mit dem Hinweis, dass die Lehrkraft die Note noch festlegt.</figcaption></figure>
+  </div>
+  <div class="grid" style="margin-top:clamp(20px,3vw,32px)">
+    <article class="card c-6"><h3>Was die Schülerseite kann</h3>
+      <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Speichert jede Antwort sofort.</b> Ohne WLAN bleibt alles auf dem iPad und wird automatisch nachgesendet</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Weiterschreiben nach Absturz oder iPad-Wechsel:</b> Mit derselben Kennung kommen alle Antworten zurück, die Zeit läuft weiter</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Antwortmöglichkeiten werden <b>für jede*n gemischt</b></span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hinweise <b>5 Minuten und 1 Minute</b> vor Schluss, danach <b>automatische Abgabe</b></span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Vor der Abgabe: Liste der unbeantworteten Aufgaben, ein Tipp springt direkt dorthin</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Danach freiwillig bis zu <b>3 Fotos</b> des Nebenrechnungsblatts (nur das Blatt, kein Gesicht)</span></li></ul></article>
+    <article class="card c-6"><h3>Aufgabenformate</h3>
+      <p>Alle Formate außer „Offen“ bewertet die App automatisch. Bei Lückentext, Zuordnung, Reihenfolge und Bild gibt es Teilpunkte je richtigem Teil.</p>
+      <div class="tags"><span class="tag brand">Einfachauswahl</span><span class="tag brand">Mehrfachauswahl</span><span class="tag brand">Zahl (Rechenaufgabe)</span><span class="tag acc">Offene Aufgabe</span><span class="tag brand">Kurzantwort</span><span class="tag brand">Lückentext</span><span class="tag brand">Zuordnung</span><span class="tag brand">Reihenfolge</span><span class="tag brand">Bild beschriften</span><span class="tag">Überschrift / Fall</span></div>
+      <ul class="checks" style="margin-top:16px"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Offene Aufgaben mit <b>Bewertungsraster</b> (ein Kriterium je Zeile) und auf Wunsch Wortzähler</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Jede Aufgabe gehört zu einem Punkt der <b>Kann-Liste</b>, die Auswertung nutzt das</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Notenschlüssel: Standard (1+ bis 6), IHK oder eigener</span></li></ul></article>
+  </div>
+
+  <h3 class="sub">So sieht es für dich als Lehrkraft aus</h3>
+  <p class="subp">Die Lehrer-Übersicht öffnest du über einen eigenen Link mit geheimem Schlüssel. Oben wählst du den Durchgang, darunter stehen Kacheln mit dem Stand der Klasse und sieben Reiter.</p>
+  <div class="ka-shots">
+    <figure class="ka-fig ka-wide"><a href="ka-lehrer-live.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-lehrer-live.jpg" width="1400" height="875" alt="Lehrer-Übersicht, Reiter Live-Übersicht: Kacheln angemeldet 22, abgegeben 9 von 22, Auffälligkeiten 2; darunter eine Tabelle mit einer Zeile je Kennung, Status, Restzeit, Punkten und farbigen Kästchen je Aufgabe" loading="lazy"></a>
+      <figcaption><b>Live-Übersicht.</b> Eine Zeile je Kennung: Status, Restzeit, Fortschritt, Punkte, Notentendenz, Prozent je Bereich der Kann-Liste und ein Kästchen je Aufgabe (✓ richtig, ½ teilweise, ✗ falsch, ? noch zu bewerten).</figcaption></figure>
+    <figure class="ka-fig"><a href="ka-lehrer-offen.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-lehrer-offen.jpg" width="1400" height="875" alt="Reiter Offene Aufgaben: Aufgabe F3 mit Bewertungsraster, darunter eine Schülerantwort mit KI-Vorschlag 2,5 von 4 Punkten, Häkchen und Kreuzen je Kriterium und den Knöpfen Speichern und KI-Bewertung bestätigen" loading="lazy"></a>
+      <figcaption><b>Offene Aufgaben.</b> Die KI prüft jede Antwort Kriterium für Kriterium und schlägt Punkte vor. Du bestätigst einzeln oder für alle, oder trägst eigene Punkte ein. Deine Punkte haben immer Vorrang.</figcaption></figure>
+    <figure class="ka-fig"><a href="ka-lehrer-kann.jpg" target="_blank" rel="noopener"><img class="ka-img" src="ka-lehrer-kann.jpg" width="1400" height="875" alt="Reiter Kann-Liste und/oder Kompetenzen: Tabelle mit Prozentwerten je Kennung und Bereich, grün, gelb und rot eingefärbt" loading="lazy"></a>
+      <figcaption><b>Kann-Liste.</b> Für jede Kennung und die ganze Klasse: grün ab 80 %, gelb ab 50 %, rot darunter. Daraus druckst du Rückmeldebögen für alle.</figcaption></figure>
+  </div>
+  <div class="grid" style="margin-top:clamp(20px,3vw,32px)">
+    <article class="card c-7"><h3>Die sieben Reiter</h3>
+      <dl class="ka-dl">
+        <dt>Aufgaben</dt><dd>Editor für Teile und Aufgaben, Excel-Vorlage herunter- und hochladen, Einstellungen. Nach dem Start gesperrt, damit die Auswertung stimmt</dd>
+        <dt>Live-Übersicht</dt><dd>Stand aller Schüler*innen. Kästchen antippen zeigt die Antwort, Kennung antippen zeigt das Protokoll</dd>
+        <dt>Aufgabenanalyse</dt><dd>Alle Aufgaben, sortiert von der schwersten zur leichtesten, mit Lösung</dd>
+        <dt>Offene Aufgaben</dt><dd>KI-Vorschläge prüfen, bestätigen oder ändern</dd>
+        <dt>Rechenwege</dt><dd>Fotos der Nebenrechnungsblätter ansehen. Die KI schlägt Teilpunkte für den Rechenweg vor, du speicherst</dd>
+        <dt>Kann-Liste</dt><dd>Ergebnisse nach Bereichen und einzelnen Punkten, Rückmeldebögen drucken</dd>
+        <dt>Folien für den Prowise</dt><dd>QR-Code und Nebenrechnungsblatt, Vollbild, PNG, Drive</dd>
+      </dl></article>
+    <article class="card c-5"><h3>Oben in der Kopfzeile</h3>
+      <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>KI-Korrektur AN/AUS:</b> Bei AUS geht keine Anfrage an die KI, du bewertest offene Aufgaben selbst</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Excel-Datei:</b> Übersicht, Punkte je Aufgabe, Kann-Liste, Aufgabenanalyse, offene Antworten</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Rückgabe-PDFs:</b> ein PDF je Kennung mit Antwort, Lösung und Punkten je Aufgabe sowie „Das sollten Sie wiederholen“; dazu Sammel-PDF und ZIP im Drive</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Anmeldung schließen</b>, Start zurücksetzen, Teilnahme löschen (z. B. Test-Kennungen)</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Mehrere Klassen und Nachschreiben laufen getrennt, jede mit eigenem QR-Code</span></li></ul></article>
+  </div>
+
+  <div class="grid" style="margin-top:clamp(20px,3vw,32px)">
+    <div class="callout info c-6"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><div><h3>Prüfungsschutz: protokollieren statt sperren</h3>
+      <p>Die App kann ein iPad nicht abschließen. Sie hält aber fest, wer die Seite verlässt (ab 2 Sekunden, mit Dauer), wer Text einfügt (mit Inhalt) und wer nach Ablauf der Zeit noch etwas ändert (1 Minute Kulanz). Du bekommst einen Hinweis am Bildschirm, die Kachel „Auffälligkeiten“ zählt mit. Wer das iPad wirklich sperren will, nutzt zusätzlich den „Geführten Zugriff“ in den iPad-Einstellungen.</p></div></div>
+    <div class="callout c-6"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div><h3>Datenschutz und Verantwortung</h3>
+      <p>Keine Namen, nur Kennungen. Die Antworten liegen in einer Google-Tabelle im Konto der Lehrkraft. Für die KI-Korrektur gehen Aufgabe, Raster und Antworttext an Claude (bei Fotos auch Bild und Kennung). Vor dem Einschalten die*den Datenschutzbeauftragte*n fragen. Den Lehrer-Link nie weitergeben. Die KI macht nur Vorschläge: <b>Die Note legst du fest.</b></p></div></div>
   </div>
 </div></section>
 
