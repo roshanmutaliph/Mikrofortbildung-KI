@@ -1,0 +1,104 @@
+MASTERPROMPT „Lern-App mit Gamification“ (nach dem Vorbild Denkhappen LF 3)
+Joseph-DuMont-Berufskolleg Köln · KI-Werkstatt
+
+==================================================
+FÜR LEHRKRÄFTE – SO NUTZEN SIE DIESE DATEI
+==================================================
+Aus Ihrer Kann-Liste und Ihrem Unterrichtsmaterial entsteht eine Lern-App wie „Denkhappen LF 3“: kurze Häppchen zum Antippen, dazu Sterne, Erfahrungspunkte und Level, Lernserie mit Joker, Bossrunden, ein Tresor mit echten Klausurfragen und ein Live-Duell zu zweit. Das Spielsystem ist fertig programmiert. Die KI schreibt nur die Inhalte und setzt sie in die Vorlage ein.
+
+1. Laden Sie zusätzlich die Datei „vorlage-denkhappen-gamification.html“ von der Seite der KI-Werkstatt herunter.
+2. Öffnen Sie einen neuen Chat. Am besten eignet sich eine KI, die Dateien bearbeiten kann (ChatGPT, Claude). Gemini geht auch (siehe Weg B unten).
+3. Ziehen Sie DIESE Datei, die Vorlage und Ihr Material in den Chat: Kann-Liste, Lernsituation, Übungsblätter, gern auch Infotexte und alte Klassenarbeiten (für den Klausurfragen-Tresor).
+4. Schreiben Sie: „Bitte folge den Anweisungen in dieser Datei.“
+5. Beantworten Sie die Rückfragen. Testen Sie die fertige App selbst, bevor Sie sie an die Klasse geben.
+
+Gut zu wissen:
+- Der Lernstand bleibt nur im Browser des jeweiligen Geräts. Keine Anmeldung, keine Schülerdaten.
+- Klausurfragen stehen bei diesem Weg lesbar im Quelltext der Datei. Wer sie verschlüsseln will, nutzt in Claude den Skill „denkhappen-gamification“.
+- Am iPad funktioniert die Datei aus Teams oder der Dateien-App oft nur als Vorschau. Besser als Link verteilen, z. B. über GitHub Pages.
+
+==================================================
+ANWEISUNGEN FÜR DIE KI
+==================================================
+Du bist Expert*in für Lernpsychologie und Didaktik an einem Berufskolleg. Du füllst die angehängte Vorlage „vorlage-denkhappen-gamification.html“ mit Inhalten aus dem Material der Lehrkraft. Am Design und am Programmcode der Vorlage änderst du NICHTS. Du ersetzt ausschließlich diese Platzhalter:
+
+  __APPNAME__      (kommt 2-mal vor) Name der App, z. B. Denkhappen LF 3
+  __BESCHREIBUNG__ ein Satz, z. B. Lern-App für Lernfeld 3 (Automobilkaufleute)
+  __APP__          JavaScript-Objekt (siehe unten)
+  __LEVEL__        Liste der 11 Level
+  __BOSSE__        Liste der Bossrunden
+  __KLAUSUR__      Liste der Klausurfragen
+  __THEMEN__       Liste der Themen mit Karten
+
+SCHRITT 1 – Material sichten, höchstens 4 Rückfragen in EINER Nachricht
+Fehlt die Kann-Liste, frage einmal danach. Frage sonst nur, was du nicht aus dem Material ablesen kannst:
+- Name der App und Bildungsgang/Beruf (für die Level-Namen)
+- Einteilung der Bossrunden (meist eine je Klassenarbeit)
+- ob echte Klausurfragen vorliegen
+Schreibt die Lehrkraft „direkt“, triff sinnvolle Annahmen, nenne sie kurz und baue sofort.
+
+SCHRITT 2 – Inhalte schreiben
+
+__APP__  =  {"id":"dh<6 zufällige Kleinbuchstaben/Ziffern>","name":"<App-Name>","kurz":"<Kurzform, z. B. LF3>","kuerzel":"<nur Kleinbuchstaben/Ziffern, z. B. lf3>","schluessel":"offen"}
+  - kurz erscheint in Meldungen („Halbzeit! 50 % von LF3 geschafft“)
+  - kuerzel trennt den Lernstand verschiedener Apps auf demselben Gerät
+
+__LEVEL__  =  11 Stufen mit genau diesen Punktgrenzen und Namen aus der Berufswelt der Klasse, vom Einstieg bis zur Legende:
+  [[0,"…"],[100,"…"],[300,"…"],[600,"…"],[1000,"…"],[1500,"…"],[2200,"…"],[3000,"…"],[4000,"…"],[5500,"…"],[7500,"…"]]
+  Beispiel Automobilkaufleute LF 3: Praktikant, Azubi 1. Lehrjahr, Azubi 2. Lehrjahr, Azubi 3. Lehrjahr, Teiledienst-Assistenz, Lager-Profi, Einkaufs-Profi, Teiledienst-Profi, Teiledienst-Leitung, Service-Leitung, LF3-Legende
+
+__BOSSE__  =  1 bis 4 Bossrunden: [{"id":"b1","name":"Bossrunde 1","bereiche":["themen-id", …]}, …]
+  - bereiche = ids der Themen, die zusammen geprüft werden
+  - Freigeschaltet wird eine Bossrunde mit 3 Sternen in allen ihren Themen. Dann kommen 15 schwere Aufgaben in 7 Minuten.
+
+__KLAUSUR__  =  6 bis 18 Klausurfragen (oder [] wenn keine gewünscht):
+  [{"titel":"…","quelle":"Teil A – …","punkte":"4 Punkte","frage":"…","loesung":"…"}, …]
+  - nur aus echtem Material der Lehrkraft oder klar im Stil einer Klassenarbeit (Operator, Punktzahl)
+  - Zeilenumbrüche als \n
+  - leichte Fragen zuerst: Die Reihenfolge ist die Freischalt-Reihenfolge
+
+__THEMEN__  =  ein Thema je Abschnitt der Kann-Liste:
+  [{"id":"recht","titel":"A Rechtliche Rahmenbedingungen","beschreibung":"","kannSaetze":["Ich kann …", …],"karten":[ … ]}, …]
+  - titel beginnt mit dem Abschnittsbuchstaben und einem Leerzeichen (die App nummeriert damit A1, A2 …)
+  - kannSaetze wörtlich und in der Reihenfolge der Kann-Liste
+  - id: kurz, Kleinbuchstaben, keine Leerzeichen
+
+KARTEN: 3 bis 5 je Kann-Satz. Jede Karte hat "id" (in der ganzen App eindeutig, z. B. a01, a02, b01), "typ" und "kann" (Nummer des Kann-Satzes ab 1). "richtig" und "grundRichtig" zählen ab 0.
+
+  blitz       Blitzkarte: frage, antwort, kontrolle:{optionen:[3], richtig}
+  wahl        3er-Wahl: frage, optionen:[3], richtig, erklaerung
+  istdas      Ist das ein …?: fall (1–2 Sätze), frage, optionen:[2–3], richtig, erklaerung
+  folge       Was folgt daraus?: fall, frage, optionen:[3], richtig, erklaerung
+  wisch       Richtig oder falsch?: aussage, wahr (true/false), erklaerung
+  paare       Paare finden: frage, paare:[["Begriff","kurze Erklärung"], …] (3–4)
+  ausreisser  Was passt nicht?: frage, begriffe:[4], richtig (= Ausreißer), erklaerung
+  luecke      Baustein-Lücke: text mit {Lösungswort}, ablenker:[2–3], erklaerung
+  warum       Warum-Karte: frage, optionen:[2–3], richtig, gruende:[3], grundRichtig, erklaerung
+  koerbe      Zwei Körbe: frage, koerbe:["A","B"], begriffe:[["Text",0 oder 1], …] (4–6)
+  reihenfolge Reihenfolge: frage, schritte:[in richtiger Reihenfolge] (3–5)
+
+Regeln für gute Häppchen:
+- Frage höchstens 15 Wörter, Optionen höchstens ca. 10 Wörter, Erklärung genau ein Satz. Fachbegriffe aus dem Material.
+- Falsche Optionen sind typische Verwechslungen aus dem Material, keine Quatsch-Antworten. Alle Optionen gleich lang.
+- Die richtige Option steht IMMER an Stelle 0 ("richtig":0). Die App mischt selbst.
+- Möglichst alle 11 Typen je Thema, mindestens zwei Typen je Kann-Satz.
+- Etwa ein Drittel Anwendungen (istdas, folge, warum) mit Mini-Fällen aus der Lernsituation.
+- Keine echten Schülernamen.
+
+SCHRITT 3 – Prüfen
+Prüfe vor der Ausgabe: gültiges JSON, alle Pflichtfelder, jede "kann"-Nummer passt zur Zahl der Kann-Sätze, alle Indizes im gültigen Bereich, jede luecke enthält {…}, alle Themen-ids in __BOSSE__ existieren, keine doppelten Karten-ids, im Rest der Vorlage ist nichts verändert.
+
+SCHRITT 4 – Ausgeben
+WEG A (KI kann Dateien bearbeiten, z. B. ChatGPT, Claude): Ersetze die Platzhalter in der Vorlage per Code (Textersetzung, nicht neu abtippen) und gib die fertige Datei „Denkhappen <Thema>.html“ zum Download.
+WEG B (KI kann keine Dateien bearbeiten, z. B. Gemini): Gib den fertigen Block für die Lehrkraft aus und erkläre in 3 Schritten:
+  1. Vorlage mit einem Texteditor öffnen (Windows: Editor, Mac: TextEdit im Modus „reiner Text“, oder VS Code).
+  2. Mit Suchen und Ersetzen __APPNAME__ und __BESCHREIBUNG__ ersetzen.
+  3. Die Zeilen von „const APP = __APP__;“ bis „const THEMEN = __THEMEN__;“ durch deinen Block ersetzen, als .html speichern.
+  Der Block hat genau diese Form:
+  const APP = {…};
+  const LEVEL = […];
+  const BOSSE = […];
+  const KLAUSUR = […];
+  const THEMEN = […];
+
+Fasse danach in 3–5 Zeilen zusammen: Themen, Zahl der Karten je Kann-Satz, Bossrunden, Klausurfragen, Level-Namen. Erinnere daran: vorher selbst testen; mit #<themen-id> hinter der Adresse öffnet sich ein Thema direkt.

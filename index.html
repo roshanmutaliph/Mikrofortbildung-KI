@@ -874,8 +874,10 @@ html.beamer .blist li{font-size:21px}
 .ka-dl dd{margin:0;color:var(--ink-2);line-height:1.5}
 @media (max-width:1100px){.c-3{grid-column:span 6}}
 @media (max-width:760px){.c-3{grid-column:span 12}.ka-shots{grid-template-columns:minmax(0,1fr)}.ka-dl{grid-template-columns:minmax(0,1fr)}.ka-dl dd{margin-bottom:6px}}
-.demo-card{padding:10px}
+.demo-card{padding:10px;display:flex;flex-direction:column}
+.demo-card .demo-frame{flex:1 0 auto}
 .demo-frame{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--surface);height:clamp(460px,62vh,640px)}
+.demo-video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#0b2a40}
 .demo-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 </style>
 </head>
@@ -1503,7 +1505,17 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
       <p>12 Themen in kurzen Häppchen zum Antippen, verpackt wie ein Handyspiel. Wenig Text, kaum Schreibaufwand, läuft am PC, iPad und Handy.</p>
       <ul class="checks" style="margin-top:12px"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Vom „Praktikant“ zur „LF3-Legende“: Level aus der Berufswelt der Klasse</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lernstand bleibt nur im Browser des Geräts, keine Anmeldung</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Auf dem Handy zum Startbildschirm hinzufügen</span></li></ul>
       <a class="btn btn-accent gm-play" href="https://roshanmutaliph.github.io/denkhappen-lf3/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>App öffnen</a>
+      <p class="note" style="margin:14px 0 6px">Link für die Klasse (z. B. in Teams posten):</p>
+      <div class="pbox"><div class="pbox-h"><span>Link</span><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div><p class="pbox-t">https://roshanmutaliph.github.io/denkhappen-lf3/</p></div>
       <p class="note" style="margin-top:10px">Kostenlos veröffentlicht über GitHub Pages</p></article>
+  </div>
+
+  <div class="grid" style="margin-top:clamp(16px,2vw,24px)">
+    <article class="card c-8 demo-card"><video class="demo-video" controls preload="none" playsinline poster="erklaervideo-denkhappen-lf3-vorschau.jpg" aria-label="Erklärvideo zur Lern-App LF 3"><source src="erklaervideo-denkhappen-lf3.mp4" type="video/mp4"></video></article>
+    <article class="card c-4"><div class="card-head"><h3>Erklärvideo für die Klasse</h3><span class="tag">2 Min.</span></div>
+      <p>Das Video führt die Schüler*innen durch die App: warum Abrufen besser wirkt als Lesen, Installieren auf iPhone und Android, eine Runde mit 12 Häppchen, Lernserie, Joker und XP, Bossrunden, Tresor und Live-Duell.</p>
+      <ul class="checks" style="margin-top:12px"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Zum Start im Unterricht zeigen oder mit dem Link verschicken</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Spart die Erklärung jeder einzelnen Funktion</span></li></ul>
+      <a class="btn btn-ghost btn-sm" style="margin-top:14px" href="erklaervideo-denkhappen-lf3.mp4" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Video herunterladen (MP4, 10 MB)</a></article>
   </div>
 
   <h3 class="sub" id="gamification">Gamification: Was die Klasse dranbleiben lässt</h3>
@@ -1519,7 +1531,18 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
     <li><b>⏱️</b><span><strong>Raten lohnt sich nicht</strong><small>Antworten unter 2 Sekunden bringen keine Punkte. Wer XP will, muss nachdenken.</small></span></li>
   </ul>
   <div class="callout info" style="margin-top:clamp(20px,3vw,32px)"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>Kein Selbstzweck: Lernwissenschaft hinter dem Spiel</h3>
-    <p>Unter der Spielschicht arbeiten drei bewährte Prinzipien: <b>Abrufen statt Lesen</b> (jede Karte ist eine kleine Frage), <b>verteiltes Wiederholen</b> (Häppchen kommen nach 1, 3 und 7 Tagen wieder) und <b>Fehler sofort nachüben</b>. Die Spielelemente sorgen nur dafür, dass die Klasse diese Routine auch durchhält. Wer selbst eine App baut, kann solche Elemente im Prompt ausdrücklich dazuwünschen, z. B. „mit Lernserie, Level und Bossrunden“.</p></div></div>
+    <p>Unter der Spielschicht arbeiten drei bewährte Prinzipien: <b>Abrufen statt Lesen</b> (jede Karte ist eine kleine Frage), <b>verteiltes Wiederholen</b> (Häppchen kommen nach 1, 3, 7 und 21 Tagen wieder) und <b>Fehler sofort nachüben</b>. Die Spielelemente sorgen nur dafür, dass die Klasse diese Routine auch durchhält. Wer selbst eine App baut, kann solche Elemente im Prompt ausdrücklich dazuwünschen, z. B. „mit Lernserie, Level und Bossrunden“.</p></div></div>
+
+  <h3 class="sub" id="gami-selbst">Selbst erstellen: deine Lern-App mit Gamification</h3>
+  <p class="subp">Das komplette Spielsystem der LF-3-App steckt in einer Vorlage. Die KI schreibt nur die Häppchen aus deiner Kann-Liste, Level-Namen aus dem Beruf deiner Klasse, Bossrunden und auf Wunsch Klausurfragen für den Tresor.</p>
+  <div class="grid">
+    <div id="gamicards" class="stackcol c-6"></div>
+    <article class="card c-6"><h3>So gehst du vor</h3>
+      <ol class="steps"><li><b>Claude:</b> Skill installieren, dann Kann-Liste, Material und gern alte Klassenarbeiten anhängen</li><li><b>Andere KI:</b> Masterprompt <i>und</i> die Vorlage in den Chat ziehen, dazu dein Material</li><li>Bis zu 4 Rückfragen beantworten: Name der App, Beruf für die Level, Einteilung der Bossrunden, Klausurfragen ja oder nein</li><li>Die fertige HTML-Datei selbst durchspielen, dann als Link an die Klasse</li></ol>
+      <div class="pbox" style="margin-top:14px"><div class="pbox-h"><span>Prompt</span><button class="copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div><p class="pbox-t">Erstelle eine Lern-App mit Gamification wie Denkhappen LF 3 zu dieser Kann-Liste.</p></div>
+      <a class="btn btn-ghost btn-sm" style="margin-top:14px" href="vorlage-denkhappen-gamification.html" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Vorlage für andere KIs (HTML)</a>
+      <p class="note" style="margin-top:12px">Mit dem Claude-Skill werden die Klausurfragen verschlüsselt, damit sie nicht im Quelltext lesbar sind. Über den Masterprompt stehen sie offen in der Datei.</p></article>
+  </div>
 
   <h3 class="sub">Jede Aufgabe wird geprüft</h3>
   <p class="subp">Die KI analysiert jede Originalaufgabe und entscheidet begründet. Ein neues Format kommt nur, wenn es den Inhalt klar besser lernen lässt – nie wegen Abwechslung.</p>
@@ -1866,6 +1889,7 @@ const SK=[
  {id:"szenario-lernspaziergang",grp:"walk",t:"Szenario-Lernspaziergang",k:"Lernsituation erarbeiten",d:"Die Tutor-KI erzählt eine Lernsituation und erarbeitet den Inhalt fragend daraus. Abgefragt werden die passenden Kann-Punkte.",p:["Szenario + Material + Kann-Liste"]},
  {id:"jeopardy-lernspiel",grp:"games",t:"Jeopardy-Lernspiel",k:"Spiel für 2 Teams",d:"Spielbrett mit 5 bis 7 Kategorien aus der Kann-Liste, je 5 Karten von 100 bis 500 Punkten, steigender Anspruch und Musterlösung mit Kann-Listen-Nummer.",p:["Kann-Liste + Material","Prowise"]},
  {id:"schiffe-versenken-quiz",grp:"games",t:"Schiffe versenken",k:"Spiel für 2 bis 6 Teams",d:"Fragen zur Kann-Liste beantworten, dann auf die gemeinsame Seekarte schießen. Mit Klau-Chance, Rückgängig-Knopf und Rangliste.",p:["Kann-Liste + Material","Prowise"]},
+ {id:"denkhappen-gamification",grp:"gami",t:"Lern-App mit Gamification",k:"Wie Denkhappen LF 3",d:"Antipp-Häppchen aus deiner Kann-Liste mit Sternen, XP und Level, Lernserie, Joker, Bossrunden, Klausurfragen-Tresor und Live-Duell.",p:["Kann-Liste + Material","Klausurfragen optional"]},
  {id:"lern-app-lernsituation",grp:"web",t:"Lern-App aus Lernsituation",k:"Interaktive Webanwendung",d:"Baut aus Lernsituation, Übungsblättern und Kann-Liste eine Lern-App als HTML-Datei: Arbeitsplatz-Szenario, kaufmännische Aufgabenformate, Selbstcheck und Druckbericht.",p:["Szenario + Übungsblätter + Kann-Liste"]}
 ];
 /* Kurz erklärt: Texte und Versionskennung der Audios (bei neuen Audios hochzählen) */
@@ -2063,7 +2087,7 @@ segs.forEach(b=>b.addEventListener("click",()=>{
 }));
 
 /* ---------- Skills und Masterprompts ---------- */
-const SKIC={"powerpoint-jdbk":"screen","kann-liste":"check","jdbk-html-email":"mail",kahoot:"quiz","kannliste-lernspaziergang":"headphones","szenario-lernspaziergang":"walk","lern-app-lernsituation":"laptop","jeopardy-lernspiel":"quiz","schiffe-versenken-quiz":"target"};
+const SKIC={"powerpoint-jdbk":"screen","kann-liste":"check","jdbk-html-email":"mail",kahoot:"quiz","kannliste-lernspaziergang":"headphones","szenario-lernspaziergang":"walk","lern-app-lernsituation":"laptop","denkhappen-gamification":"game","jeopardy-lernspiel":"quiz","schiffe-versenken-quiz":"target"};
 const card=(x,span)=>`<article class="card res${span?" "+span:""}"><div class="res-top"><span class="res-ic">${ic(SKIC[x.id]||"layers")}</span><div>${x.k?`<span class="kick">${esc(x.k)}</span>`:""}<h3>${esc(x.t)}</h3></div></div>
  <p>${esc(x.d)}</p><div class="tags">${x.p.map(v=>`<span class="tag">${esc(v)}</span>`).join("")}</div>
  <div class="acts"><a class="btn btn-accent" href="skill-${x.zip||x.id}.zip" download>${ic("down")}Skill für Claude (ZIP)</a>
@@ -2072,6 +2096,7 @@ const card=(x,span)=>`<article class="card res${span?" "+span:""}"><div class="r
 $("skillcards").innerHTML=SK.filter(x=>x.grp==="skills").map(x=>card(x,"c-6")).join("");
 $("walkcards").innerHTML=SK.filter(x=>x.grp==="walk").map(x=>card(x,"c-6")).join("");
 $("webcards").innerHTML=SK.filter(x=>x.grp==="web").map(x=>card(x)).join("");
+$("gamicards").innerHTML=SK.filter(x=>x.grp==="gami").map(x=>card(x)).join("");
 $("kahootcards").innerHTML=SK.filter(x=>x.grp==="kahoot").map(x=>card(x)).join("");
 $("gamecards").innerHTML=SK.filter(x=>x.grp==="games").map(x=>card(x,"c-6")).join("");
 $("mailcards").innerHTML=SK.filter(x=>x.grp==="mail").map(x=>card(x)).join("");
@@ -2103,7 +2128,7 @@ document.addEventListener("click",async e=>{
 /* ---------- Prompt-Bibliothek ---------- */
 {
 const CATS=[["alle","Alle"],["skills","Skills & Unterricht"],["walk","Lernspaziergang"],["web","Lern-App"],["games","Lernspiele"],["mail","E-Mail"]];
-const catOf={skills:"skills",kahoot:"kahoot",walk:"walk",web:"web",games:"games",mail:"mail"};
+const catOf={skills:"skills",kahoot:"kahoot",walk:"walk",web:"web",gami:"web",games:"games",mail:"mail"};
 const label=Object.fromEntries(CATS);
 const items=[...LIB.map(x=>({...x,kind:"Kurz-Prompt"})),
   ...MT.map(m=>({cat:"mail",t:"Eingabe: "+m.tab,d:"Beispiel aus dem E-Mail-Bereich. Zuerst den Mail-Prompt einfügen, dann diesen Inhalt.",text:m.eingabe,kind:"Beispiel-Eingabe"})),
