@@ -1543,18 +1543,19 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
   <ul class="kf kf-emo">
     <li><b>⭐</b><span><strong>Sterne pro Thema</strong><small>Bis zu 5 Sterne je Thema, 60 insgesamt. Ein neuer Stern gibt Konfetti, der Fortschrittsbalken zeigt den Weg zu 100&nbsp;%.</small></span></li>
     <li><b>⚡</b><span><strong>Erfahrungspunkte und Level</strong><small>10 XP pro richtiger Antwort, Bonus pro Runde. 11 Level vom „Praktikant“ über „Lager-Profi“ bis zur „LF3-Legende“.</small></span></li>
-    <li><b>🔥</b><span><strong>Lernserie</strong><small>Ein Tag zählt ab 8 Karten und 60&nbsp;% richtig. So lohnt sich das tägliche Üben, auch an Tagen mit wenig Zeit.</small></span></li>
-    <li><b>🛡️</b><span><strong>Joker</strong><small>Rettet die Serie, wenn ein Tag ausfällt. Für jede 7-Tage-Serie gibt es einen neuen. Ein verpasster Tag frustriert so nicht gleich alles.</small></span></li>
+    <li><b>🔥</b><span><strong>Lernserie</strong><small>Ein Tag zählt ab 8 Karten und 60&nbsp;% richtig, alternativ mit 1 gewonnenen oder 2 verlorenen Live-Duellen. So lohnt sich das tägliche Üben, auch an Tagen mit wenig Zeit.</small></span></li>
+    <li><b>🛡️</b><span><strong>Joker</strong><small>Rettet die Serie, wenn ein Tag ausfällt. Für jede 7-Tage-Serie gibt es einen neuen, sammeln ohne Grenze. Ein verpasster Tag frustriert so nicht gleich alles.</small></span></li>
     <li><b>🔐</b><span><strong>Klausurfragen im Tresor</strong><small>Jede 7-Tage-Serie (oder 10 Runden an einem Tag) schaltet eine echte Klausurfrage frei. Die Belohnung ist selbst Lernstoff.</small></span></li>
     <li><b>👾</b><span><strong>Bossrunden</strong><small>Freigeschaltet mit 3 Sternen in allen Bereichen: 15 schwere Aufgaben in 7 Minuten. Der erste Sieg bringt 150 XP.</small></span></li>
-    <li><b>⚔️</b><span><strong>Live-Duell</strong><small>Zu zweit gegeneinander, verbunden über einen 4-stelligen Code. Jeder Sieg bringt 50 XP. Ideal als Einstieg oder Pausenfüller.</small></span></li>
+    <li><b>⚔️</b><span><strong>Live-Duell</strong><small>Zu zweit gegeneinander per 4-stelligem Code oder Einladungslink, auch im Mobilfunknetz. 6 Fragen, 20–40 Sekunden je Frage, jeder Sieg bringt 50 XP. Ideal als Einstieg oder Pausenfüller.</small></span></li>
+    <li><b>📖</b><span><strong>Fachbegriffe zum Antippen</strong><small>Nach jeder Antwort sind die Fachbegriffe in Frage und Rückmeldung markiert. Antippen zeigt eine kurze Erklärung, ohne die Runde zu verlassen.</small></span></li>
     <li><b>⏱️</b><span><strong>Raten lohnt sich nicht</strong><small>Antworten unter 2 Sekunden bringen keine Punkte. Wer XP will, muss nachdenken.</small></span></li>
   </ul>
   <div class="callout info" style="margin-top:clamp(20px,3vw,32px)"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><div><h3>Kein Selbstzweck: Lernwissenschaft hinter dem Spiel</h3>
     <p>Unter der Spielschicht arbeiten drei bewährte Prinzipien: <b>Abrufen statt Lesen</b> (jede Karte ist eine kleine Frage), <b>verteiltes Wiederholen</b> (Häppchen kommen nach 1, 3, 7 und 21 Tagen wieder) und <b>Fehler sofort nachüben</b>. Die Spielelemente sorgen nur dafür, dass die Klasse diese Routine auch durchhält. Wer selbst eine App baut, kann solche Elemente im Prompt ausdrücklich dazuwünschen, z. B. „mit Lernserie, Level und Bossrunden“.</p></div></div>
 
   <h3 class="sub" id="gami-selbst">Selbst erstellen: deine Lern-App mit Gamification</h3>
-  <p class="subp">Das komplette Spielsystem der LF-3-App steckt in einer Vorlage. Die KI schreibt nur die Häppchen aus deiner Kann-Liste, Level-Namen aus dem Beruf deiner Klasse, Bossrunden und auf Wunsch Klausurfragen für den Tresor.</p>
+  <p class="subp">Das komplette Spielsystem der LF-3-App steckt in einer Vorlage. Die KI schreibt nur die Häppchen aus deiner Kann-Liste, Level-Namen aus dem Beruf deiner Klasse, Bossrunden, Fachbegriffe mit Erklärung und auf Wunsch Klausurfragen für den Tresor. Stand: 8.12.2026, mit allen Neuerungen der LF-3-App.</p>
   <div class="grid">
     <div id="gamicards" class="stackcol c-6"></div>
     <article class="card c-6"><h3>So gehst du vor</h3>
@@ -1909,7 +1910,7 @@ const SK=[
  {id:"szenario-lernspaziergang",grp:"walk",t:"Szenario-Lernspaziergang",k:"Lernsituation erarbeiten",d:"Die Tutor-KI erzählt eine Lernsituation und erarbeitet den Inhalt fragend daraus. Abgefragt werden die passenden Kann-Punkte.",p:["Szenario + Material + Kann-Liste"]},
  {id:"jeopardy-lernspiel",grp:"games",t:"Jeopardy-Lernspiel",k:"Spiel für 2 Teams",d:"Spielbrett mit 5 bis 7 Kategorien aus der Kann-Liste, je 5 Karten von 100 bis 500 Punkten, steigender Anspruch und Musterlösung mit Kann-Listen-Nummer.",p:["Kann-Liste + Material","Prowise"]},
  {id:"schiffe-versenken-quiz",grp:"games",t:"Schiffe versenken",k:"Spiel für 2 bis 6 Teams",d:"Fragen zur Kann-Liste beantworten, dann auf die gemeinsame Seekarte schießen. Mit Klau-Chance, Rückgängig-Knopf und Rangliste.",p:["Kann-Liste + Material","Prowise"]},
- {id:"denkhappen-gamification",grp:"gami",t:"Lern-App mit Gamification",k:"Wie Denkhappen LF 3",d:"Antipp-Häppchen aus deiner Kann-Liste mit Sternen, XP und Level, Lernserie, Joker, Bossrunden, Klausurfragen-Tresor und Live-Duell.",p:["Kann-Liste + Material","Klausurfragen optional"]},
+ {id:"denkhappen-gamification",grp:"gami",t:"Lern-App mit Gamification",k:"Wie Denkhappen LF 3",d:"Antipp-Häppchen aus deiner Kann-Liste mit Sternen, XP und Level, Lernserie, Joker, Bossrunden, Klausurfragen-Tresor, Live-Duell und Fachbegriffen zum Antippen.",p:["Kann-Liste + Material","Klausurfragen optional"]},
  {id:"lern-app-lernsituation",grp:"web",t:"Lern-App aus Lernsituation",k:"Interaktive Webanwendung",d:"Baut aus Lernsituation, Übungsblättern und Kann-Liste eine Lern-App als HTML-Datei: Arbeitsplatz-Szenario, kaufmännische Aufgabenformate, Selbstcheck und Druckbericht.",p:["Szenario + Übungsblätter + Kann-Liste"]}
 ];
 /* Kurz erklärt: Texte und Versionskennung der Audios (bei neuen Audios hochzählen) */
