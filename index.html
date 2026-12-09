@@ -3016,7 +3016,7 @@ function jump(id){const t=id&&document.getElementById(id);
   window.scrollTo({top:y,behavior:calm.matches?"auto":"smooth"})}
 
 /* Verbindung */
-function api(p){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000);
+function api(p,ms=15000){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
   return fetch(LIVE_URL+"?"+new URLSearchParams(p),{signal:ctl.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(to))}
 
 /* Moderation: ?live=<Code> merkt sich den Code in diesem Browser */
@@ -3143,9 +3143,13 @@ function poll(){clearTimeout(timer);if(document.hidden||busy)return;busy=true;
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 
 function start(){if(mod)buildMod();drawHelp();poll()}
-if(key)api({a:"check",key}).then(r=>{if(r&&r.mod){mod=true;st.set("kiw-live-key",key);say("Moderation aktiv – unten links startest du Live")}
-  else if(r){say("Moderations-Code stimmt nicht");st.del("kiw-live-key");key=""}start()});
-else start();
+let tries=0;
+function checkKey(){api({a:"check",key},25000).then(r=>{
+  if(r&&r.mod){mod=true;st.set("kiw-live-key",key);say("Moderation aktiv – unten links startest du Live");start()}
+  else if(r){say("Moderations-Code stimmt nicht");st.del("kiw-live-key");key="";start()}
+  else if(++tries<4){st.set("kiw-live-key",key);setTimeout(checkKey,4000)}
+  else start()})}
+if(key)checkKey();else start();
 })();
 </script>
 
