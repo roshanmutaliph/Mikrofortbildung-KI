@@ -230,6 +230,7 @@ button{font:inherit;color:inherit}
 :root[data-theme=dark] .sec:nth-of-type(even){background:#0c1522}
 .sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 20px;margin-bottom:clamp(36px,4.5vw,56px)}
 .sec-head>.eyebrow,.sec-head>h2,.sec-head>h3,.sec-head>.lead{grid-column:2}
+.adv-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adv-head h3{margin:0}.adv-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}.adv-item{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2)}.adv-item img{flex:none;width:56px;height:56px;border-radius:14px;background:#fff}.adv-item h4{margin:0 0 6px;font-size:17px}.adv-item p{margin:0 0 8px;font-size:15.5px;line-height:1.55}.adv-item p.note{margin:0}@media(max-width:780px){.adv-list{grid-template-columns:1fr}}
 .subtopic{margin-top:clamp(56px,6vw,88px);padding-top:clamp(36px,4.5vw,56px);border-top:1px dashed var(--line)}
 .sec-head.subhead{margin-bottom:clamp(24px,3vw,36px)}
 .sec-head.subhead h3{margin:0;font-size:clamp(1.4rem,2.4vw,1.95rem);letter-spacing:-.025em;line-height:1.2}
@@ -1115,6 +1116,15 @@ html.beamer .blist li{font-size:21px}
     </div>
   </article>
   </div>
+
+  <article class="card adv" id="lernseiten-plugins" style="margin-top:24px">
+    <div class="adv-head"><h3>Lernseiten selbst bauen</h3><span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Für Fortgeschrittene</span></div>
+    <p class="note" style="margin-top:6px">Wer Lern-Apps oder ganze Webseiten wie diese hier baut, spart mit diesen beiden viel Hin und Her.</p>
+    <div class="adv-list">
+      <div class="adv-item"><img src="icon-claude-in-chrome.png" width="56" height="56" alt=""><div><h4>Claude in Chrome</h4><p>Claude bedient deinen Chrome-Browser: Seiten öffnen, klicken, Formulare ausfüllen. So testet Claude die fertige Lernseite selbst und findet Fehler, bevor die Klasse sie sieht.</p><p class="note">Erweiterung aus dem Chrome Web Store, bezahltes Abo</p></div></div>
+      <div class="adv-item"><img src="icon-github.png" width="56" height="56" alt=""><div><h4>GitHub</h4><p>Claude liest und ändert die Dateien in deinem GitHub-Projekt und lädt neue Fassungen direkt hoch. Über GitHub Pages ist die Lernseite dann kostenlos im Netz, so wie diese Seite.</p><p class="note">Einmal unter Einstellungen → Konnektoren verbinden. Öffentliche Projekte: keine Schülerdaten hochladen.</p></div></div>
+    </div>
+  </article>
 </div></section>
 
 <!-- ============ Computer use ============ -->
