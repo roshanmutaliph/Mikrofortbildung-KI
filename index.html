@@ -398,6 +398,31 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .exmore{background:none;border:0;padding:6px 2px;color:var(--link);font:600 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .exread{margin:14px 0 0;padding:16px 18px;border-left:3px solid var(--brand-fg);background:var(--surface);border-radius:0 12px 12px 0;color:var(--ink-2);max-width:70ch}
 .exread small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+/* Detaillierte Informationen */
+.exdet-row{display:flex;justify-content:flex-end;margin-top:10px}
+.exdet-btn{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;border:1px solid var(--brand-line);background:var(--brand-soft);color:var(--brand-fg);font:650 14.5px var(--sans);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.exdet-btn:hover{border-color:var(--brand-fg);box-shadow:var(--shadow-sm)}
+.exdet-btn .dt-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);flex:none}
+.exdet-btn .dt-ic .icon{width:16px;height:16px}
+.exdet-btn .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;margin-left:2px}
+.exdet-btn[aria-expanded=true] .chev{transform:rotate(-135deg) translate(-2px,-2px)}
+.exdetail{margin:calc(-1*clamp(18px,2.5vw,32px)) 0 clamp(36px,4.5vw,56px);padding:clamp(22px,2.6vw,32px);border:1px solid var(--brand-line);border-top:4px solid var(--brand-fg);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow-sm)}
+.exdetail[hidden]{display:none}
+.dt-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.dt-top .eyebrow{margin:0}
+.dt-intro{font-size:1.06rem;line-height:1.6;color:var(--ink-2);max-width:78ch;margin:0 0 22px}
+.dt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.dt-b{padding:18px 20px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line)}
+.dt-b h4{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16.5px}
+.dt-b h4 .icon{width:18px;height:18px;color:var(--brand-fg);flex:none}
+.dt-b ul,.dt-ideas ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.dt-ideas{margin-top:18px;padding:20px 22px;border-radius:var(--r-sm);background:var(--accent-soft);border:1px solid var(--accent-line)}
+.dt-ideas h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:17px}
+.dt-ideas h4 .icon{width:19px;height:19px;color:var(--accent);flex:none}
+.dt-ideas p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.dt-ideas ul{gap:9px}
+.dt-foot{display:flex;justify-content:flex-end;margin-top:16px}
+.dt-close{background:none;border:0;color:var(--link);font:600 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 
 /* Kernformate, Entscheidungen, Ablauf-Kacheln */
 .kf{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
@@ -843,7 +868,7 @@ html.beamer .blist li{font-size:21px}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media print{
-  .nav,.progress,.totop,.toast,.bctl,.explain,.searchbar{display:none!important}
+  .nav,.progress,.totop,.toast,.bctl,.explain,.exdet-row,.searchbar{display:none!important}
   .sec{padding:32px 0;break-inside:avoid}
   [role=tabpanel][hidden]{display:block!important}
   .card,.tile{box-shadow:none}
@@ -853,7 +878,8 @@ html.beamer .blist li{font-size:21px}
 @media (max-width:980px){
   .sec-head{grid-template-columns:auto minmax(0,1fr)}
   .exwrap{grid-column:2;grid-row:auto;justify-self:start;margin-top:14px;max-width:none}
-  .exwrap .explain{justify-content:flex-start}
+  .exwrap .explain,.exdet-row{justify-content:flex-start}
+  .exdetail{margin-top:0}
   .phases{grid-template-columns:minmax(0,1fr)}
   .phase-arrow{padding:10px 0}
   .phase-arrow .icon{transform:rotate(180deg)}
@@ -2507,6 +2533,79 @@ function exSpeak(x){if(!("speechSynthesis" in window)){exStop();say("Vorlesen kl
   const u=new SpeechSynthesisUtterance(x.e.s||x.e.t);u.lang="de-DE";const v=exVoice();if(v)u.voice=v;u.rate=1;
   u.onend=u.onerror=()=>{if(exCur===x){x.speaking=false;exCur=null;exSet(x,false)}};
   speechSynthesis.cancel();x.speaking=true;speechSynthesis.speak(u)}
+const DETAIL={
+plugins:{intro:"Ohne Plugin arbeitet die KI in einem eigenen Browserfenster: Du kopierst Text hinein, kopierst die Antwort zurück und stellst danach die Formatierung wieder her. Mit einem Plugin kommt die KI dorthin, wo deine Datei schon liegt. Sie sieht das ganze Dokument statt eines Ausschnitts, und das Ergebnis landet direkt in der Datei.",
+blocks:[
+{ic:"pen",h:"In Word",items:["Ein Arbeitsblatt <b>differenzieren</b>: eine Fassung in einfacher Sprache, eine mit Zusatzaufgabe","Lange Texte kürzen, gliedern und mit Zwischenüberschriften versehen","Zu vorhandenen Aufgaben einen <b>Erwartungshorizont</b> oder eine Musterlösung ergänzen","Fachbegriffe im ganzen Dokument vereinheitlichen und Rechtschreibung prüfen","Alles erscheint als <b>Nachverfolgung</b>: Du nimmst an oder lehnst ab"]},
+{ic:"layers",h:"In Excel",items:["Formeln bauen oder erklären lassen, z. B. WENN, SVERWEIS, Gewichtungen","Tabellen anlegen: Bewertungsraster, Stoffverteilung, Ausleihliste","Aus Zahlen ein passendes Diagramm machen","Fehler in einer Formel finden lassen","Zum Ausprobieren mit erfundenen Daten arbeiten, nie mit echten Noten"]},
+{ic:"screen",h:"In PowerPoint",items:["Aus Material oder einer Gliederung einen Foliensatz entwerfen","Folien vereinheitlichen: Schrift, Farben, Aufbau","Text für das Prowise-Display kürzen und vergrößern","Arbeitsaufträge, Lösungsfolien und Sprechernotizen ergänzen"]},
+{ic:"plug",h:"Konnektoren und Plugin-Pakete",items:["<b>Kahoot:</b> Quiz landet direkt im eigenen Konto (siehe Unterthema unten)","<b>Google Drive:</b> Die KI liest Dateien aus dem Ordner, du musst nichts hochladen","<b>Plugin-Paket bei Claude:</b> bündelt Skills, Konnektoren und Befehle für eine Aufgabe, die man auf einmal hinzufügt"]},
+{ic:"check",h:"Warum sich das lohnt",items:["<b>Der Zusammenhang bleibt:</b> Die KI kennt die ganze Datei und nicht nur den kopierten Absatz","<b>Die Formatierung bleibt:</b> kein Nachbessern nach dem Einfügen","<b>Du behältst die Kontrolle:</b> Änderungen sind sichtbar und einzeln prüfbar","<b>Bei Claude gelten deine Skills auch im Add-in,</b> z. B. das JDBK-Folienlayout"]},
+{ic:"shield",h:"Darauf achten",items:["Die geöffnete Datei geht an den Anbieter: keine Dateien mit Schülerdaten","Fremd-Add-ins mit ähnlichem Namen meiden, auf den Anbieter achten","Die Schul-IT kann Add-ins im Schulkonto sperren","Ergebnisse immer gegenlesen, vor allem Fachinhalte und Formeln"]}],
+ideas:["Fang mit der Aufgabe an, die du <b>jede Woche</b> in Word oder Excel erledigst. Dort spart das Plugin am meisten Zeit.","Fachschaft: Ein gemeinsames Muster-Arbeitsblatt, das jede*r per Add-in an die eigene Klasse anpasst (Niveau, Beispiele aus dem Ausbildungsberuf).","Die KI als <b>Zweitleserin</b>: Lass dir zu einer Klassenarbeit sagen, welche Aufgaben missverständlich formuliert sind, bevor die Klasse sie sieht.","In Excel eine Kann-Liste in eine Selbsteinschätzung mit Ampelfarben umwandeln lassen, die die Schüler*innen selbst ausfüllen.","Kombiniere: Kahoot-Konnektor für das Quiz, PowerPoint-Add-in für die Lösungsfolie zur Nachbesprechung."]},
+
+kahoot:{intro:"Öffentliche Kahoots passen selten genau zu deinem Unterricht. Wenn die KI das Quiz aus deinem eigenen Arbeitsblatt oder deiner Kann-Liste baut, fragt es genau das ab, was die Klasse gelernt hat, mit deinen Fachbegriffen und Beispielen.",
+blocks:[
+{ic:"target",h:"Wofür du ein Kahoot nutzen kannst",items:["<b>Einstieg:</b> Vorwissen sichtbar machen, bevor ein neues Thema beginnt","<b>Stundenende:</b> fünf Fragen als schneller Lernstand","<b>Vor der Klassenarbeit:</b> ein Kahoot pro Bereich der Kann-Liste","<b>Fehlvorstellungen aufdecken:</b> typische Fehler als falsche Antworten einbauen","<b>Selbstlernphase:</b> Kahoot als Aufgabe zuweisen, die Klasse spielt im eigenen Tempo"]},
+{ic:"pen",h:"So werden die Fragen gut",items:["Im Prompt nennen: Anzahl, Zeit pro Frage, Schwierigkeit steigernd","Kurze Antworten verlangen: Kahoot erlaubt bei Fragen 120 und bei Antworten 75 Zeichen","„Falsche Antworten sollen plausibel sein und typische Fehler enthalten“","Fragetypen mischen: Quiz und Wahr/Falsch","Vor dem Start prüfen: Gibt es wirklich genau eine richtige Antwort?"]},
+{ic:"compare",h:"Auswertung nutzen",items:["Nach dem Spiel zeigt der Bericht, welche Fragen am häufigsten falsch waren","Genau diese Fragen in der nächsten Stunde aufgreifen","Den Bericht der KI geben (ohne Namen) und daraus gezielte Übungsaufgaben machen lassen"]},
+{ic:"shield",h:"Darauf achten",items:["Die KI kann fachlich danebenliegen: jede Frage kurz prüfen","Schüler*innen mit Vornamen oder Spitznamen spielen lassen, nicht mit vollem Namen","Kahoot belohnt Tempo. Für schwächere Klassen mehr Zeit geben oder ohne Punkte spielen"]}],
+ideas:["<b>Rollentausch:</b> Gruppen lassen sich von der KI Fragen zu ihrem Thema erstellen, prüfen sie und spielen sie mit der Klasse.","<b>Fehler-Kahoot:</b> Die häufigsten Fehler aus der letzten Klassenarbeit (ohne Namen) als Grundlage für ein Wiederholungsquiz.","Kahoot und <b>Lernspaziergang</b> verbinden: Erst im Gespräch lernen, danach im Kahoot zeigen, was hängen geblieben ist.","Ein Kahoot zu <b>Fachbegriffen</b>: Begriff in der Frage, Erklärung als Antwort, oder umgekehrt.","Für Berufsschulklassen: Fragen als kleine Situationen aus dem Betrieb formulieren lassen statt als reine Wissensfragen."]},
+
+skills:{intro:"Ein Prompt hilft einmal. Ein Skill hilft jedes Mal. Der Unterschied ist wie zwischen einer mündlichen Bitte und einer schriftlichen Arbeitsanweisung, die im Ordner liegt: Du erklärst einmal sauber, wie ein Ergebnis aussehen soll, und die KI hält sich bei jeder neuen Aufgabe daran.",
+blocks:[
+{ic:"layers",h:"Wofür sich ein Skill lohnt",items:["Alles, was <b>immer gleich aufgebaut</b> sein soll: Kann-Listen, Klassenarbeiten, Arbeitsblätter","Material im <b>Schuldesign</b>: Folien, HTML-Mails, Lernspiele mit Logo und Farben","Lernformate aus deinem Material: Lern-App, Lernspaziergang, Kahoot","Wiederkehrende Texte: Erwartungshorizonte, Bewertungsraster, Rückmeldebögen"]},
+{ic:"folder",h:"Wofür sich ein Projekt lohnt",items:["Ein Projekt pro Klasse oder Lernfeld","Hinein gehören didaktische Jahresplanung, Lernsituationen, Kann-Listen","Jeder neue Chat kennt den Hintergrund, du musst die Klasse nicht neu beschreiben","Skill und Projekt ergänzen sich: Der Skill sagt <b>wie</b>, das Projekt sagt <b>womit</b>"]},
+{ic:"check",h:"Warum das funktioniert",items:["<b>Gleichbleibende Qualität:</b> Ergebnisse hängen nicht mehr von der Tagesform des Prompts ab","<b>Zeit:</b> Statt einer halben Seite Anweisung reicht ein Satz","<b>Teilbar:</b> Eine ZIP-Datei oder ein Masterprompt lässt sich an Kolleg*innen weitergeben","<b>Unabhängig:</b> Der Masterprompt funktioniert in jeder KI"]},
+{ic:"spark",h:"Eigenen Skill bauen",items:["Erst in einem normalen Chat so lange verbessern, bis das Ergebnis passt","Dann Claude bitten: „Mach aus diesem Chat einen Skill“","Den Skill mit neuem Material testen und nachschärfen","Für andere KIs: dieselbe Anleitung als TXT-Datei speichern (Masterprompt)"]},
+{ic:"shield",h:"Darauf achten",items:["Ein Skill ist nur so gut wie seine Anleitung: Beispiele helfen mehr als lange Regeln","Bei viel Material im Projekt gehen Details verloren, wichtiges lieber direkt anhängen","Keine Schülerdaten in Projekte und Skills"]}],
+ideas:["Frag dich: Welche <b>drei Dokumente</b> schreibst du immer wieder? Das sind deine ersten Skills.","<b>Fachschafts-Skills:</b> Eine gemeinsame Kann-Liste-Vorlage sorgt dafür, dass alle Klassen eines Bildungsgangs gleich aufgebaute Listen bekommen.","Ein Skill für <b>Differenzierung</b>: Aus jedem Arbeitsblatt automatisch drei Niveaustufen machen.","Ein Skill für <b>Vertretungsstunden</b>: Aus der Kann-Liste ein Material, das ohne Fachlehrkraft funktioniert.","Ein Projekt für die eigene <b>Fachschaftsarbeit</b> mit Protokollen und Beschlüssen, damit die KI Einladungen und Zusammenfassungen im richtigen Zusammenhang schreibt."]},
+
+webanwendung:{intro:"Eine Lern-App ist eine einzige HTML-Datei. Sie braucht keine Installation, keine Anmeldung und keinen Server. Die KI übersetzt deine Lernsituation, Übungen und Kann-Liste in etwas, das die Schüler*innen anklicken, ausprobieren und mit sofortiger Rückmeldung üben können.",
+blocks:[
+{ic:"target",h:"Wofür du eine Lern-App nutzen kannst",items:["<b>Selbstlernphase:</b> Alle arbeiten im eigenen Tempo, du hast Zeit für Einzelne","<b>Wiederholung zu Hause</b> oder auf dem Handy in der Bahn","<b>Prüfungsvorbereitung</b> entlang der Kann-Liste","<b>Vertretung:</b> Die App trägt die Stunde, Lösungen sind eingebaut","<b>Plenum:</b> im Tafelmodus gemeinsam am Prowise-Display"]},
+{ic:"check",h:"Warum das wirkt",items:["<b>Handlungsorientiert:</b> Die Aufgaben stecken im Arbeitsplatz der Lernsituation","<b>Sofortige Rückmeldung:</b> Fehler werden gleich bemerkt, nicht erst nach einer Woche","<b>Abrufen statt Lesen:</b> Wer sich aktiv erinnert, behält mehr","<b>Dranbleiben:</b> Serien, Level und Bossrunden machen kurze tägliche Übung attraktiv","<b>Datenschutz:</b> Die App speichert nur im Browser des Geräts"]},
+{ic:"arrow",h:"So kommt die App zur Klasse",items:["Datei in Teams hochladen, die Schüler*innen öffnen sie im Browser","Kostenlos über GitHub Pages veröffentlichen: ein Link und ein QR-Code","In der Ablage dieser Seite für Kolleg*innen teilen"]},
+{ic:"shield",h:"Darauf achten",items:["Mit <b>#lehrkraft</b> am Ende der Adresse alle Lösungen prüfen, bevor die Klasse startet","Auf dem iPad und am Handy einmal durchklicken","Die App ersetzt nicht das Gespräch über Fehler, sie bereitet es vor"]}],
+ideas:["<b>Escape-Room:</b> Die Lernsituation wird zu einem Rätselweg, jede gelöste Aufgabe öffnet den nächsten Raum.","<b>Rechenaufgaben mit Zufallszahlen:</b> Bei jedem Versuch neue Werte, z. B. für Bezugskalkulation oder Zinsrechnung.","Schüler*innen bauen selbst eine Lern-App für die Parallelklasse. Das ist ein <b>Handlungsprodukt</b> mit echtem Publikum.","Eine App als <b>Simulation</b>: Kundengespräch mit Entscheidungen, deren Folgen man sieht.","Den <b>Lernstand als Bild</b> jeden Freitag im Teams-Chat einsammeln und schwache Bereiche gezielt aufgreifen."]},
+
+lernspaziergang:{intro:"Beim Lernspaziergang dreht sich die übliche Rolle der KI um: Sie erklärt nicht, sie fragt. Die Schüler*innen müssen Inhalte selbst in Worte fassen, und genau das festigt Wissen. Weil sie sprechen statt schreiben, ist die Hürde niedrig, und weil sie dabei gehen, ist es ein anderer Lernort als der Klassenraum.",
+blocks:[
+{ic:"target",h:"Wofür du ihn nutzen kannst",items:["<b>Vor der Klassenarbeit:</b> die Kann-Liste Punkt für Punkt abfragen","<b>Nach einer Lernsituation:</b> das Szenario noch einmal erleben und erklären","<b>Fachsprache üben:</b> Begriffe nicht nur kennen, sondern benutzen","<b>Mündliche Prüfung simulieren</b>","<b>Hausaufgabe:</b> eine Runde von zu Hause aus, ohne Material"]},
+{ic:"layers",h:"Zwei Varianten",items:["<b>KannListe-Lernspaziergang:</b> fragt die Kann-Liste ab, gibt Rückmeldung und wiederholt Lücken","<b>Szenario-Lernspaziergang:</b> führt durch die Lernsituation, die Schüler*innen erarbeiten den Inhalt daraus fragend","Beide gibt es als Skill und als Masterprompt"]},
+{ic:"walk",h:"So organisierst du ihn",items:["Runden von 10 bis 15 Minuten planen","Feste Rückkehrzeit und Treffpunkt ansagen","Zu zweit gehen: eine Person spricht, die andere hört zu und hilft","Kopfhörer mitbringen lassen, Akkus vorher laden","Danach: Drei Dinge notieren, die man noch nicht wusste"]},
+{ic:"shield",h:"Darauf achten",items:["Aufsicht und Bereich klären: Schulgelände oder abgesprochener Weg","Temporären Chat nutzen, keine Namen nennen","Die KI kann Fehler machen: bei Unsicherheit im Material nachsehen","Vorher selbst testen, ob die KI in der Tutor-Rolle bleibt"]}],
+ideas:["<b>Kundengespräch als Rollenspiel:</b> Die KI spielt eine Kundin, die reklamiert. Die Schüler*innen müssen fachlich richtig reagieren.","<b>Berufsenglisch:</b> Derselbe Lernspaziergang auf Englisch, z. B. für ein Telefonat mit einem Lieferanten.","Am Ende eine <b>Zusammenfassung</b> von der KI erbitten und als Lernnotiz in OneNote speichern.","Probier es selbst: Ein Lernspaziergang zu einem Fortbildungsthema zeigt dir, wie es sich für die Klasse anfühlt.","Zwei KIs vergleichen lassen: Welche fragt besser nach? Das schult nebenbei den kritischen Blick auf KI."]},
+
+mails:{intro:"Lange Rundmails werden überflogen, und das Wichtigste geht unter. Eine HTML-Mail ordnet den Inhalt in feste Bausteine: Die Frist steht oben im gelben Kasten, Termine in Kacheln, Schritte nummeriert. Du lieferst nur Stichpunkte, die KI baut daraus die Gestaltung.",
+blocks:[
+{ic:"mail",h:"Wofür du sie nutzen kannst",items:["Einladungen zu Konferenzen, Fachschaft oder Schülerrat","Erinnerungen mit Frist, z. B. Noteneingabe","Rundmails mit mehreren Themen, z. B. SV-Infos","Anleitungen für das Kollegium","Abfragen mit Buttons für Zu- und Absage","Infos an Ausbildungsbetriebe: Blockplan, Prüfungstermine"]},
+{ic:"check",h:"Warum das funktioniert",items:["<b>Überfliegbar:</b> In Sekunden ist klar, was zu tun ist und bis wann","<b>Wiedererkennbar:</b> Alle Mails sehen nach JDBK aus","<b>Weniger Rückfragen:</b> Ort, Zeit und Ansprechperson stehen immer an derselben Stelle","<b>Schnell:</b> Stichpunkte reichen, die Bausteine wählt die KI"]},
+{ic:"alert",h:"Darauf achten",items:["Erst eine <b>Testmail an dich selbst</b> schicken: Outlook stellt nicht alles gleich dar","Wichtiges nicht nur über Farbe zeigen, sondern auch in Worten","Emojis sparsam einsetzen","Zu- und Absage-Buttons öffnen eine vorbereitete Mail, sie sammeln keine Daten"]}],
+ideas:["Eine <b>Wochenmail an die Klasse</b> mit Terminen, Aufgaben und dem Link zur Lern-App.","Den Mail-Baukasten als <b>Skill</b> speichern, dann reicht „Mach daraus eine Einladung“.","Ein <b>Newsletter der Fachschaft</b> pro Halbjahr: neue Materialien, Termine, Ansprechpersonen.","Schüler*innen üben damit <b>Geschäftskorrespondenz</b>: Was gehört in eine gute Mail an einen Kunden?","Aus einem Konferenzprotokoll automatisch eine kurze Info-Mail mit den Beschlüssen machen lassen."]},
+
+vergleich:{intro:"Claude, ChatGPT und Gemini entwickeln sich schnell und kopieren gute Ideen voneinander. Oft heißt dieselbe Funktion nur anders. Wer die Begriffe übersetzen kann, kommt mit jeder KI zurecht und ist nicht an einen Anbieter gebunden.",
+blocks:[
+{ic:"compare",h:"Woran du auswählst",items:["<b>Datenschutz:</b> Gibt es einen Vertrag mit der Schule oder dem Land?","<b>Kosten:</b> Was geht kostenlos, was braucht ein Abo?","<b>Funktionen:</b> Office-Anbindung, Sprachmodus, Skills, Projekte","<b>Ergebnis:</b> Wie gut klappt es mit deinem eigenen Material?","<b>Zugang der Schüler*innen:</b> Welche KI können sie überhaupt nutzen?"]},
+{ic:"layers",h:"Gleiche Idee, andere Namen",items:["Gespeicherte Anleitung: Skill (Claude), Gem (Gemini), Projekt-Anweisung (ChatGPT)","Arbeitsbereich: Projekt (Claude, ChatGPT), Notebook (Gemini)","Sprachgespräch: Sprachmodus oder Live","Der Masterprompt funktioniert überall und macht dich unabhängig"]},
+{ic:"shield",h:"Darauf achten",items:["Der Stand ändert sich oft: Funktionen kommen und gehen","Kostenlose Versionen haben Nutzungsgrenzen","Für den Unterricht zählt, was die Schüler*innen nutzen dürfen und können"]}],
+ideas:["<b>Testtag in der Fachschaft:</b> Eine Aufgabe, drei KIs, Ergebnisse nebeneinander. Danach weiß jede*r, welche KI für was passt.","Im Unterricht <b>Medienkompetenz</b>: Die Klasse stellt drei KIs dieselbe Frage und vergleicht die Antworten kritisch.","Dein Material gehört dir: Masterprompts und Vorlagen als <b>eigene Dateien</b> aufheben, damit ein Wechsel leicht bleibt.","Ein kleines <b>Begriffs-Glossar</b> für das Kollegium anlegen und bei Neuerungen ergänzen."]},
+
+ablage:{intro:"Gute Materialien entstehen gerade überall im Kollegium, bleiben aber oft auf einem einzelnen Rechner liegen. Die Ablage ist der Ort, an dem man sie teilt. Jede gelungene Kann-Liste, jede Lern-App und jeder Masterprompt spart den anderen Arbeit.",
+blocks:[
+{ic:"folder",h:"Was hineingehört",items:["Kann-Listen und Unterrichtsmaterial","TXT-Dateien für den Lernspaziergang","Fertige Lern-Apps und Lernspiele","Eigene Masterprompts, die gut funktionieren","Ergebnisse aus den Praxisteilen der Fortbildung"]},
+{ic:"check",h:"Warum sich Teilen lohnt",items:["Niemand muss dasselbe neu erfinden","Beispiele zeigen besser als jede Erklärung, was möglich ist","Material aus dem gleichen Bildungsgang passt direkt"]},
+{ic:"shield",h:"Darauf achten",items:["<b>Keine Schülerdaten</b>, keine echten Namen, keine Noten","<b>Urheberrecht:</b> keine eingescannten Schulbuchseiten oder fremde Arbeitsblätter","Die Ablage ist ohne Login erreichbar: Alles kann jede*r mit dem Link sehen","Sprechende Dateinamen, z. B. Fach_Klasse_Thema"]}],
+ideas:["Eine <b>Benennungsregel</b> vereinbaren, damit man Material schnell findet.","Kennzeichnen, was mit KI erstellt und was geprüft wurde, z. B. „KI, geprüft MUTA“.","Nach der Fortbildung: <b>Ein Material pro Person</b> in die Ablage legen.","Eine kurze <b>Rückmeldung</b> zu fremdem Material geben: Was hat in deiner Klasse funktioniert?"]},
+
+technik:{intro:"Diese Seite ist ohne Programmierkenntnisse entstanden. Sie besteht aus drei kostenlosen Bausteinen, und jeder davon lässt sich auch für eigene Projekte nutzen: eine Klassenseite, eine Lern-App mit eigener Adresse oder ein kleines Formular.",
+blocks:[
+{ic:"code",h:"Wofür du das selbst nutzen kannst",items:["Lern-Apps und Lernspiele mit eigenem Link und QR-Code veröffentlichen","Eine Infoseite für eine Klasse oder einen Bildungsgang","Eine Seite für die Fachschaft mit Material und Terminen","Kleine Abfragen oder Listen über Google-Apps-Script, wie „Wer macht was?“"]},
+{ic:"arrow",h:"Die erste eigene Seite",items:["Konto bei GitHub anlegen und ein Repository erstellen","Die fertige <b>index.html</b> von der KI hochladen","Settings → Pages → Branch „main“ wählen","Nach kurzer Zeit ist die Seite unter einer festen Adresse erreichbar"]},
+{ic:"check",h:"Warum dieser Weg",items:["<b>Kostenlos</b> und ohne eigenen Server","<b>Ein Link</b> für alle Geräte, auch als QR-Code","<b>Versionsverlauf:</b> Jede Änderung ist gespeichert und lässt sich zurückholen","Die KI erledigt den Code, du entscheidest über Inhalt und Gestaltung"]},
+{ic:"shield",h:"Darauf achten",items:["Seiten bei GitHub Pages sind <b>öffentlich</b>: keine personenbezogenen Daten","Keine Schriften oder Skripte von fremden Servern laden","Ein Apps-Script mit „Zugriff: Jeder“ ist für alle mit dem Link offen","Seiten, die nach außen wirken, mit der Schulleitung absprechen"]}],
+ideas:["Für kaufmännische Klassen: Die Schüler*innen bauen mit KI eine <b>Website für ihr Modellunternehmen</b> und lernen dabei Marketing ganz praktisch.","Die KI kann Änderungen auch <b>direkt bei GitHub hochladen</b>, wenn du sie verbindest. Dann entfällt das Hochladen per Hand.","Eine <b>Sammelseite</b> mit allen Lern-Apps eines Bildungsgangs, sortiert nach Lernfeld.","Fang klein an: Eine Seite mit einem Link und einem QR-Code reicht für den Anfang."]}
+};
 EXPL.forEach(e=>{
   const sec=document.getElementById(e.id);const host=sec&&sec.querySelector(".sec-head");if(!host)return;
   const est=mmss((e.s||e.t).split(/\s+/).length/2.3);
@@ -2515,6 +2614,22 @@ EXPL.forEach(e=>{
 <button type="button" class="exmore" aria-expanded="false" aria-controls="ex-${e.id}">Mitlesen</button></div>
 <p class="exread" id="ex-${e.id}" hidden><b>${esc(e.a||"")}</b> ${esc(e.b||e.t)}<small></small></p>`;
   host.appendChild(box);
+  const D=DETAIL[e.id];
+  if(D){const row=document.createElement("div");row.className="exdet-row";
+    row.innerHTML=`<button type="button" class="exdet-btn" aria-expanded="false" aria-controls="dt-${e.id}"><span class="dt-ic">${ic("info")}</span>Detaillierte Informationen<span class="chev" aria-hidden="true"></span></button>`;
+    box.appendChild(row);
+    const li=a=>"<ul>"+a.map(t=>"<li>"+t+"</li>").join("")+"</ul>";
+    const p=document.createElement("div");p.className="exdetail";p.id="dt-"+e.id;p.hidden=true;p.setAttribute("role","region");p.setAttribute("aria-label","Detaillierte Informationen: "+e.q);
+    p.innerHTML=`<div class="dt-top"><span class="eyebrow">Detaillierte Informationen</span></div><p class="dt-intro">${D.intro}</p>
+<div class="dt-grid">${D.blocks.map(b=>`<div class="dt-b"><h4>${ic(b.ic)}${b.h}</h4>${li(b.items)}</div>`).join("")}</div>
+<div class="dt-ideas"><h4>${ic("spark")}Weitere Denkanstöße und Ideen</h4><p>Zum Weiterdenken und Ausprobieren, auch über die Fortbildung hinaus.</p>${li(D.ideas)}</div>
+<div class="dt-foot"><button type="button" class="dt-close">Detaillierte Informationen schließen</button></div>`;
+    host.after(p);
+    const b=row.querySelector(".exdet-btn");
+    const tog=open=>{p.hidden=!open;b.setAttribute("aria-expanded",String(open));if(!open)b.scrollIntoView({block:"nearest",behavior:"smooth"})};
+    b.addEventListener("click",()=>tog(p.hidden));
+    p.querySelector(".dt-close").addEventListener("click",()=>tog(false));
+  }
   const x={e,btn:box.querySelector(".exbtn"),has:false,audio:null,speaking:false,meta:"Kurz erklärt · ca. "+est+" · Vorlesestimme"};
   const note=()=>{box.querySelector(".exread small").textContent=x.has?"Gesprochen von einer KI-Stimme: Supertonic 3 von Supertone, Lizenz OpenRAIL-M.":"Vorgelesen von der Stimme deines Geräts."};
   x.btn.querySelector("small").textContent=x.meta;note();
