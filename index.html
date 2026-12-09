@@ -251,6 +251,17 @@ button{font:inherit;color:inherit}
 .pt-lock.bad input{border-color:var(--err)}
 .ptimer .btn{width:auto}
 @media(max-width:600px){.pt-main{flex-wrap:wrap}.pt-bar{flex-basis:100%}}
+.pt-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);background:rgba(10,25,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pt-ov[hidden]{display:none}
+.pt-ov-panel{position:relative;width:min(1280px,100%);max-height:100%;overflow:auto;padding:clamp(20px,3vw,40px);border-radius:28px;background:var(--bg,#f4f6f9);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.pt-ov-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.pt-ov-x:hover{background:var(--surface-2)}
+.pt-ov-body .ptimer{margin-top:24px}
+.pt-ov-body .pt-num{font-size:clamp(3rem,8vw,6rem)}
+.pt-ov-body .pt-bar{height:16px}
+body.pt-ov-open{overflow:hidden}
+.pt-ov-body #pt-pop{display:none}
+@media(max-width:700px){.pt-ov-body{display:flex;flex-direction:column}.pt-ov-body .ptimer{order:-1;margin:0 0 20px;padding-right:56px}}
 .subtopic{margin-top:clamp(56px,6vw,88px);padding-top:clamp(36px,4.5vw,56px);border-top:1px dashed var(--line)}
 .sec-head.subhead{margin-bottom:clamp(24px,3vw,36px)}
 .sec-head.subhead h3{margin:0;font-size:clamp(1.4rem,2.4vw,1.95rem);letter-spacing:-.025em;line-height:1.2}
@@ -1544,6 +1555,7 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
       <button class="btn btn-accent btn-sm" type="button" id="pt-go">Start</button>
       <button class="btn btn-ghost btn-sm" type="button" id="pt-plus">+1 Min.</button>
       <button class="btn btn-ghost btn-sm" type="button" id="pt-reset">Zurücksetzen</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="pt-pop">Als Pop-up</button>
     </div>
   </article>
   <p class="note bnote"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Bitte nur den Namen oder das Kürzel eintragen, z. B. MUTA. Die Liste sehen alle, die diese Seite öffnen. Eigene Einträge löschst du mit dem ×. <span id="bstate"></span></span></p>
@@ -2543,6 +2555,18 @@ list();
   go.addEventListener("click",()=>{if(S.run){S.left=left();S.run=false}else{if(S.left<=0){S.left=T;S.total=T}S.end=Date.now()+S.left;S.run=true;beeped=false}save();draw()});
   $("pt-plus").addEventListener("click",()=>{if(S.run)S.end+=60000;else S.left+=60000;S.total+=60000;beeped=false;box.classList.remove("done");save();draw()});
   $("pt-reset").addEventListener("click",()=>{S={end:0,left:T,total:T,run:false};beeped=false;save();draw()});
+  document.body.insertAdjacentHTML("beforeend",`<div class="pt-ov" id="pt-ov" hidden role="dialog" aria-modal="true" aria-label="Praxisanwendung mit Timer">
+  <div class="pt-ov-panel"><button class="pt-ov-x" type="button" id="pt-ov-x" aria-label="Pop-up schließen"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button><div class="pt-ov-body" id="pt-ov-body"></div></div>
+</div>`);
+  const ov=$("pt-ov"),ovb=$("pt-ov-body"),board=$("board");let marks=null,lastF=null;
+  function openOv(){if(!ov.hidden)return;lastF=document.activeElement;marks=[board,box].map(el=>{const m=document.createComment("pt");el.parentNode.insertBefore(m,el);ovb.appendChild(el);return [m,el]});
+    ov.hidden=false;document.body.classList.add("pt-ov-open");$("pt-ov-x").focus()}
+  function closeOv(){if(ov.hidden)return;marks.forEach(([m,el])=>{m.parentNode.insertBefore(el,m);m.remove()});marks=null;ov.hidden=true;document.body.classList.remove("pt-ov-open");
+    if(lastF&&lastF.focus)lastF.focus({preventScroll:true})}
+  $("pt-ov-x").addEventListener("click",closeOv);ov.addEventListener("click",e=>{if(e.target===ov)closeOv()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden){e.stopPropagation();closeOv()}},true);
+  $("pt-pop").addEventListener("click",openOv);
+  go.addEventListener("click",()=>{if(S.run)openOv()});
   loop();})();
 </script>
 </body>
