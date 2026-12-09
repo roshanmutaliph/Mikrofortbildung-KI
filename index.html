@@ -3016,8 +3016,10 @@ function jump(id){const t=id&&document.getElementById(id);
   window.scrollTo({top:y,behavior:calm.matches?"auto":"smooth"})}
 
 /* Verbindung */
-function api(p,ms=15000){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
-  return fetch(LIVE_URL+"?"+new URLSearchParams(p),{signal:ctl.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(to))}
+/* Apps Script antwortet manchmal stark verzögert: kurze Zeitgrenze, bei Bedarf erneut versuchen */
+function api1(p,ms){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),ms);
+  return fetch(LIVE_URL+"?"+new URLSearchParams(Object.assign({n:Date.now().toString(36)},p)),{signal:ctl.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(to))}
+async function api(p,ms=7000,tries=1){for(let i=0;i<tries;i++){const r=await api1(p,ms);if(r)return r}return null}
 
 /* Moderation: ?live=<Code> merkt sich den Code in diesem Browser */
 let key=st.get("kiw-live-key","");
@@ -3078,11 +3080,11 @@ dock.querySelectorAll(".lv-emo").forEach(b=>b.addEventListener("click",()=>{
 
 function drawHelp(){helpBtn.setAttribute("aria-pressed",String(mine));$("lv-help-t").textContent=mine?"Hilfe angefragt · zurücknehmen":"Ich hänge fest"}
 helpBtn.addEventListener("click",()=>{
-  if(mine){mine=false;drawHelp();api({a:"stuck",uid,on:0}).then(r=>{if(r&&r.ok)say("Meldung zurückgenommen")});return}
+  if(mine){mine=false;drawHelp();api({a:"stuck",uid,on:0},7000,3).then(r=>{if(r&&r.ok)say("Meldung zurückgenommen")});return}
   pop.hidden=!pop.hidden;if(!pop.hidden){$("lv-name").value=st.get("kiw-live-name","");$("lv-name").focus()}});
 $("lv-cancel").addEventListener("click",()=>{pop.hidden=true;helpBtn.focus()});
 function sendHelp(){const n=$("lv-name").value.trim().slice(0,40);st.set("kiw-live-name",n);pop.hidden=true;mine=true;drawHelp();
-  api({a:"stuck",uid,on:1,sec:current()||"",name:n}).then(r=>{if(r&&r.ok)say("Hilfe angefragt – die Moderation sieht deine Meldung");else{mine=false;drawHelp();say("Meldung hat nicht geklappt – bitte noch einmal")}})}
+  api({a:"stuck",uid,on:1,sec:current()||"",name:n},7000,3).then(r=>{if(r&&r.ok)say("Hilfe angefragt – die Moderation sieht deine Meldung");else{mine=false;drawHelp();say("Meldung hat nicht geklappt – bitte noch einmal")}})}
 $("lv-send").addEventListener("click",sendHelp);
 $("lv-name").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendHelp()}else if(e.key==="Escape"){pop.hidden=true;helpBtn.focus()}});
 
@@ -3104,13 +3106,15 @@ function buildMod(){
   modBox=$("lv-mod");
   $("lv-mmin").addEventListener("click",()=>{modBox.classList.add("mini");st.set("kiw-live-mini","1")});
   $("lv-mmax").addEventListener("click",()=>{modBox.classList.remove("mini");st.del("kiw-live-mini")});
-  $("lv-mtoggle").addEventListener("click",()=>{const on=!F.on;const sec=current()||"";
-    $("lv-mtoggle").disabled=true;
-    api({a:"follow",key,on:on?1:0,sec,label:label(sec)}).then(r=>{$("lv-mtoggle").disabled=false;
-      if(r&&r.ok){ver++;F=r.follow;lastPush=on?sec:null;if(!on)helpList=[];drawMod();say(on?"Live gestartet – alle sehen jetzt, wo du bist":"Live beendet")}else say("Keine Verbindung zum Live-Skript")})});
-  $("lv-mall").addEventListener("click",()=>{helpList=[];drawMod();api({a:"done",key,id:"all"})});
+  $("lv-mtoggle").addEventListener("click",()=>{const on=!F.on;const sec=current()||"";const old=F;
+    ver++;F={on,sec,label:label(sec)};lastPush=on?sec:null;if(!on)helpList=[];drawMod();
+    $("lv-mtoggle").disabled=true;$("lv-mtoggle").textContent=on?"Wird gestartet …":"Wird beendet …";
+    api({a:"follow",key,on:on?1:0,sec,label:label(sec)},7000,4).then(r=>{ver++;$("lv-mtoggle").disabled=false;
+      if(r&&r.ok){F=r.follow;drawMod();say(on?"Live gestartet – alle sehen jetzt, wo du bist":"Live beendet")}
+      else{F=old;drawMod();say("Keine Verbindung zum Live-Skript – bitte noch einmal")}})});
+  $("lv-mall").addEventListener("click",()=>{helpList=[];drawMod();api({a:"done",key,id:"all"},7000,3)});
   $("lv-hl").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;
-    helpList=helpList.filter(h=>h.id!==b.dataset.id);drawMod();api({a:"done",key,id:b.dataset.id})});
+    helpList=helpList.filter(h=>h.id!==b.dataset.id);drawMod();api({a:"done",key,id:b.dataset.id},7000,3)});
   $("lv-mout").addEventListener("click",()=>{st.del("kiw-live-key");st.del("kiw-live-mini");location.reload()});
 }
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"gerade eben":"seit "+m+" Min."};
@@ -3123,8 +3127,8 @@ function drawMod(){if(!modBox)return;
   $("lv-mall").hidden=n<2;
   $("lv-hl").innerHTML=n?helpList.map(h=>`<li><span><b>${esc(h.n||"Ohne Namen")}</b><small>${esc(label(h.s))} · ${ago(h.t)}</small></span><button class="lv-btn sm" type="button" data-id="${esc(h.id)}">erledigt</button></li>`).join(""):`<li class="lv-hl-empty" style="background:none;border:0;padding:0">Niemand meldet sich gerade.</li>`;
 }
-function pushSoon(){if(!mod||!F.on)return;clearTimeout(pushT);pushT=setTimeout(()=>{const sec=current()||"";if(sec===(lastPush||"")&&sec===(F.sec||""))return;lastPush=sec;
-  ver++;api({a:"follow",key,on:1,sec,label:label(sec)}).then(r=>{if(r&&r.ok){ver++;F=r.follow;drawMod()}})},900)}
+function pushSoon(){if(!mod||!F.on)return;clearTimeout(pushT);pushT=setTimeout(()=>{const sec=current()||"";if(sec===(lastPush||""))return;lastPush=sec;
+  ver++;api({a:"follow",key,on:1,sec,label:label(sec)},7000,2).then(r=>{ver++;if(r&&r.ok){F=r.follow;drawMod()}else lastPush=null})},900)}
 addEventListener("scroll",pushSoon,{passive:true});
 addEventListener("hashchange",pushSoon);
 
@@ -3144,7 +3148,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
 
 function start(){if(mod)buildMod();drawHelp();poll()}
 let tries=0;
-function checkKey(){api({a:"check",key},25000).then(r=>{
+function checkKey(){api({a:"check",key},8000,3).then(r=>{
   if(r&&r.mod){mod=true;st.set("kiw-live-key",key);say("Moderation aktiv – unten links startest du Live");start()}
   else if(r){say("Moderations-Code stimmt nicht");st.del("kiw-live-key");key="";start()}
   else if(++tries<4){st.set("kiw-live-key",key);setTimeout(checkKey,4000)}
