@@ -2910,5 +2910,244 @@ list();
   go.addEventListener("click",()=>{if(S.run)openOv()});
   loop();})();
 </script>
+<style>
+/* ---------- Live: „Folge mir“ und Reaktionen ---------- */
+.lv{position:fixed;z-index:44;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:14px;color:var(--ink)}
+.lv[hidden],.lv [hidden]{display:none!important}
+.lv-follow{left:20px;bottom:20px;padding:6px 6px 6px 14px;max-width:min(600px,calc(100vw - 420px))}
+.lv-dot{width:9px;height:9px;border-radius:50%;background:#e5532f;flex:none;animation:lvp 1.8s infinite}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(229,83,47,.45)}70%{box-shadow:0 0 0 8px rgba(229,83,47,0)}100%{box-shadow:0 0 0 0 rgba(229,83,47,0)}}
+.lv-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;color:var(--ink-2)}
+.lv-txt b{font-weight:650;color:var(--ink)}
+.lv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
+.lv-btn:hover{border-color:var(--brand-fg)}
+.lv-btn.pri{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.lv-btn.acc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lv-btn.sm{height:30px;padding:0 10px;font-size:13px}
+.lv-auto{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;padding:0 6px;flex:none}
+.lv-auto input{accent-color:var(--primary-h);width:16px;height:16px;margin:0}
+.lv-ok{color:var(--ok);font-weight:650;font-size:13px;white-space:nowrap;padding:0 8px;flex:none}
+.lv-dock{right:20px;bottom:78px}
+html.beamer .lv-dock{bottom:20px}
+.lv-emo{width:42px;height:40px;border-radius:12px;border:1px solid transparent;background:none;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .12s,background .12s;padding:0}
+.lv-emo:hover{background:var(--surface);border-color:var(--line-2);transform:translateY(-2px)}
+.lv-emo:active{transform:scale(.88)}
+.lv-emo.wait{opacity:.45}
+.lv-sep{width:1px;height:26px;background:var(--line-2);margin:0 2px;flex:none}
+.lv-help[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.lv-pop{position:fixed;right:20px;bottom:134px;z-index:46;width:min(330px,calc(100vw - 40px));padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:14px;color:var(--ink)}
+.lv-pop[hidden]{display:none}
+.lv-pop b{display:block;font-size:15px;margin-bottom:4px}
+.lv-pop p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.45}
+.lv-pop label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.lv-pop input{box-sizing:border-box;width:100%;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;margin-bottom:12px}
+.lv-pop input:focus{outline:none;border-color:var(--brand-fg);box-shadow:0 0 0 4px var(--brand-soft)}
+.lv-pop .row{display:flex;gap:8px;justify-content:flex-end}
+.lv-fly{position:fixed;bottom:110px;z-index:80;font-size:46px;line-height:1;pointer-events:none;animation:lvf 3s ease-out forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+@keyframes lvf{0%{transform:translateY(0) scale(.5);opacity:0}10%{opacity:1;transform:translateY(-30px) scale(1.15)}100%{transform:translateY(-58vh) scale(1);opacity:0}}
+html.beamer .lv-fly{font-size:64px}
+/* Moderation */
+.lv-mod{left:20px;bottom:20px;flex-direction:column;align-items:stretch;gap:10px;padding:14px;width:310px}
+.lv-mod-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.lv-mod-h .lv-min{margin-left:auto;width:30px;height:30px;padding:0}
+.lv-mod-s{font-size:13px;color:var(--ink-2);line-height:1.45}
+.lv-mod-s b{color:var(--ink)}
+.lv-hl-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:650}
+.lv-hl-h .lv-btn{margin-left:auto}
+.lv-hl{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:190px;overflow:auto}
+.lv-hl li{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13.5px}
+.lv-hl li span{flex:1;min-width:0;line-height:1.35}
+.lv-hl li small{display:block;color:var(--muted);font-size:12px}
+.lv-hl-empty{font-size:13px;color:var(--muted)}
+.lv-badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:12.5px;font-weight:700}
+.lv-badge.zero{background:var(--surface-3);color:var(--muted)}
+.lv-mod.mini{width:auto;flex-direction:row;align-items:center;padding:6px 6px 6px 12px}
+.lv-mod-body{display:grid;gap:10px}
+.lv-mod.mini .lv-mod-body{display:none}
+.lv-mod-mini{display:none;align-items:center;gap:8px;font-weight:650;font-size:14px}
+.lv-mod.mini .lv-mod-mini{display:flex}
+.lv-mod.mini .lv-mod-h{display:none}
+html.live-on .toast{bottom:84px}
+@media (max-width:900px){
+  .lv-follow{left:12px;right:12px;bottom:66px;max-width:none}
+  .lv-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}
+  html.beamer .lv-dock{bottom:12px}
+  .lv-pop{right:12px;bottom:124px;width:auto;left:12px}
+  html.live-on .totop{display:none}
+  html.live-on .toast{bottom:124px}
+  .lv-auto span,.lv-txt .pre{display:none}
+  .lv-mod{left:12px;bottom:12px;width:calc(100vw - 24px);box-sizing:border-box}
+}
+@media (max-width:420px){.lv-help .lbl{display:none}.lv-emo{width:38px}}
+@media (prefers-reduced-motion:reduce){.lv-dot{animation:none}.lv-fly{animation:lvfr 2.2s forwards}}
+@keyframes lvfr{0%,75%{opacity:1}100%{opacity:0}}
+</style>
+
+<script>
+(()=>{
+/* ---------- Live: „Folge mir“ und Reaktionen ----------
+   Web-App-URL des eigenen Apps-Script-Projekts „KI-Werkstatt Live“.
+   Leer = Funktion ausgeschaltet. Moderation: Seite einmal mit ?live=<Code> öffnen. */
+const LIVE_URL="";
+if(!LIVE_URL||!window.fetch)return;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const root=document.documentElement,nav=$("nav");
+const calm=matchMedia("(prefers-reduced-motion: reduce)");
+let uid=st.get("kiw-uid","");
+if(!/^[a-z0-9]{12,40}$/.test(uid)){uid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>(x%36).toString(36)).join("")+Date.now().toString(36);st.set("kiw-uid",uid)}
+
+const toastEl=$("toast");let tt;
+const say=t=>{if(!toastEl)return;toastEl.textContent=t;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove("on"),2600)};
+
+/* Abschnitte und ihre Namen */
+const secs=()=>[...document.querySelectorAll("main section.sec[id]")].filter(s=>s.getClientRects().length);
+const navH=()=>nav?nav.offsetHeight:64;
+function label(id){if(!id)return "Start";
+  const a=document.querySelector('.nav-links a[href="#'+id+'"]');const t=a?a.textContent.trim():"";if(t)return t;
+  const h=document.getElementById(id)?.querySelector("h2");return h?h.textContent.trim().replace(/\s+/g," ").slice(0,60):id}
+function current(){const n=navH(),line=n+(innerHeight-n)*0.3,v=secs();let id=null;
+  for(const s of v){if(s.getBoundingClientRect().top<=line)id=s.id;else break}
+  if(v.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)id=v[v.length-1].id;return id}
+function jump(id){const t=id&&document.getElementById(id);
+  const y=t&&t.getClientRects().length?t.getBoundingClientRect().top+scrollY-navH()+1:0;
+  window.scrollTo({top:y,behavior:calm.matches?"auto":"smooth"})}
+
+/* Verbindung */
+function api(p){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),9000);
+  return fetch(LIVE_URL+"?"+new URLSearchParams(p),{signal:ctl.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(to))}
+
+/* Moderation: ?live=<Code> merkt sich den Code in diesem Browser */
+let key=st.get("kiw-live-key","");
+const qp=new URLSearchParams(location.search);
+if(qp.has("live")){key=qp.get("live")||"";qp.delete("live");
+  history.replaceState(null,"",location.pathname+(qp.toString()?"?"+qp:"")+location.hash)}
+let mod=false;
+
+/* Zustand */
+let F={on:false,sec:"",label:""},since=0,first=true,lastSec=null,mine=false,timer=0,busy=false;
+
+/* ---------- Teilnehmende ---------- */
+document.body.insertAdjacentHTML("beforeend",`
+<div class="lv lv-follow" id="lv-follow" hidden role="status" aria-live="polite">
+  <span class="lv-dot" aria-hidden="true"></span>
+  <span class="lv-txt" id="lv-txt"></span>
+  <span class="lv-ok" id="lv-here" hidden>✓ Du bist dabei</span>
+  <button class="lv-btn pri sm" type="button" id="lv-go" hidden>Hinspringen</button>
+  <label class="lv-auto" title="Automatisch mitgehen, wenn die Moderation weiterblättert"><input type="checkbox" id="lv-auto"><span>mitgehen</span></label>
+</div>
+<div class="lv lv-dock" id="lv-dock" hidden role="group" aria-label="Live-Reaktionen">
+  <button class="lv-emo" type="button" data-e="👍" aria-label="Daumen hoch">👍</button>
+  <button class="lv-emo" type="button" data-e="🤯" aria-label="Wow">🤯</button>
+  <button class="lv-emo" type="button" data-e="❓" aria-label="Frage">❓</button>
+  <button class="lv-emo" type="button" data-e="👏" aria-label="Applaus">👏</button>
+  <span class="lv-sep" aria-hidden="true"></span>
+  <button class="lv-btn lv-help" type="button" id="lv-help" aria-pressed="false">✋ <span class="lbl" id="lv-help-t">Ich hänge fest</span></button>
+</div>
+<div class="lv-pop" id="lv-pop" hidden role="dialog" aria-labelledby="lv-pop-h">
+  <b id="lv-pop-h">✋ Hilfe anfordern</b>
+  <p>Die Moderation sieht, dass du nicht weiterkommst und bei welchem Abschnitt. Andere sehen das nicht.</p>
+  <label for="lv-name">Name oder Kürzel (freiwillig)</label>
+  <input id="lv-name" maxlength="40" autocomplete="off" placeholder="z. B. MUTA">
+  <div class="row"><button class="lv-btn" type="button" id="lv-cancel">Abbrechen</button><button class="lv-btn acc" type="button" id="lv-send">Hilfe anfordern</button></div>
+</div>`);
+const fBox=$("lv-follow"),dock=$("lv-dock"),pop=$("lv-pop"),auto=$("lv-auto"),helpBtn=$("lv-help");
+auto.checked=st.get("kiw-live-auto","1")==="1";
+auto.addEventListener("change",()=>{st.set("kiw-live-auto",auto.checked?"1":"0");if(auto.checked&&F.on&&current()!==(F.sec||null))jump(F.sec)});
+$("lv-go").addEventListener("click",()=>jump(F.sec));
+
+function drawFollow(){
+  const show=F.on&&!mod;fBox.hidden=!show;dock.hidden=!show;root.classList.toggle("live-on",show);
+  if(!show){pop.hidden=true;return}
+  $("lv-txt").innerHTML="<span class=\"pre\">Live: Wir sind bei </span><b>"+esc(F.label||label(F.sec))+"</b>";
+  const here=(current()||"")===(F.sec||"");$("lv-here").hidden=!here;$("lv-go").hidden=here;
+}
+addEventListener("scroll",()=>{if(F.on&&!mod)requestAnimationFrame(drawFollow)},{passive:true});
+
+function fly(e,delay=0){setTimeout(()=>{const el=document.createElement("span");el.className="lv-fly";el.textContent=e;
+  const w=innerWidth;el.style.left=Math.round(w*0.55+Math.random()*w*0.38-30)+"px";
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3200)},delay)}
+
+let rxWait=0;
+dock.querySelectorAll(".lv-emo").forEach(b=>b.addEventListener("click",()=>{
+  const now=Date.now();if(now<rxWait)return;rxWait=now+2000;
+  dock.querySelectorAll(".lv-emo").forEach(x=>x.classList.add("wait"));setTimeout(()=>dock.querySelectorAll(".lv-emo").forEach(x=>x.classList.remove("wait")),2000);
+  fly(b.dataset.e);api({a:"react",uid,e:b.dataset.e})}));
+
+function drawHelp(){helpBtn.setAttribute("aria-pressed",String(mine));$("lv-help-t").textContent=mine?"Hilfe angefragt · zurücknehmen":"Ich hänge fest"}
+helpBtn.addEventListener("click",()=>{
+  if(mine){mine=false;drawHelp();api({a:"stuck",uid,on:0}).then(r=>{if(r&&r.ok)say("Meldung zurückgenommen")});return}
+  pop.hidden=!pop.hidden;if(!pop.hidden){$("lv-name").value=st.get("kiw-live-name","");$("lv-name").focus()}});
+$("lv-cancel").addEventListener("click",()=>{pop.hidden=true;helpBtn.focus()});
+function sendHelp(){const n=$("lv-name").value.trim().slice(0,40);st.set("kiw-live-name",n);pop.hidden=true;mine=true;drawHelp();
+  api({a:"stuck",uid,on:1,sec:current()||"",name:n}).then(r=>{if(r&&r.ok)say("Hilfe angefragt – die Moderation sieht deine Meldung");else{mine=false;drawHelp();say("Meldung hat nicht geklappt – bitte noch einmal")}})}
+$("lv-send").addEventListener("click",sendHelp);
+$("lv-name").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendHelp()}else if(e.key==="Escape"){pop.hidden=true;helpBtn.focus()}});
+
+/* ---------- Moderation ---------- */
+let modBox=null,helpList=[],lastPush=null,pushT=0;
+function buildMod(){
+  document.body.insertAdjacentHTML("beforeend",`
+<div class="lv lv-mod${st.get("kiw-live-mini","")?" mini":""}" id="lv-mod" role="region" aria-label="Live-Steuerung">
+  <div class="lv-mod-h"><span class="lv-dot" id="lv-mdot" aria-hidden="true"></span>Live-Steuerung<button class="lv-btn lv-min" type="button" id="lv-mmin" aria-label="Verkleinern" title="Verkleinern">–</button></div>
+  <div class="lv-mod-mini"><span class="lv-dot" id="lv-mdot2" aria-hidden="true"></span><span>✋</span><span class="lv-badge" id="lv-mbadge2">0</span><button class="lv-btn sm" type="button" id="lv-mmax">Öffnen</button></div>
+  <div class="lv-mod-body">
+    <div class="lv-mod-s" id="lv-mstat"></div>
+    <button class="lv-btn pri" type="button" id="lv-mtoggle">Live starten</button>
+    <div class="lv-hl-h">✋ Hängen fest <span class="lv-badge zero" id="lv-mbadge">0</span><button class="lv-btn sm" type="button" id="lv-mall" hidden>Alle erledigt</button></div>
+    <ul class="lv-hl" id="lv-hl"></ul>
+    <button class="lv-btn sm" type="button" id="lv-mout" style="justify-self:start">Moderation in diesem Browser beenden</button>
+  </div>
+</div>`);
+  modBox=$("lv-mod");
+  $("lv-mmin").addEventListener("click",()=>{modBox.classList.add("mini");st.set("kiw-live-mini","1")});
+  $("lv-mmax").addEventListener("click",()=>{modBox.classList.remove("mini");st.del("kiw-live-mini")});
+  $("lv-mtoggle").addEventListener("click",()=>{const on=!F.on;const sec=current()||"";
+    $("lv-mtoggle").disabled=true;
+    api({a:"follow",key,on:on?1:0,sec,label:label(sec)}).then(r=>{$("lv-mtoggle").disabled=false;
+      if(r&&r.ok){F=r.follow;lastPush=on?sec:null;if(!on)helpList=[];drawMod();say(on?"Live gestartet – alle sehen jetzt, wo du bist":"Live beendet")}else say("Keine Verbindung zum Live-Skript")})});
+  $("lv-mall").addEventListener("click",()=>{helpList=[];drawMod();api({a:"done",key,id:"all"})});
+  $("lv-hl").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;
+    helpList=helpList.filter(h=>h.id!==b.dataset.id);drawMod();api({a:"done",key,id:b.dataset.id})});
+  $("lv-mout").addEventListener("click",()=>{st.del("kiw-live-key");st.del("kiw-live-mini");location.reload()});
+}
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"gerade eben":"seit "+m+" Min."};
+function drawMod(){if(!modBox)return;
+  const cur=current();
+  $("lv-mstat").innerHTML=F.on?"Live läuft. Alle sehen: <b>"+esc(F.label||label(F.sec))+"</b>"+(cur!==(F.sec||null)?" (wird gleich aktualisiert)":""):"Live ist aus. Nach dem Start sehen alle, bei welchem Abschnitt du bist, und können reagieren.";
+  $("lv-mtoggle").textContent=F.on?"Live beenden":"Live starten";$("lv-mtoggle").classList.toggle("pri",!F.on);
+  ["lv-mdot","lv-mdot2"].forEach(i=>$(i).style.visibility=F.on?"visible":"hidden");
+  const n=helpList.length;[$("lv-mbadge"),$("lv-mbadge2")].forEach(b=>{b.textContent=n;b.classList.toggle("zero",!n)});
+  $("lv-mall").hidden=n<2;
+  $("lv-hl").innerHTML=n?helpList.map(h=>`<li><span><b>${esc(h.n||"Ohne Namen")}</b><small>${esc(label(h.s))} · ${ago(h.t)}</small></span><button class="lv-btn sm" type="button" data-id="${esc(h.id)}">erledigt</button></li>`).join(""):`<li class="lv-hl-empty" style="background:none;border:0;padding:0">Niemand meldet sich gerade.</li>`;
+}
+function pushSoon(){if(!mod||!F.on)return;clearTimeout(pushT);pushT=setTimeout(()=>{const sec=current()||"";if(sec===(lastPush||""))return;lastPush=sec;
+  api({a:"follow",key,on:1,sec,label:label(sec)}).then(r=>{if(r&&r.ok){F=r.follow;drawMod()}})},900)}
+addEventListener("scroll",pushSoon,{passive:true});
+addEventListener("hashchange",pushSoon);
+
+/* ---------- Abfrage ---------- */
+function poll(){clearTimeout(timer);if(document.hidden||busy)return;busy=true;
+  const p={a:"state",uid,since};if(mod)p.key=key;
+  api(p).then(r=>{busy=false;
+    if(r&&r.ok){
+      const was=F.on;F=r.follow||{on:false};mine=!!r.mine;
+      if(mod){helpList=r.help||[];if(!first&&F.on)(r.rx||[]).slice(-15).forEach((x,i)=>fly(x.e,i*260));drawMod()}
+      else{drawFollow();drawHelp();
+        if(F.on&&auto.checked&&(F.sec||"")!==lastSec&&(current()||"")!==(F.sec||""))jump(F.sec);
+        if(F.on&&!was&&!first)say("Live gestartet – unten kannst du reagieren")}
+      lastSec=F.on?(F.sec||""):null;since=r.now||since;first=false}
+    timer=setTimeout(poll,F.on?(mod?3000:5000):(mod?8000:15000))})}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+
+function start(){if(mod)buildMod();drawHelp();poll()}
+if(key)api({a:"check",key}).then(r=>{if(r&&r.mod){mod=true;st.set("kiw-live-key",key);say("Moderation aktiv – unten links startest du Live")}
+  else if(r){say("Moderations-Code stimmt nicht");st.del("kiw-live-key");key=""}start()});
+else start();
+})();
+</script>
+
 </body>
 </html>
