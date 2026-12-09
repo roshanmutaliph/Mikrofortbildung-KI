@@ -386,7 +386,13 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 
 /* Kurz erklärt (Audio) */
 .exwrap{grid-column:3;grid-row:1/span 3;justify-self:end;align-self:start;width:100%;max-width:340px;margin:0}
-.explain{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.explain{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.exmore{padding:3px 18px 3px 12px}
+.exmore .ex-ico{width:26px;height:26px}
+.exmore .ex-ico .icon{width:14px;height:14px}
+.exmore .ex-lbl b{font-size:14px}
+.exmore .ex-lbl small{display:none}
+.exdet-btn{margin-top:14px}
 .exbtn,.exsub{display:flex;width:100%;align-items:center;gap:12px;padding:6px 18px 6px 6px;color:var(--ink);font:inherit;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);cursor:pointer;text-align:left;box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
 .exbtn:hover,.exsub:hover{border-color:var(--brand-fg);box-shadow:var(--shadow)}
 .ex-lbl{flex:1;min-width:0}
@@ -2830,7 +2836,7 @@ EXPL.forEach(e=>{
   const est=mmss((e.s||e.t).split(/\s+/).length/2.3);
   const box=document.createElement("div");box.className="exwrap";
   box.innerHTML=`<div class="explain"><button type="button" class="exbtn" aria-pressed="false"><span class="ex-ico">${ic("sound")}</span><span class="ex-lbl"><b>${esc(e.q)}</b><small></small></span></button>
-<button type="button" class="exmore exsub" aria-expanded="false" aria-controls="ex-${e.id}"><span class="ex-ico">${ic("text")}</span><span class="ex-lbl"><b>Mitlesen</b><small>Den gesprochenen Text lesen</small></span><span class="chev" aria-hidden="true"></span></button></div>
+<button type="button" class="exmore exsub" aria-expanded="false" aria-controls="ex-${e.id}"><span class="ex-ico">${ic("text")}</span><span class="ex-lbl"><b>Mitlesen</b><small></small></span><span class="chev" aria-hidden="true"></span></button></div>
 <p class="exread" id="ex-${e.id}" hidden><b>${esc(e.a||"")}</b> ${esc(e.b||e.t)}<small></small></p>`;
   host.appendChild(box);
   const D=DETAIL[e.id];
