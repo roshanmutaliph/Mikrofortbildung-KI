@@ -3027,7 +3027,7 @@ if(qp.has("live")){key=qp.get("live")||"";qp.delete("live");
 let mod=false;
 
 /* Zustand */
-let F={on:false,sec:"",label:""},since=0,first=true,lastSec=null,mine=false,timer=0,busy=false;
+let F={on:false,sec:"",label:""},ver=0,since=0,first=true,lastSec=null,mine=false,timer=0,busy=false;
 
 /* ---------- Teilnehmende ---------- */
 document.body.insertAdjacentHTML("beforeend",`
@@ -3107,7 +3107,7 @@ function buildMod(){
   $("lv-mtoggle").addEventListener("click",()=>{const on=!F.on;const sec=current()||"";
     $("lv-mtoggle").disabled=true;
     api({a:"follow",key,on:on?1:0,sec,label:label(sec)}).then(r=>{$("lv-mtoggle").disabled=false;
-      if(r&&r.ok){F=r.follow;lastPush=on?sec:null;if(!on)helpList=[];drawMod();say(on?"Live gestartet – alle sehen jetzt, wo du bist":"Live beendet")}else say("Keine Verbindung zum Live-Skript")})});
+      if(r&&r.ok){ver++;F=r.follow;lastPush=on?sec:null;if(!on)helpList=[];drawMod();say(on?"Live gestartet – alle sehen jetzt, wo du bist":"Live beendet")}else say("Keine Verbindung zum Live-Skript")})});
   $("lv-mall").addEventListener("click",()=>{helpList=[];drawMod();api({a:"done",key,id:"all"})});
   $("lv-hl").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;
     helpList=helpList.filter(h=>h.id!==b.dataset.id);drawMod();api({a:"done",key,id:b.dataset.id})});
@@ -3123,18 +3123,18 @@ function drawMod(){if(!modBox)return;
   $("lv-mall").hidden=n<2;
   $("lv-hl").innerHTML=n?helpList.map(h=>`<li><span><b>${esc(h.n||"Ohne Namen")}</b><small>${esc(label(h.s))} · ${ago(h.t)}</small></span><button class="lv-btn sm" type="button" data-id="${esc(h.id)}">erledigt</button></li>`).join(""):`<li class="lv-hl-empty" style="background:none;border:0;padding:0">Niemand meldet sich gerade.</li>`;
 }
-function pushSoon(){if(!mod||!F.on)return;clearTimeout(pushT);pushT=setTimeout(()=>{const sec=current()||"";if(sec===(lastPush||""))return;lastPush=sec;
-  api({a:"follow",key,on:1,sec,label:label(sec)}).then(r=>{if(r&&r.ok){F=r.follow;drawMod()}})},900)}
+function pushSoon(){if(!mod||!F.on)return;clearTimeout(pushT);pushT=setTimeout(()=>{const sec=current()||"";if(sec===(lastPush||"")&&sec===(F.sec||""))return;lastPush=sec;
+  ver++;api({a:"follow",key,on:1,sec,label:label(sec)}).then(r=>{if(r&&r.ok){ver++;F=r.follow;drawMod()}})},900)}
 addEventListener("scroll",pushSoon,{passive:true});
 addEventListener("hashchange",pushSoon);
 
 /* ---------- Abfrage ---------- */
 function poll(){clearTimeout(timer);if(document.hidden||busy)return;busy=true;
-  const p={a:"state",uid,since};if(mod)p.key=key;
+  const p={a:"state",uid,since},v0=ver;if(mod)p.key=key;
   api(p).then(r=>{busy=false;
     if(r&&r.ok){
-      const was=F.on;F=r.follow||{on:false};mine=!!r.mine;
-      if(mod){helpList=r.help||[];if(!first&&F.on)(r.rx||[]).slice(-15).forEach((x,i)=>fly(x.e,i*260));drawMod()}
+      const was=F.on;if(!mod||ver===v0)F=r.follow||{on:false};mine=!!r.mine;
+      if(mod){helpList=r.help||[];if(!first&&F.on)(r.rx||[]).slice(-15).forEach((x,i)=>fly(x.e,i*260));drawMod();if(F.on&&(current()||"")!==(F.sec||""))pushSoon()}
       else{drawFollow();drawHelp();
         if(F.on&&auto.checked&&(F.sec||"")!==lastSec&&(current()||"")!==(F.sec||""))jump(F.sec);
         if(F.on&&!was&&!first)say("Live gestartet – unten kannst du reagieren")}
