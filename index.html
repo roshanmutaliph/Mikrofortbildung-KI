@@ -3076,7 +3076,7 @@ let rxWait=0;
 dock.querySelectorAll(".lv-emo").forEach(b=>b.addEventListener("click",()=>{
   const now=Date.now();if(now<rxWait)return;rxWait=now+2000;
   dock.querySelectorAll(".lv-emo").forEach(x=>x.classList.add("wait"));setTimeout(()=>dock.querySelectorAll(".lv-emo").forEach(x=>x.classList.remove("wait")),2000);
-  fly(b.dataset.e);api({a:"react",uid,e:b.dataset.e})}));
+  fly(b.dataset.e);api({a:"react",uid,e:b.dataset.e},6000,2)}));
 
 function drawHelp(){helpBtn.setAttribute("aria-pressed",String(mine));$("lv-help-t").textContent=mine?"Hilfe angefragt · zurücknehmen":"Ich hänge fest"}
 helpBtn.addEventListener("click",()=>{
