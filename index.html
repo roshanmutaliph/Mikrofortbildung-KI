@@ -1130,10 +1130,12 @@ html.beamer .blist li{font-size:21px}
 
     <div class="tile c-5 r-2 plan-tile" id="fahrplan">
       <div class="plan-top">
-        <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="ringfg" cx="32" cy="32" r="27" stroke-dasharray="169.65" stroke-dashoffset="169.65"/></svg><b id="ringtxt">0/9</b></div>
+        <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" id="ringfg" cx="32" cy="32" r="27" stroke-dasharray="169.65" stroke-dashoffset="169.65"/></svg><b id="ringtxt">0/11</b></div>
         <div><h2>Überblick für mich selbst</h2><p>Hake ab, was du schon kannst bzw. angewendet hast.</p></div>
       </div>
       <ul class="plan" id="plan">
+        <li><label><input type="checkbox" data-id="chatgptabo"><span>Ich habe einen bezahlten ChatGPT-Account (Plus oder Pro).</span></label><a href="#vergleich" aria-label="Zum Abschnitt KI-Vergleich"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><label><input type="checkbox" data-id="claudeabo"><span>Ich habe einen bezahlten Claude-Account (Pro oder Max).</span></label><a href="#vergleich" aria-label="Zum Abschnitt KI-Vergleich"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="prompts"><span>Ich verwende Prompts wiederkehrend, z. B. zur regelmäßigen Erstellung oder Anpassung von Kann-Listen.</span></label><a href="#prompts" aria-label="Zum Abschnitt Prompt-Bibliothek"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="word"><span>Ich habe das Plugin für Word installiert.</span></label><a href="#plugins" aria-label="Zum Abschnitt Office-Plugins"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="skillwas"><span>Ich weiß, was ein Skill ist.</span></label><a href="#skills" aria-label="Zum Abschnitt Skills und Projekte"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
@@ -2234,7 +2236,7 @@ $("planreset").addEventListener("click",()=>{done.clear();boxes.forEach(b=>b.che
 fg.style.strokeDasharray=String(C);draw();
 
 /* Umfrage: jedes Häkchen zählt anonym (zufällige Kennung pro Browser, keine Namen) */
-const SHORT={prompts:"Prompts wiederkehrend nutzen",word:"Plugin für Word installiert",skillwas:"Weiß, was ein Skill ist",skillnutzen:"Nutzt Skills",
+const SHORT={chatgptabo:"Bezahlter ChatGPT-Account",claudeabo:"Bezahlter Claude-Account",prompts:"Prompts wiederkehrend nutzen",word:"Plugin für Word installiert",skillwas:"Weiß, was ein Skill ist",skillnutzen:"Nutzt Skills",
   kahootschnell:"Kahoot schnell erstellen und verfügbar machen",kahootplugin:"Plugin für Kahoot installiert",computeruse:"Kennt die Funktion Computer use",
   webapps:"Webanwendungen erstellt",htmlmail:"HTML-Mail erstellen und versenden"};
 let uid=store.get("kiw-uid","");
