@@ -450,6 +450,50 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .iw-empty{color:var(--muted);padding:24px;border:2px dashed var(--line-2);border-radius:var(--r-sm);text-align:center;column-span:all}
 .iw-state{font-size:13.5px;color:var(--muted);margin-top:6px}.iw-state.err{color:var(--err)}
 @media(prefers-reduced-motion:reduce){.iw-note{transform:none}}
+.conf{border:0;margin:0 0 18px;padding:14px 14px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.conf legend{float:left;width:100%;padding:0;margin:0 0 10px;font-size:15px;font-weight:650;line-height:1.35}
+.conf-row{clear:both;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.conf label{position:relative;cursor:pointer}
+.conf input{position:absolute;opacity:0;pointer-events:none}
+.conf label span{display:grid;place-items:center;height:44px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);font:700 17px var(--sans);transition:background .15s,border-color .15s,color .15s}
+.conf label:hover span{border-color:var(--brand-fg)}
+.conf input:checked+span{background:var(--primary);border-color:var(--primary);color:#fff}
+.conf input:focus-visible+span{outline:2px solid var(--brand-fg);outline-offset:2px}
+.conf-scale{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.confpoll{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.confpoll h3{margin:0 0 4px;font-size:16px}
+.confpoll .note{margin:0 0 12px}
+.cp-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;background:var(--surface-3)}
+.cp-bar i{display:grid;place-items:center;font:700 13px var(--sans);color:#fff;font-style:normal;min-width:0;transition:flex-grow .8s cubic-bezier(.2,.8,.2,1)}
+.cp-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+.cp-leg span{display:inline-flex;align-items:center;gap:6px}
+.cp-leg i{width:11px;height:11px;border-radius:3px}
+.cp-leg .mine{font-weight:700}
+
+/* Werkzeug-Finder */
+.wf-q{display:grid;gap:8px;margin-top:16px}
+.wf-q>b{display:flex;align-items:center;gap:10px;font-size:15.5px}
+.wf-chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.wf-chips label{position:relative;cursor:pointer}
+.wf-chips input{position:absolute;opacity:0;pointer-events:none}
+.wf-chips span{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);font:600 14.5px var(--sans);transition:background .15s,border-color .15s,color .15s}
+.wf-chips label:hover span{border-color:var(--brand-fg)}
+.wf-chips input:checked+span{background:var(--brand-soft);border-color:var(--brand-fg);color:var(--brand-fg);box-shadow:0 0 0 1px var(--brand-fg) inset}
+.wf-chips input:focus-visible+span{outline:2px solid var(--brand-fg);outline-offset:2px}
+.wf-out{margin-top:22px}
+.wf-hint{color:var(--muted);font-size:15px;padding:18px;border:2px dashed var(--line-2);border-radius:var(--r-sm);text-align:center}
+.wf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.wf-card{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line)}
+.wf-card:first-child{border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface-2) 70%)}
+.wf-card .wf-no{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wf-card h3{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+.wf-card h3 .icon{width:20px;height:20px;color:var(--brand-fg);flex:none}
+.wf-card p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.wf-card .wf-ki{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.wf-card .pbox{margin:0}
+.wf-card .pbox-t{color:var(--code-ink)}
+.wf-card .pbox .copy{flex:none}
+.wf-card .btn{align-self:flex-start;margin-top:auto}
 .exread small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
 /* Detaillierte Informationen */
 .exdet-row{display:flex;justify-content:flex-end;margin-top:10px}
@@ -1122,7 +1166,10 @@ html.beamer .blist li{font-size:21px}
         <li><label><input type="checkbox" data-id="webapps"><span>Ich habe Webanwendungen für meine Schüler*innen erstellt.</span></label><a href="#webanwendung" aria-label="Zum Abschnitt Webanwendung"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         <li><label><input type="checkbox" data-id="htmlmail"><span>Ich kann eine HTML-Mail erstellen und versenden.</span></label><a href="#mails" aria-label="Zum Abschnitt E-Mails"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
       </ul>
-      <p class="anon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Deine Häkchen fließen anonym in die Auswertung des Kollegiums ein (Grafik unten). Es werden keine Namen gespeichert.</span></p>
+      <fieldset class="conf" id="conf"><legend>Ich fühle mich sicher im Umgang mit KI-Tools.</legend>
+        <div class="conf-row"><label><input type="radio" name="conf" value="1"><span>1</span></label><label><input type="radio" name="conf" value="2"><span>2</span></label><label><input type="radio" name="conf" value="3"><span>3</span></label><label><input type="radio" name="conf" value="4"><span>4</span></label></div>
+        <div class="conf-scale" aria-hidden="true"><span>gar nicht sicher</span><span>sehr sicher</span></div></fieldset>
+      <p class="anon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span>Deine Häkchen und deine Einschätzung fließen anonym in die Auswertung des Kollegiums ein (Grafik unten). Es werden keine Namen gespeichert.</span></p>
       <div class="plan-foot"><span class="note" id="plannote">Noch nichts abgehakt.</span><button class="linkbtn" type="button" id="planreset">Zurücksetzen</button></div>
     </div>
 
@@ -1145,7 +1192,15 @@ html.beamer .blist li{font-size:21px}
     <div class="tile c-12" id="kollegium">
       <div class="tile-h"><div><h2>So weit ist das Kollegium</h2><p class="note" id="pollmeta" style="margin:4px 0 0">Auswertung wird geladen …</p></div><span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>anonym</span></div>
       <ul class="poll" id="poll" aria-live="polite"></ul>
-      <p class="note" style="margin-top:14px">Zählt alle Häkchen aus dem „Überblick für mich selbst“. Der Punkt <span class="you-dot" aria-hidden="true"></span> markiert, was du selbst abgehakt hast.</p>
+      <div class="confpoll" id="confpoll" hidden></div>
+      <p class="note" style="margin-top:14px">Zählt alle Häkchen und Einschätzungen aus dem „Überblick für mich selbst“. Der Punkt <span class="you-dot" aria-hidden="true"></span> markiert, was du selbst abgehakt hast.</p>
+    </div>
+    <div class="tile c-12" id="finder">
+      <div class="tile-h"><div><h2>Was passt zu mir? Der Werkzeug-Finder</h2><p class="note" style="margin:4px 0 0">Drei Fragen antippen. Darunter erscheinen passende Werkzeuge mit einem Prompt zum Kopieren und dem Weg zur Anleitung.</p></div><span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>3 Fragen</span></div>
+      <div class="wf-q"><b id="wf-l-goal"><span class="iw-no">1</span>Was möchtest du erreichen?</b><fieldset class="wf-chips" aria-labelledby="wf-l-goal"><label><input type="radio" name="wf-goal" value="mat"><span>Material schneller erstellen</span></label><label><input type="radio" name="wf-goal" value="ueben"><span>Üben und Wiederholen</span></label><label><input type="radio" name="wf-goal" value="pruef"><span>Klassenarbeit und Lernstand</span></label><label><input type="radio" name="wf-goal" value="mail"><span>Rundmails und Infos</span></label><label><input type="radio" name="wf-goal" value="office"><span>Direkt in Word, Excel, PowerPoint</span></label></fieldset></div>
+      <div class="wf-q"><b id="wf-l-who"><span class="iw-no">2</span>Wer arbeitet damit?</b><fieldset class="wf-chips" aria-labelledby="wf-l-who"><label><input type="radio" name="wf-who" value="ich"><span>Ich selbst</span></label><label><input type="radio" name="wf-who" value="klasse"><span>Die Klasse gemeinsam</span></label><label><input type="radio" name="wf-who" value="allein"><span>Schüler*innen allein</span></label></fieldset></div>
+      <div class="wf-q"><b id="wf-l-ki"><span class="iw-no">3</span>Welche KI nutzt du?</b><fieldset class="wf-chips" aria-labelledby="wf-l-ki"><label><input type="radio" name="wf-ki" value="claude"><span>Claude</span></label><label><input type="radio" name="wf-ki" value="chatgpt"><span>ChatGPT</span></label><label><input type="radio" name="wf-ki" value="gemini"><span>Gemini</span></label><label><input type="radio" name="wf-ki" value="keine"><span>Noch keine</span></label></fieldset></div>
+      <div class="wf-out" id="wf-out" aria-live="polite"><p class="wf-hint">Wähle oben deine Antworten, dann erscheinen hier deine Vorschläge.</p></div>
     </div>
   </div>
 </header>
@@ -2195,13 +2250,16 @@ liveTick();setInterval(liveTick,30000);
 {
 const KEY="kiw-plan-v2",boxes=[...document.querySelectorAll("#plan input")],fg=$("ringfg"),C=2*Math.PI*27;
 let done=new Set();try{done=new Set(JSON.parse(store.get(KEY,"[]")))}catch(e){}
+const confIn=[...document.querySelectorAll("#conf input")];let conf=store.get("kiw-sicher","");
+confIn.forEach(r=>{r.checked=r.value===conf;r.addEventListener("change",()=>{conf=r.value;store.set("kiw-sicher",conf);pollSend();say("Einschätzung gespeichert")})});
+const items=()=>[...done].concat(conf?["sicher"+conf]:[]);
 const draw=()=>{const n=boxes.filter(b=>b.checked).length,all=boxes.length;fg.style.strokeDashoffset=String(C*(1-n/all));
   $("ringtxt").textContent=n+"/"+all;
   $("plannote").textContent=n===0?"Noch nichts abgehakt. Gespeichert wird nur in diesem Browser.":n===all?"Alles abgehakt – stark!":`${n} von ${all} Punkten abgehakt.`};
 boxes.forEach(b=>{b.checked=done.has(b.dataset.id);b.addEventListener("change",()=>{
   b.checked?done.add(b.dataset.id):done.delete(b.dataset.id);store.set(KEY,JSON.stringify([...done]));draw();
   if(b.checked&&done.size===boxes.length)say("Alles abgehakt – stark!")})});
-$("planreset").addEventListener("click",()=>{done.clear();boxes.forEach(b=>b.checked=false);store.del(KEY);draw();say("Überblick zurückgesetzt","refresh");pollSend()});
+$("planreset").addEventListener("click",()=>{done.clear();boxes.forEach(b=>b.checked=false);store.del(KEY);conf="";confIn.forEach(r=>r.checked=false);store.del("kiw-sicher");draw();say("Überblick zurückgesetzt","refresh");pollSend()});
 fg.style.strokeDasharray=String(C);draw();
 
 /* Umfrage: jedes Häkchen zählt anonym (zufällige Kennung pro Browser, keine Namen) */
@@ -2220,17 +2278,69 @@ function pollDraw(r){
   pollEl.innerHTML=boxes.map(b=>{const k=b.dataset.id,c=r.counts[k]||0,p=n?Math.round(c/n*100):0,mine=done.has(k);
     return `<li class="${mine?"mine":""}"><span class="pl">${mine?'<span class="you-dot" title="von dir abgehakt"></span>':""}${esc(SHORT[k]||k)}</span><span class="pv"><b>${p} %</b> · ${c} von ${n}</span><span class="pb" role="img" aria-label="${p} Prozent"><i data-w="${p}"></i></span></li>`}).join("");
   requestAnimationFrame(()=>pollEl.querySelectorAll(".pb i").forEach(i=>i.style.width=i.dataset.w+"%"));
+  const cp=$("confpoll"),cc=[1,2,3,4].map(i=>r.counts["sicher"+i]||0),ct=cc.reduce((a,b)=>a+b,0);
+  if(!ct){cp.hidden=true;return}
+  const col=["#e5532f","#f0a23a","#5aa6d6","#1d5f8c"],lab=["1 · gar nicht sicher","2","3","4 · sehr sicher"],avg=(cc.reduce((a,c,i)=>a+c*(i+1),0)/ct).toFixed(1).replace(".",",");
+  cp.hidden=false;cp.innerHTML=`<h3>Sicherheit im Umgang mit KI-Tools</h3><p class="note">${ct===1?"1 Einschätzung":ct+" Einschätzungen"} · Durchschnitt <b>${avg}</b> von 4</p>
+<div class="cp-bar" role="img" aria-label="${cc.map((c,i)=>"Stufe "+(i+1)+": "+c).join(", ")}">${cc.map((c,i)=>c?`<i style="flex-grow:${c};background:${col[i]}">${Math.round(c/ct*100)} %</i>`:"").join("")}</div>
+<div class="cp-leg">${cc.map((c,i)=>`<span class="${conf==String(i+1)?"mine":""}"><i style="background:${col[i]}"></i>${lab[i]}: ${c}${conf==String(i+1)?" (du)":""}</span>`).join("")}</div>`;
 }
 let pollLast=null,pollT=0;
 function pollLoad(){fetch(SCRIPT_URL+"?action=stats").then(r=>r.ok?r.json():null).then(r=>{pollLast=r;pollDraw(r)}).catch(()=>pollDraw(null))}
 function pollSend(){clearTimeout(pollT);pollT=setTimeout(()=>{
-  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"vote",id:uid,items:[...done]})})
+  fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"vote",id:uid,items:items()})})
     .then(r=>r.ok?r.json():null).then(r=>{if(r&&r.ok){store.set("kiw-poll-sent","1");pollLast=r}pollDraw(r&&r.ok?r:pollLast)}).catch(()=>pollDraw(pollLast))},700)}
 boxes.forEach(b=>b.addEventListener("change",pollSend));
-if(done.size&&!store.get("kiw-poll-sent",""))pollSend();else pollLoad();
+if((done.size||conf)&&!store.get("kiw-poll-sent",""))pollSend();else pollLoad();
 /* Ab 14:20 Uhr erscheinen die Balken von selbst und aktualisieren sich jede Minute – ohne Neuladen */
 setInterval(()=>{if(nowFn()>=REVEAL&&!document.hidden)pollLoad()},60000);
 {const ms=REVEAL-nowFn();if(ms>0&&ms<864e5)setTimeout(pollLoad,ms+1500)}
+}
+
+/* ---------- Werkzeug-Finder ---------- */
+{
+const R={
+ skills:{t:"Skill oder Masterprompt",ic:"layers",a:"#skills",w:"Einmal erklären, wie dein Material aussehen soll, danach reicht ein Satz – z. B. für Kann-Listen oder Folien im JDBK-Design.",p:"Erstelle eine Kann-Liste zu diesem Material.",
+   ki:{claude:"Skill als ZIP hochladen, klappt auch im Gratis-Konto.",chatgpt:"Masterprompt (TXT) nutzen und dauerhaft in einem Projekt speichern.",gemini:"Masterprompt (TXT) nutzen und als Gem speichern.",keine:"Der Masterprompt funktioniert in jeder KI, du brauchst kein Abo."}},
+ plugins:{t:"Office-Add-in",ic:"plug",a:"#plugins",w:"Die KI arbeitet direkt in deiner Datei, Änderungen erscheinen in Word als Nachverfolgung.",p:"Überarbeite dieses Arbeitsblatt in einfacher Sprache und markiere die Änderungen.",
+   ki:{claude:"Claude for Microsoft 365 (bezahltes Abo).",chatgpt:"ChatGPT-Add-in, auch kostenlos.",gemini:"Kein Office-Add-in: Datei in Google Docs öffnen und „Frag Gemini“ nutzen.",keine:"Am schnellsten startest du kostenlos mit dem ChatGPT-Add-in."}},
+ computeruse:{t:"Computer use",ic:"cursor",a:"#computeruse",w:"Wenn es kein Add-in gibt, z. B. für OneNote, kann die KI das Programm selbst bedienen.",p:"",
+   ki:{claude:"Computer use in der Desktop-App (Pro oder Max).",chatgpt:"Computer Use in ChatGPT Work (bezahltes Abo).",gemini:"Bei Gemini gibt es das bisher nicht.",keine:"Braucht ein bezahltes Abo bei Claude oder ChatGPT."}},
+ spiele:{t:"Lernspiel im Klassenverband",ic:"game",a:"#spiele",w:"Jeopardy oder Schiffe versenken aus deiner Kann-Liste, gespielt in Teams am Prowise-Display.",p:"Erstelle ein Jeopardy-Lernspiel zu dieser Kann-Liste.",
+   ki:{claude:"Skill „Jeopardy-Lernspiel“ oder „Schiffe versenken“ installieren.",chatgpt:"Masterprompt hochladen, die KI liefert die HTML-Datei.",gemini:"Masterprompt hochladen, die KI liefert die HTML-Datei.",keine:"Klappt mit jeder KI über den Masterprompt."}},
+ kahoot:{t:"Kahoot aus deinem Material",ic:"quiz",a:"#kahoot",w:"Ein Quiz genau zu deinem Unterricht, als Einstieg, Wiederholung oder Lernstand.",p:"Erstelle ein Kahoot mit 15 Fragen dazu",
+   ki:{claude:"Kahoot-Konnektor verbinden, das Quiz landet direkt in deinem Konto.",chatgpt:"App „Kahoot Creator“ im Chat nutzen.",gemini:"Excel-Vorlage per Masterprompt erstellen und in Kahoot importieren.",keine:"Über die Excel-Vorlage klappt es mit jeder KI."}},
+ webanwendung:{t:"Lern-App",ic:"laptop",a:"#webanwendung",w:"Die Klasse übt allein mit Feedback, Tipps und Gamification, am Handy, iPad oder PC.",p:"Erstelle eine Lern-App mit Gamification wie Denkhappen LF 3 zu dieser Kann-Liste.",
+   ki:{claude:"Skill „Lern-App“ oder „Denkhappen“ installieren.",chatgpt:"Masterprompt hochladen, ChatGPT erstellt die HTML-Datei.",gemini:"Masterprompt hochladen und den Schritten der KI folgen.",keine:"Klappt mit jeder KI über den Masterprompt."}},
+ lernspaziergang:{t:"Lernspaziergang",ic:"walk",a:"#lernspaziergang",w:"Die KI fragt die Kann-Liste im Sprachmodus ab, die Schüler*innen lernen im Gespräch und in Bewegung.",p:"Erstelle einen Lernspaziergang zu dieser Kann-Liste und diesem Material.",
+   ki:{claude:"Skill nutzen; für die Schüler*innen ist Gemini Live die Empfehlung.",chatgpt:"Masterprompt nutzen; für die Schüler*innen ist Gemini Live die Empfehlung.",gemini:"Ideal: Gemini Live ist auch kostenlos lange nutzbar.",keine:"Die Schüler*innen brauchen nur die kostenlose Gemini-App."}},
+ trywalk:{t:"Lernspaziergang selbst testen",ic:"headphones",a:"#trywalk",w:"Erlebe in 3 bis 5 Minuten selbst, wie sich das für die Klasse anfühlt.",p:"",
+   ki:{claude:"Am besten mit der Gemini-App ausprobieren.",chatgpt:"Am besten mit der Gemini-App ausprobieren.",gemini:"TXT-Datei laden, Gemini Live starten, losgehen.",keine:"Gemini-App kostenlos installieren und loslegen."}},
+ klassenarbeit:{t:"Klassenarbeit-App",ic:"exam",a:"#klassenarbeit",w:"Klassenarbeiten auf dem iPad mit vielen Aufgabenformaten und Auswertung.",p:"Erstelle eine Klassenarbeit zu dieser Kann-Liste mit verschiedenen Aufgabenformaten.",
+   ki:{claude:"Mit dem Skill direkt in die App hochladen.",chatgpt:"Masterprompt zum Nachbauen der App nutzen.",gemini:"Masterprompt zum Nachbauen der App nutzen.",keine:"Sprich mich an, ich zeige dir die App."}},
+ kitest:{t:"KI testet dein Material",ic:"spark",a:"#ki-test",w:"Bevor die Klasse startet: Die KI spielt eine schwache Schülerin und zeigt, wo es hakt.",p:"Bearbeite die Aufgaben als schwache*r Schüler*in der Zielgruppe. Wo kommst du nicht weiter?",
+   ki:{claude:"Funktioniert mit jeder KI.",chatgpt:"Funktioniert mit jeder KI.",gemini:"Funktioniert mit jeder KI.",keine:"Funktioniert mit jeder KI, auch kostenlos."}},
+ mails:{t:"HTML-Mail",ic:"mail",a:"#mails",w:"Aus Stichpunkten wird eine übersichtliche Rundmail im JDBK-Design mit Frist, Terminen und Buttons.",p:"Mach daraus eine HTML-Mail im JDBK-Design: ",
+   ki:{claude:"Skill „JDBK-HTML-Mail“ installieren.",chatgpt:"Masterprompt hochladen.",gemini:"Masterprompt hochladen oder als Gem speichern.",keine:"Klappt mit jeder KI über den Masterprompt."}}
+};
+const PLAN={
+ mat:{ich:["skills","plugins","kitest"],klasse:["skills","spiele","kitest"],allein:["skills","webanwendung","kitest"]},
+ ueben:{ich:["trywalk","webanwendung","kahoot"],klasse:["spiele","kahoot","webanwendung"],allein:["webanwendung","lernspaziergang","kahoot"]},
+ pruef:{ich:["klassenarbeit","kitest","kahoot"],klasse:["kahoot","klassenarbeit","spiele"],allein:["klassenarbeit","webanwendung","lernspaziergang"]},
+ mail:{ich:["mails","skills"],klasse:["mails","skills"],allein:["mails","skills"]},
+ office:{ich:["plugins","computeruse","skills"],klasse:["plugins","skills","kahoot"],allein:["plugins","webanwendung","skills"]}
+};
+const out=$("wf-out"),f=$("finder");
+if(out&&f){
+const val=n=>{const x=f.querySelector(`input[name=wf-${n}]:checked`);return x?x.value:""};
+{const k=store.get("kiw-ki","");const x=k&&f.querySelector(`input[name=wf-ki][value=${k}]`);if(x)x.checked=true}
+function show(){const g=val("goal"),w=val("who")||"ich",k=val("ki")||"keine";
+  if(!g){out.innerHTML='<p class="wf-hint">Wähle oben, was du erreichen möchtest. Dann erscheinen hier deine Vorschläge.</p>';return}
+  out.innerHTML='<div class="wf-grid">'+PLAN[g][w].map((id,i)=>{const r=R[id];
+    return `<article class="wf-card"><span class="wf-no">${i===0?"Mein Tipp für dich":"Vorschlag "+(i+1)}</span><h3>${ic(r.ic)}${esc(r.t)}</h3><p>${esc(r.w)}</p><p class="wf-ki"><b>Mit ${k==="keine"?"irgendeiner KI":({claude:"Claude",chatgpt:"ChatGPT",gemini:"Gemini"})[k]}:</b> ${esc(r.ki[k])}</p>${r.p?`<div class="pbox inline"><p class="pbox-t">${esc(r.p)}</p><button class="copy" type="button" data-copy>${ic("copy")}<span>Kopieren</span></button></div>`:""}<a class="btn btn-ghost btn-sm" href="${r.a}">Zur Anleitung${ic("arrow").replace('class="icon"','class="icon" style="transform:rotate(180deg)"')}</a></article>`}).join("")+'</div>'}
+f.addEventListener("change",e=>{if(e.target.name==="wf-ki"&&e.target.value!=="keine"){store.set("kiw-ki",e.target.value)}show()});
+show();
+}
 }
 
 /* ---------- Wer macht was? Eintragliste der Praxisteile ----------
