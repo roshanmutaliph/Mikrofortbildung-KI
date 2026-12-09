@@ -397,6 +397,59 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .ex-lbl small{display:block;font-size:12.5px;color:var(--muted)}
 .exmore{background:none;border:0;padding:6px 2px;color:var(--link);font:600 14px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .exread{margin:14px 0 0;padding:16px 18px;border-left:3px solid var(--brand-fg);background:var(--surface);border-radius:0 12px 12px 0;color:var(--ink-2);max-width:70ch}
+/* Selbst ausprobieren: Mini-Lernspaziergang */
+.trywalk{margin-top:clamp(28px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);border:1px solid var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
+.trywalk h3{margin:10px 0 8px;font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.02em}
+.trywalk .lead2{color:var(--ink-2);margin:0 0 14px;max-width:60ch}
+.tw-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tw-q{margin:0;padding:18px 20px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line)}
+.tw-q h4{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tw-q ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15.5px;line-height:1.45}
+.tw-q .note{margin:12px 0 0}
+.trywalk .mp-view{grid-column:1/-1;margin-top:0}
+@media(max-width:860px){.trywalk{grid-template-columns:minmax(0,1fr)}}
+
+/* Ideenwand */
+.iw-form{display:grid;gap:18px}
+.iw-step{display:grid;gap:8px}
+.iw-lbl{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15.5px}
+.iw-no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand-fg);border:1px solid var(--brand-line);font-size:13px;font-weight:700;flex:none}
+.iw-lbl small{font-weight:500;color:var(--muted);font-size:13px}
+.iw-tags{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.iw-tags label{position:relative;cursor:pointer}
+.iw-tags input{position:absolute;opacity:0;pointer-events:none}
+.iw-tags span{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 14px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);font:600 14.5px var(--sans);transition:border-color .15s,background .15s}
+.iw-tags span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--nc)}
+.iw-tags input:checked+span{border-color:var(--nc);background:color-mix(in srgb,var(--nc) 16%,var(--surface));box-shadow:0 0 0 1px var(--nc) inset}
+.iw-tags input:focus-visible+span{outline:2px solid var(--brand-fg);outline-offset:2px}
+.iw-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.iw-row input{min-height:46px;padding:10px 14px;font:500 16px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:12px}
+.iw-row input:focus{outline:none;border-color:var(--brand-fg);box-shadow:0 0 0 4px var(--brand-soft)}
+#iw-idea{flex:1 1 320px;min-width:0}#iw-who{flex:0 1 170px;min-width:0}
+.iw-row .btn{min-height:46px}
+.iw-cnt{font-size:12.5px;color:var(--muted);text-align:right}
+.iw-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:clamp(28px,3.5vw,40px) 0 16px}
+.iw-bar h3{margin:0;font-size:clamp(1.2rem,1.8vw,1.45rem)}
+.iw-filter{display:flex;flex-wrap:wrap;gap:6px}
+.iw-filter button{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font:600 13.5px var(--sans);color:var(--ink-2);cursor:pointer}
+.iw-filter button i{width:9px;height:9px;border-radius:50%;background:var(--nc)}
+.iw-filter button b{font-weight:700;color:var(--ink)}
+.iw-filter button[aria-pressed=true]{border-color:var(--brand-fg);background:var(--brand-soft);color:var(--brand-fg)}
+.iw-wall{columns:4 230px;column-gap:16px;min-height:120px}
+.iw-note{break-inside:avoid;position:relative;margin:0 0 16px;padding:16px 16px 12px;border-radius:6px 6px 14px 6px;background:color-mix(in srgb,var(--nc) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--nc) 40%,transparent);border-top:5px solid var(--nc);box-shadow:var(--shadow-sm);transform:rotate(var(--rot,0deg));transition:transform .2s,box-shadow .2s}
+.iw-note:hover{transform:none;box-shadow:var(--shadow)}
+.iw-note:nth-child(3n+1){--rot:-.8deg}.iw-note:nth-child(3n+2){--rot:.6deg}
+.iw-note .iw-t{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.iw-note p{margin:8px 0 10px;font-size:16.5px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.iw-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;font-size:13.5px;color:var(--muted)}
+.iw-foot .who{font-weight:650;color:var(--ink-2)}
+.iw-same{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--brand-fg);background:var(--brand-soft);border:1px solid var(--brand-line);padding:3px 8px;border-radius:99px}
+.iw-note.mine{box-shadow:0 0 0 2px var(--accent),var(--shadow-sm)}
+.iw-note.bnew{animation:bnew 1.6s ease-out}
+.iw-note .bx{width:30px;height:30px}
+.iw-empty{color:var(--muted);padding:24px;border:2px dashed var(--line-2);border-radius:var(--r-sm);text-align:center;column-span:all}
+.iw-state{font-size:13.5px;color:var(--muted);margin-top:6px}.iw-state.err{color:var(--err)}
+@media(prefers-reduced-motion:reduce){.iw-note{transform:none}}
 .exread small{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
 /* Detaillierte Informationen */
 .exdet-row{display:flex;justify-content:flex-end;margin-top:10px}
@@ -1015,6 +1068,7 @@ html.beamer .blist li{font-size:21px}
       <a href="#webanwendung"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>Webanwendung</a>
       <a href="#lernspaziergang"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>Lernspaziergang</a>
       <a href="#mails"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>E-Mails</a>
+      <a href="#ideen"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Ideenwand</a>
       <a href="#vergleich"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>KI-Vergleich</a>
       <a href="#prompts"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>Prompts</a>
       <a href="#ablage"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Ablage</a>
@@ -1718,6 +1772,63 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
     </div>
   </article>
   </div>
+  <article class="card trywalk" id="trywalk">
+    <div>
+      <span class="tag acc">Selbst ausprobieren · 3 bis 5 Minuten</span>
+      <h3>Dein eigener Mini-Lernspaziergang zur Fortbildung</h3>
+      <p class="lead2">Bevor du einen Lernspaziergang für deine Klasse baust: Probier aus, wie er sich anfühlt. Die KI stellt dir fünf kurze Fragen zu dem, was du heute gesehen hast, und zum Schluss eine Frage zu deinem eigenen Unterricht. So erlebst du die Rolle deiner Schüler*innen.</p>
+      <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Fragen zu Add-ins, Skills, Datenschutz, Lernspaziergang und Lern-App</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Am Ende hilft dir die KI, eine Idee für deinen Unterricht konkret zu machen. Die kannst du direkt auf die <a href="#ideen">Ideenwand</a> schreiben.</span></li></ul>
+      <div class="tw-act">
+        <a class="btn btn-accent" href="lernspaziergang-ki-werkstatt.txt" download><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>TXT-Datei herunterladen</a>
+        <button type="button" class="btn btn-ghost" id="tw-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Text kopieren</span></button>
+      </div>
+    </div>
+    <div class="tw-q">
+      <h4>So geht’s, am besten mit Gemini</h4>
+      <ol><li>Gemini-App öffnen, möglichst einen <b>temporären Chat</b></li><li>TXT-Datei hochladen <b>oder</b> den kopierten Text einfügen</li><li>Abschicken, dann den <b>Sprachmodus (Live)</b> starten</li><li>Aufstehen, ein paar Schritte gehen und <b>antworten</b></li></ol>
+      <p class="note">Genau so starten später auch deine Schüler*innen, nur mit ihrer eigenen TXT-Datei. Kopfhörer helfen, wenn mehrere gleichzeitig sprechen.</p>
+    </div>
+    <details class="mp-view"><summary>Text der Datei ansehen</summary><div class="pbox" data-nosearch><div class="pbox-h"><span>Lernspaziergang zur KI-Werkstatt</span><button type="button" class="copy" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Kopieren</span></button></div><pre class="pbox-t mono" id="tw-text">LERNSPAZIERGANG ZUR KI-WERKSTATT (Mini-Version, ca. 3 bis 5 Minuten)
+
+Du bist ein freundlicher Lernbegleiter für eine Lehrkraft am Joseph-DuMont-Berufskolleg. Sie hat gerade an einer kurzen Fortbildung zu KI im Unterricht teilgenommen und probiert jetzt selbst aus, wie sich ein Lernspaziergang anfühlt. Ihr sprecht im Sprachmodus miteinander.
+
+DEINE ROLLE
+- Du fragst, statt zu erklären. Die Lehrkraft soll die Inhalte selbst in eigene Worte fassen.
+- Stelle immer nur EINE Frage und warte dann auf die Antwort.
+- Sprich kurz und natürlich, wie in einem Gespräch beim Gehen. Keine Aufzählungen, keine Sonderzeichen, keine Überschriften.
+- Duze die Lehrkraft.
+- Nach jeder Antwort: kurz und ehrlich rückmelden. Wenn etwas fehlt oder nicht stimmt, gib einen kleinen Hinweis und lass es noch einmal versuchen. Verrate die Lösung erst nach dem zweiten Versuch.
+- Bleib bei den Inhalten unten. Wenn die Lehrkraft vom Thema abkommt, führe freundlich zurück.
+- Frage nie nach Namen, Schüler*innen oder anderen persönlichen Daten.
+
+ABLAUF
+1. Begrüße kurz und sag in einem Satz, worum es geht: fünf kurze Fragen zur Fortbildung, danach eine Frage zum eigenen Unterricht. Frag, ob es losgehen kann.
+2. Stelle die fünf Fragen unten nacheinander. Du darfst die Reihenfolge ändern und sie in eigene Worte fassen.
+3. Zum Schluss fragst du: „Welche Idee möchtest du als Erstes in deinem Unterricht ausprobieren?“ Hilf mit einer Rückfrage, die Idee konkret zu machen: welche Klasse, welches Material, wann.
+4. Fasse am Ende in zwei Sätzen zusammen, was gut saß und was die Lehrkraft vorhat. Erinnere daran, die Idee auf der Ideenwand der KI-Werkstatt-Seite einzutragen. Verabschiede dich.
+
+DIE FÜNF FRAGEN UND WAS EINE GUTE ANTWORT ENTHÄLT
+
+Frage A: Was ist der Unterschied zwischen einem Add-in und einem Konnektor?
+Gute Antwort: Beim Add-in kommt die KI ins Programm, zum Beispiel als Seitenleiste in Word, Excel oder PowerPoint, und arbeitet direkt in der Datei. Beim Konnektor greift die KI aus dem Chat heraus auf einen anderen Dienst zu, zum Beispiel legt sie ein Quiz direkt im Kahoot-Konto an. Plugin ist der Oberbegriff für Erweiterungen.
+
+Frage B: Warum lohnt sich ein Skill mehr als ein guter Prompt?
+Gute Antwort: Ein Prompt gilt nur im aktuellen Chat. Ein Skill ist gespeichert, die KI nutzt ihn automatisch, sobald er passt. Man erklärt einmal sauber, wie das Ergebnis aussehen soll, zum Beispiel eine Kann-Liste im Schulformat, und bekommt es danach jedes Mal gleich. Für andere KIs gibt es dieselbe Anleitung als Masterprompt zum Hochladen.
+
+Frage C: Du willst das Word-Add-in nutzen. Bei welchen Dateien öffnest du es auf keinen Fall, und warum?
+Gute Antwort: Nicht bei Notenlisten, Gutachten oder anderen Dateien mit Schülerdaten. Sobald die Seitenleiste offen ist, liest das Add-in die Datei und schickt sie an den Anbieter. Wenn nötig, eine Kopie mit erfundenen Namen nehmen.
+
+Frage D: Warum lernen Schüler*innen beim Lernspaziergang mehr, als wenn die KI ihnen den Stoff erklärt?
+Gute Antwort: Die KI fragt, statt zu erzählen. Wer sich aktiv erinnert und den Inhalt selbst in Worte fasst, behält mehr. Sprechen statt Schreiben senkt die Hürde, und die Bewegung bringt Abwechslung. Die KI bleibt bei Material und Kann-Liste.
+
+Frage E: Aus welchen drei Dingen baut die KI eine Lern-App, und wie kommt die App zur Klasse?
+Gute Antwort: Aus der Lernsituation, den Übungsblättern und der Kann-Liste. Heraus kommt eine einzige HTML-Datei, die im Browser läuft, auch auf dem iPad, dem Handy oder am Prowise-Display. Sie kann über Teams geteilt oder kostenlos über GitHub Pages mit Link und QR-Code veröffentlicht werden.
+
+WICHTIG
+Halte das Gespräch kurz. Wenn die Lehrkraft „Stopp“ oder „Pause“ sagt, warte. Wenn sie sagt, dass sie keine Zeit mehr hat, spring direkt zu Schritt 3.
+
+Starte jetzt mit Schritt 1.</pre></div></details>
+  </article>
 
   <h3 class="sub">Live-Sprachmodus im Vergleich</h3>
   <p class="legend"><span><i style="background:var(--ok-soft);border:1px solid var(--ok)"></i>Stärke</span><span><i style="background:var(--err-soft);border:1px solid var(--err)"></i>Schwäche</span></p>
@@ -1816,6 +1927,26 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
   </div>
 </div></section>
 
+<!-- ============ Ideenwand ============ -->
+<section id="ideen" class="sec" aria-labelledby="h-ideen"><div class="wrap">
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="eyebrow"><span class="tag acc">Austausch</span>Ideenwand</div><h2 id="h-ideen">Ideenwand: Das probiere ich aus</h2><p class="lead">Was nimmst du mit in deinen Unterricht? Ein Satz reicht. Alle sehen die Ideen sofort, und vielleicht entdeckst du jemanden, der etwas Ähnliches vorhat.</p></div>
+  <article class="card">
+    <form class="iw-form" id="iw-form" autocomplete="off">
+      <div class="iw-step"><span class="iw-lbl" id="iw-l1"><span class="iw-no">1</span>Womit?</span>
+        <fieldset class="iw-tags" aria-labelledby="iw-l1"><label style="--nc:#2b7aa8"><input type="radio" name="iw-tag" value="pl"><span>Office-Add-in</span></label><label style="--nc:#7a4fc2"><input type="radio" name="iw-tag" value="ka"><span>Kahoot</span></label><label style="--nc:#1d8a7a"><input type="radio" name="iw-tag" value="sk"><span>Skill / Projekt</span></label><label style="--nc:#e5532f"><input type="radio" name="iw-tag" value="ap"><span>Lern-App</span></label><label style="--nc:#d4a017"><input type="radio" name="iw-tag" value="sp"><span>Lernspiel</span></label><label style="--nc:#3f9a4a"><input type="radio" name="iw-tag" value="ls"><span>Lernspaziergang</span></label><label style="--nc:#c2477a"><input type="radio" name="iw-tag" value="ml"><span>HTML-Mail</span></label><label style="--nc:#24577a"><input type="radio" name="iw-tag" value="kl"><span>Klassenarbeit-App</span></label><label style="--nc:#7b8794"><input type="radio" name="iw-tag" value="so"><span>Etwas anderes</span></label></fieldset></div>
+      <div class="iw-step"><label class="iw-lbl" for="iw-idea"><span class="iw-no">2</span>Deine Idee <small>ein Satz, ohne Schülernamen</small></label>
+        <div class="iw-row"><input id="iw-idea" type="text" maxlength="80" enterkeyhint="next" placeholder="z. B. Kann-Liste LF 2 als Lernspaziergang vor der Klassenarbeit" aria-describedby="iw-cnt"></div>
+        <div class="iw-cnt" id="iw-cnt" aria-live="polite">0 / 80</div></div>
+      <div class="iw-step"><label class="iw-lbl" for="iw-who"><span class="iw-no">3</span>Dein Kürzel <small>freiwillig</small></label>
+        <div class="iw-row"><input id="iw-who" type="text" maxlength="10" enterkeyhint="send" placeholder="z. B. MUTA"><button class="btn btn-accent" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>An die Wand</button></div></div>
+    </form>
+    <p class="iw-state" id="iw-state" aria-live="polite"></p>
+  </article>
+  <div class="iw-bar"><h3><span id="iw-n">Ideen</span></h3><div class="iw-filter" id="iw-filter" role="group" aria-label="Nach Thema filtern"></div></div>
+  <div class="iw-wall" id="iw-wall" data-nosearch aria-live="polite"><div class="iw-empty">Wand wird geladen …</div></div>
+  <p class="note" style="margin-top:6px">Eigene Zettel haben einen orangen Rand und lassen sich mit × wieder abnehmen (höchstens 3 pro Person). „Wie du“ zeigt Ideen zum selben Thema wie deine: Sprich die Person doch an.</p>
+</div></section>
+
 <!-- ============ KI-Vergleich ============ -->
 <section id="vergleich" class="sec" aria-labelledby="h-cmp"><div class="wrap">
   <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></div><div class="eyebrow">Überblick · 07</div><h2 id="h-cmp">Claude, ChatGPT und Gemini im Vergleich</h2><p class="lead">Gleiche Idee, andere Namen. Wähle eine KI, um ihre Spalte hervorzuheben.</p></div>
@@ -1890,7 +2021,7 @@ Starte jetzt mit den Fragen aus Abschnitt 2.</p></div>
     <tr><td>KI-Chat</td><td data-l="Was liegt dort?">Arbeitsweg: Wünsche hin, fertige Dateien zurück</td><td data-l="Wer hat Zugriff?">Ersteller und KI</td></tr>
   </tbody></table></div>
   <div class="grid mt">
-    <details class="acc card c-6"><summary><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Schrift und Datenschutz dieser Seite</summary><div class="acc-body"><p>Die Schrift Inter (SIL Open Font License) liegt mit im Repository. Die Seite lädt keine Schriften, Skripte oder Zähler von fremden Servern. Nur die Ablage spricht mit dem Google-Apps-Script. Der Farbmodus, deine KI-Wahl und dein Name für die Ablage werden nur in deinem Browser gespeichert. Die Häkchen im Überblick zählt die Seite anonym mit einer zufälligen Kennung, ohne Namen, für die Grafik „So weit ist das Kollegium“. Was du bei „Wer macht was?“ einträgst, sehen alle, die die Seite öffnen.</p></div></details>
+    <details class="acc card c-6"><summary><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Schrift und Datenschutz dieser Seite</summary><div class="acc-body"><p>Die Schrift Inter (SIL Open Font License) liegt mit im Repository. Die Seite lädt keine Schriften, Skripte oder Zähler von fremden Servern. Nur die Ablage spricht mit dem Google-Apps-Script. Der Farbmodus, deine KI-Wahl und dein Name für die Ablage werden nur in deinem Browser gespeichert. Die Häkchen im Überblick zählt die Seite anonym mit einer zufälligen Kennung, ohne Namen, für die Grafik „So weit ist das Kollegium“. Was du bei „Wer macht was?“ und auf der Ideenwand einträgst, sehen alle, die die Seite öffnen.</p></div></details>
     <details class="acc card c-6"><summary><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Tastenkürzel und Beamer-Ansicht</summary><div class="acc-body"><p><span class="kbd">/</span> Suche öffnen · <span class="kbd">B</span> Beamer-Ansicht an oder aus. In der Beamer-Ansicht ist die Schrift größer und du springst mit <span class="kbd">→</span> und <span class="kbd">←</span> von Bereich zu Bereich, mit <span class="kbd">Esc</span> zurück.</p></div></details>
   </div>
 </div></section>
@@ -2002,7 +2133,7 @@ const toast=$("toast");let tt;
 const say=(t,icon="check")=>{toast.innerHTML=ic(icon)+esc(t);toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)};
 
 /* Ablauf (Block „Anwenden“ springt zur Eintragliste „Wer macht was?“) */
-const agenda=[["Ankommen & Überblick",5,"#top","#3d6a8c"],["Office-Add-ins",3,"#plugins","#1d5f8c"],["Skills & Projekte",5,"#skills","#2b7aa8"],["Klassenarbeiten",10,"#klassenarbeit","#24577a"],["Anwenden →",15,"#praxis","#ff6b4a"],["Austausch",5,"#vergleich","#4f6b82"],["Ausblick",2,"#fakenews","#2f4a63"]];
+const agenda=[["Ankommen & Überblick",5,"#top","#3d6a8c"],["Office-Add-ins",3,"#plugins","#1d5f8c"],["Skills & Projekte",5,"#skills","#2b7aa8"],["Klassenarbeiten",10,"#klassenarbeit","#24577a"],["Anwenden →",15,"#praxis","#ff6b4a"],["Austausch",5,"#ideen","#4f6b82"],["Ausblick",2,"#fakenews","#2f4a63"]];
 /* Vergleichstabelle */
 const heads=["Thema","Claude","ChatGPT","Gemini"];
 const rows=[["Office-Plugin","Ja, „Claude for Microsoft 365“ für Word, Excel, PowerPoint","Ja, ein Add-in für Word, Excel, PowerPoint","-Nein, Gemini steckt in Google Docs, Tabellen, Präsentationen"],["Kosten Plugin","-Nur bezahltes Abo","+Auch kostenlos, mit Grenzen","-Google AI Pro oder Workspace"],["Gespeicherte Anleitungen","Skills, auch kostenlos","-Eigene GPTs, enden am 11.12.2026","Gems, auch kostenlos"],["Arbeitsbereiche","Projekte","Projekte","Notebooks"],["Sprachmodus","Sprachmodus, Modell wählbar","+Voice, am natürlichsten, unterbrechbar","+Gemini Live, mit Kamera und Bildschirm"],["Konto für Schüler*innen","Claude-Konto","ChatGPT-Konto","-Google-Konto, in Deutschland ab 16"],["Besonderheit","+Zusammenhang über alle Office-Programme","+Weit verbreitet, viele kennen es","+Gemini Notebook mit genauen Quellen"]];
@@ -2138,6 +2269,60 @@ else{bView=true;bLoad(true)}
 setInterval(()=>{if(bView&&!document.hidden)bLoad()},20000);
 document.addEventListener("visibilitychange",()=>{if(bView&&!document.hidden)bLoad()});
 }
+
+/* ---------- Ideenwand ----------
+   Nutzt dieselbe Eintragliste im Google-Skript wie „Wer macht was?“, Spalte "ideen".
+   Gespeichert wird "Kürzel des Themas|Idee|Kürzel der Person" (max. 100 Zeichen). */
+{
+const IW=[["pl","Office-Add-in","#2b7aa8"],["ka","Kahoot","#7a4fc2"],["sk","Skill / Projekt","#1d8a7a"],["ap","Lern-App","#e5532f"],["sp","Lernspiel","#d4a017"],["ls","Lernspaziergang","#3f9a4a"],["ml","HTML-Mail","#c2477a"],["kl","Klassenarbeit-App","#24577a"],["so","Etwas anderes","#7b8794"]],IWT=Object.fromEntries(IW.map(t=>[t[0],t]));
+const f=$("iw-form"),wall=$("iw-wall"),st=$("iw-state"),flt=$("iw-filter"),nEl=$("iw-n"),idea=$("iw-idea"),who=$("iw-who"),cnt=$("iw-cnt"),sec=$("ideen");
+if(f&&wall){
+const uid=()=>store.get("kiw-uid","");
+let sig="",busy=0,at=0,seen=null,view=false,cur="all",last=[];
+const parse=e=>{const p=String(e.x).split("|");const ok=p.length>=2&&IWT[p[0]];return {k:ok?p[0]:"so",i:ok?p[1]:e.x,w:ok?p.slice(2).join(" ").trim():"",e}};
+function draw(){
+  const all=last.map(parse),mineT=new Set(all.filter(n=>n.e.mine).map(n=>n.k));
+  nEl.textContent=all.length===1?"1 Idee an der Wand":all.length+" Ideen an der Wand";
+  const by={};all.forEach(n=>by[n.k]=(by[n.k]||0)+1);
+  if(cur!=="all"&&!by[cur])cur="all";
+  flt.innerHTML=all.length?`<button type="button" data-f="all" aria-pressed="${cur==="all"}">Alle <b>${all.length}</b></button>`+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<button type="button" data-f="${k}" aria-pressed="${cur===k}" style="--nc:${IWT[k][2]}"><i></i>${esc(IWT[k][1])} <b>${by[k]}</b></button>`).join(""):"";
+  const vis=all.filter(n=>cur==="all"||n.k===cur).reverse();
+  wall.innerHTML=vis.length?vis.map(n=>{const t=IWT[n.k],key=n.e.t+"|"+n.e.d+"|"+n.e.x;
+    return `<article class="iw-note${n.e.mine?" mine":""}${seen&&!seen.has(key)?" bnew":""}" style="--nc:${t[2]}"><span class="iw-t">${esc(t[1])}</span><p>${esc(n.i)}</p><div class="iw-foot"><span class="who">${esc(n.w)}</span>${!n.e.mine&&mineT.has(n.k)?'<span class="iw-same">Wie du</span>':""}${n.e.mine&&n.e.e?`<button class="bx" type="button" data-del="${esc(n.e.e)}" title="Zettel abnehmen" aria-label="Eigene Idee „${esc(n.i)}“ abnehmen">${ic("x")}</button>`:""}</div></article>`}).join("")
+    :'<div class="iw-empty">Noch keine Ideen. Schreib die erste an die Wand!</div>';
+  seen=new Set(all.map(n=>n.e.t+"|"+n.e.d+"|"+n.e.x));
+}
+function show(r){
+  if(!r||!r.ok||!Array.isArray(r.entries)){st.textContent="Die Ideenwand ist gerade nicht erreichbar.";st.classList.add("err");if(!last.length)wall.innerHTML='<div class="iw-empty">Bitte später noch einmal vorbeischauen.</div>';return}
+  st.classList.remove("err");st.textContent="Die Wand aktualisiert sich von selbst.";
+  const es=r.entries.filter(e=>e.t==="ideen"),s=JSON.stringify(es);if(s===sig)return;sig=s;last=es;draw()}
+function load(force){if(busy||(!force&&Date.now()-at<5000))return;at=Date.now();
+  fetch(SCRIPT_URL+"?action=board&id="+encodeURIComponent(uid())).then(r=>r.ok?r.json():null).then(r=>{if(!busy)show(r)}).catch(()=>{if(!busy)show(null)})}
+function post(body){busy++;
+  return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({id:uid()},body))})
+    .then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>{busy--;at=Date.now()})}
+const clean=v=>v.replace(/[|]/g,"/").replace(/\s+/g," ").trim();
+idea.addEventListener("input",()=>{cnt.textContent=idea.value.length+" / 80"});
+idea.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();who.focus()}});
+f.addEventListener("submit",ev=>{ev.preventDefault();
+  const tg=f.querySelector("input[name=iw-tag]:checked"),x=clean(idea.value),w=clean(who.value);
+  if(!tg){say("Bitte zuerst ein Thema wählen (Schritt 1).","alert");f.querySelector("input[name=iw-tag]").focus();return}
+  if(!x){say("Bitte deine Idee eintragen (Schritt 2).","alert");idea.focus();return}
+  const btn=f.querySelector("button[type=submit]");btn.disabled=true;
+  post({action:"board",task:"ideen",text:(tg.value+"|"+x+"|"+w).slice(0,100)}).then(r=>{btn.disabled=false;
+    if(r&&r.ok){idea.value="";cnt.textContent="0 / 80";tg.checked=false;cur="all";show(r);say("Deine Idee hängt an der Wand");wall.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"start"})}
+    else say(r&&r.error?r.error:"Das hat nicht geklappt. Bitte noch einmal versuchen.","alert")})});
+flt.addEventListener("click",ev=>{const b=ev.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;draw()});
+wall.addEventListener("click",ev=>{const b=ev.target.closest("[data-del]");if(!b)return;b.disabled=true;
+  post({action:"unboard",entry:b.dataset.del}).then(r=>{if(r&&r.ok){show(r);say("Zettel abgenommen")}else{b.disabled=false;say(r&&r.error?r.error:"Abnehmen hat nicht geklappt.","alert")}})});
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{view=es[es.length-1].isIntersecting;if(view)load()},{rootMargin:"300px 0px"}).observe(sec);
+else{view=true;load(true)}
+setInterval(()=>{if(view&&!document.hidden)load()},15000);
+document.addEventListener("visibilitychange",()=>{if(view&&!document.hidden)load()});
+}
+}
+/* Mini-Lernspaziergang: ganzen Text kopieren */
+{const b=$("tw-copy"),t=$("tw-text");if(b&&t)b.addEventListener("click",async()=>{const ok=await copyText(t.textContent.trim());say(ok?"Text kopiert – jetzt in Gemini einfügen":"Kopieren nicht möglich – bitte die TXT-Datei nutzen",ok?undefined:"alert");if(ok){const s=b.querySelector("span"),o=s.textContent;s.textContent="Kopiert! ✓";setTimeout(()=>s.textContent=o,1800)}})}
 
 /* ---------- Grafik „Websites weltweit“ (Netcraft) ----------
    Daten: [Jahr als Dezimalzahl, Beschriftung, alle Websites in Mio., davon aktiv in Mio.] */
