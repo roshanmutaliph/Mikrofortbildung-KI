@@ -3021,11 +3021,15 @@ function api1(p,ms){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(
   return fetch(LIVE_URL+"?"+new URLSearchParams(Object.assign({n:Date.now().toString(36)},p)),{signal:ctl.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(to))}
 async function api(p,ms=7000,tries=1){for(let i=0;i<tries;i++){const r=await api1(p,ms);if(r)return r}return null}
 
-/* Moderation: ?live=<Code> merkt sich den Code in diesem Browser */
-let key=st.get("kiw-live-key","");
+/* Moderation: ?live=<Code> merkt sich den Code in diesem Browser.
+   Die Live-Steuerung erscheint aber NUR über den Moderationslink (…/?moderation).
+   Der normale Teilnehmerlink (ohne Zusatz) zeigt immer nur die Teilnehmer-Ansicht –
+   auch in einem Browser, in dem der Code gespeichert ist. */
 const qp=new URLSearchParams(location.search);
-if(qp.has("live")){key=qp.get("live")||"";qp.delete("live");
-  history.replaceState(null,"",location.pathname+(qp.toString()?"?"+qp:"")+location.hash)}
+let key="";
+if(qp.has("live")){key=qp.get("live")||"";qp.delete("live");qp.set("moderation","");
+  history.replaceState(null,"",location.pathname+"?"+qp.toString().replace(/=(&|$)/g,"$1")+location.hash)}
+else if(qp.has("moderation"))key=st.get("kiw-live-key","");
 let mod=false;
 
 /* Zustand */
@@ -3115,7 +3119,7 @@ function buildMod(){
   $("lv-mall").addEventListener("click",()=>{helpList=[];drawMod();api({a:"done",key,id:"all"},7000,3)});
   $("lv-hl").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;
     helpList=helpList.filter(h=>h.id!==b.dataset.id);drawMod();api({a:"done",key,id:b.dataset.id},7000,3)});
-  $("lv-mout").addEventListener("click",()=>{st.del("kiw-live-key");st.del("kiw-live-mini");location.reload()});
+  $("lv-mout").addEventListener("click",()=>{st.del("kiw-live-key");st.del("kiw-live-mini");location.href=location.pathname+location.hash});
 }
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/60000));return m<1?"gerade eben":"seit "+m+" Min."};
 function drawMod(){if(!modBox)return;
@@ -3150,10 +3154,10 @@ function start(){if(mod)buildMod();drawHelp();poll()}
 let tries=0;
 function checkKey(){api({a:"check",key},8000,3).then(r=>{
   if(r&&r.mod){mod=true;st.set("kiw-live-key",key);say("Moderation aktiv – unten links startest du Live");start()}
-  else if(r){say("Moderations-Code stimmt nicht");st.del("kiw-live-key");key="";start()}
+  else if(r){say(key?"Moderations-Code stimmt nicht":"Kein Moderations-Code in diesem Browser");st.del("kiw-live-key");key="";start()}
   else if(++tries<4){st.set("kiw-live-key",key);setTimeout(checkKey,4000)}
   else start()})}
-if(key)checkKey();else start();
+if(key)checkKey();else{if(qp.has("moderation"))say("Kein Moderations-Code in diesem Browser – einmal mit ?live=<Code> öffnen");start()}
 })();
 </script>
 
