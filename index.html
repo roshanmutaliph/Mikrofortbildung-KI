@@ -410,6 +410,9 @@ code,.kbdtxt{font:600 .92em var(--mono);background:var(--surface-2);border:1px s
 .trywalk{margin-top:clamp(28px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);border:1px solid var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
 .trywalk h3{margin:10px 0 8px;font-size:clamp(1.3rem,2vw,1.6rem);letter-spacing:-.02em}
 .trywalk .lead2{color:var(--ink-2);margin:0 0 14px;max-width:60ch}
+.lzp-demo{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a2342;box-shadow:var(--shadow-sm)}
+.lzp-demo iframe{display:block;width:100%;height:640px;border:0}
+@media (max-width:700px){.lzp-demo iframe{height:720px}}
 .tw-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .tw-q{margin:0;padding:18px 20px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line)}
 .tw-q h4{margin:0 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -1896,8 +1899,8 @@ Starte jetzt mit Schritt 1.</pre></div></details>
     <article class="card c-7">
       <span class="tag acc">Aus meiner Klasse</span><h3 style="margin-top:10px">Das Problem: In der Lernzeit sind plötzlich alle draußen</h3>
       <p>In freien Lernzeiten verschwinden schnell viele Schüler*innen auf den Flur, und keiner weiß, wer wo ist und was gerade gearbeitet wird. Der Lernzeit-Pass läuft am Prowise-Display oder auf einem Gerät an der Tür. Wer draußen arbeiten will, meldet sich dort ab, wie mit einem Abmeldebuch oder Toilettenpass, nur mit Ziel.</p>
-      <a class="sus-shot" href="lernzeit-pass-vorschau.jpg" target="_blank" rel="noopener" title="Vorschau groß öffnen" style="display:block;margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line)"><img src="lernzeit-pass-vorschau.jpg" width="1400" height="660" loading="lazy" alt="Lernzeit-Pass am Display: zwei Teams sind draußen, je mit Ort, Ziel und Countdown, darunter die Warteliste" style="display:block;width:100%;height:auto"></a>
-      <p class="note" style="margin-top:10px">Ansicht an der Tür: Teams mit Ort, Ziel und Countdown, darunter die Warteliste (Fantasienamen).</p>
+      <div class="lzp-demo"><iframe src="lernzeit-pass-demo.html" title="Lernzeit-Pass zum Ausprobieren mit Fantasienamen" loading="lazy"></iframe></div>
+      <p class="note" style="margin-top:10px">Probier es direkt hier aus: „Raus zum Arbeiten“ antippen, Team wählen, Ort und Ziel festlegen. Kachel antippen = zurückmelden. Lehrkraft-PIN: 1234. Die Demo merkt sich nichts dauerhaft. <a href="lernzeit-pass-demo.html" target="_blank" rel="noopener">Im Vollbild öffnen</a></p>
     </article>
     <article class="card c-5"><h3>Was der Lernzeit-Pass regelt</h3>
       <ul class="checks"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Höchstens 5 gleichzeitig</b> draußen, danach Warteliste in fester Reihenfolge</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>30 Minuten</b> mit Countdown, orange ab 5 Minuten, rot bei Überziehen</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Nur im Team</b> (mind. 2): Draußen ist für Austausch da, Einzelarbeit bleibt im Raum</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Ort und Ziel</b> vorher festlegen: „Wenn wir zurückkommen, haben wir …“</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Rückmeldung</b> an der Tür: Ziel erreicht, teilweise oder nicht</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>QR-Code</b> holt den Countdown samt Ziel aufs Handy</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Lehrkraft-Bereich</b> mit PIN: Tagesliste, Übersicht pro Person, Export für Excel</span></li></ul>
@@ -1910,9 +1913,9 @@ Starte jetzt mit Schritt 1.</pre></div></details>
       <ol class="steps"><li><b>Vorlage herunterladen</b> und im Browser öffnen, am besten am Prowise-Display oder einem Tablet an der Tür</li><li>Beim ersten Start öffnen sich die Einstellungen: <b>Namensliste einfügen</b> (Vornamen oder Kürzel genügen), Klasse und Orte anpassen</li><li><b>PIN ändern</b> (Start-PIN 1234) und speichern</li><li>Der Klasse kurz zeigen: Namen antippen, Ort wählen, Ziel formulieren, los</li><li>Zurück in der Klasse: Kachel antippen und zurückmelden</li></ol>
       <div class="tw-act">
         <a class="btn btn-accent" href="lernzeit-pass-vorlage.html" download="Lernzeit-Pass_Vorlage.html"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>Vorlage herunterladen (HTML)</a>
-        <a class="btn btn-ghost" href="lernzeit-pass-vorlage.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Jetzt ausprobieren</a>
+        <a class="btn btn-ghost" href="lernzeit-pass-demo.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>Jetzt ausprobieren</a>
       </div>
-      <p class="note" style="margin-top:10px">„Jetzt ausprobieren“ öffnet den Lernzeit-Pass in einem neuen Tab. Was du dort einträgst, bleibt nur in deinem Browser.</p>
+      <p class="note" style="margin-top:10px">„Jetzt ausprobieren“ öffnet die Demo mit Fantasienamen im Vollbild. Die heruntergeladene Vorlage startet dagegen leer, mit deiner eigenen Namensliste.</p>
     </article>
     <article class="card c-5"><h3>Zum Ausprobieren: 15 Fantasienamen</h3>
       <p>Für die Namensliste in den Einstellungen. Kopieren und einfügen, ein Name pro Zeile.</p>
