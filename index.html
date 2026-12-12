@@ -2032,22 +2032,20 @@ Hanna Lyse</p></div>
 
 <!-- ============ Ideenwand ============ -->
 <section id="ideen" class="sec" aria-labelledby="h-ideen"><div class="wrap">
-  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="eyebrow"><span class="tag acc">Austausch</span>Ideenwand</div><h2 id="h-ideen">Ideenwand: Das probiere ich aus</h2><p class="lead">Was nimmst du mit in deinen Unterricht? Ein Satz reicht. Alle sehen die Ideen sofort, und vielleicht entdeckst du jemanden, der etwas Ähnliches vorhat.</p></div>
+  <div class="sec-head"><div class="sec-ic"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div><div class="eyebrow"><span class="tag acc">Austausch</span>Ideenwand</div><h2 id="h-ideen">Ideenwand</h2><p class="lead">Eine Idee, ein Gedanke, eine Frage oder ein Wunsch: Ein Satz reicht. Alle sehen die Zettel sofort.</p></div>
   <article class="card">
     <form class="iw-form" id="iw-form" autocomplete="off">
-      <div class="iw-step"><span class="iw-lbl" id="iw-l1"><span class="iw-no">1</span>Womit?</span>
-        <fieldset class="iw-tags" aria-labelledby="iw-l1"><label style="--nc:#2b7aa8"><input type="radio" name="iw-tag" value="pl"><span>Office-Add-in</span></label><label style="--nc:#7a4fc2"><input type="radio" name="iw-tag" value="ka"><span>Kahoot</span></label><label style="--nc:#1d8a7a"><input type="radio" name="iw-tag" value="sk"><span>Skill / Projekt</span></label><label style="--nc:#e5532f"><input type="radio" name="iw-tag" value="ap"><span>Lern-App</span></label><label style="--nc:#d4a017"><input type="radio" name="iw-tag" value="sp"><span>Lernspiel</span></label><label style="--nc:#3f9a4a"><input type="radio" name="iw-tag" value="ls"><span>Lernspaziergang</span></label><label style="--nc:#c2477a"><input type="radio" name="iw-tag" value="ml"><span>HTML-Mail</span></label><label style="--nc:#24577a"><input type="radio" name="iw-tag" value="kl"><span>Klassenarbeit-App</span></label><label style="--nc:#7b8794"><input type="radio" name="iw-tag" value="so"><span>Etwas anderes</span></label></fieldset></div>
-      <div class="iw-step"><label class="iw-lbl" for="iw-idea"><span class="iw-no">2</span>Deine Idee <small>ein Satz, ohne Schülernamen</small></label>
-        <div class="iw-row"><input id="iw-idea" type="text" maxlength="80" enterkeyhint="next" placeholder="z. B. Kann-Liste LF 2 als Lernspaziergang vor der Klassenarbeit" aria-describedby="iw-cnt"></div>
+      <div class="iw-step"><label class="iw-lbl" for="iw-idea"><span class="iw-no">1</span>Deine Idee <small>ein Satz, ohne Namen von Schüler*innen</small></label>
+        <div class="iw-row"><input id="iw-idea" type="text" maxlength="80" enterkeyhint="next" placeholder="z. B. Das möchte ich als Nächstes ausprobieren …" aria-describedby="iw-cnt"></div>
         <div class="iw-cnt" id="iw-cnt" aria-live="polite">0 / 80</div></div>
-      <div class="iw-step"><label class="iw-lbl" for="iw-who"><span class="iw-no">3</span>Dein Kürzel <small>freiwillig</small></label>
+      <div class="iw-step"><label class="iw-lbl" for="iw-who"><span class="iw-no">2</span>Dein Kürzel <small>freiwillig</small></label>
         <div class="iw-row"><input id="iw-who" type="text" maxlength="10" enterkeyhint="send" placeholder="z. B. MUTA"><button class="btn btn-accent" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>An die Wand</button></div></div>
     </form>
     <p class="iw-state" id="iw-state" aria-live="polite"></p>
   </article>
   <div class="iw-bar"><h3><span id="iw-n">Ideen</span></h3><div class="iw-filter" id="iw-filter" role="group" aria-label="Nach Thema filtern"></div></div>
   <div class="iw-wall" id="iw-wall" data-nosearch aria-live="polite"><div class="iw-empty">Wand wird geladen …</div></div>
-  <p class="note" style="margin-top:6px">Eigene Zettel haben einen orangen Rand und lassen sich mit × wieder abnehmen (höchstens 3 pro Person). „Wie du“ zeigt Ideen zum selben Thema wie deine: Sprich die Person doch an.</p>
+  <p class="note" style="margin-top:6px">Eigene Zettel haben einen orangen Rand und lassen sich mit × wieder abnehmen (höchstens 3 pro Person).</p>
 </div></section>
 
 <!-- ============ KI-Vergleich ============ -->
@@ -2386,21 +2384,21 @@ document.addEventListener("visibilitychange",()=>{if(bView&&!document.hidden)bLo
    Nutzt dieselbe Eintragliste im Google-Skript wie „Wer macht was?“, Spalte "ideen".
    Gespeichert wird "Kürzel des Themas|Idee|Kürzel der Person" (max. 100 Zeichen). */
 {
-const IW=[["pl","Office-Add-in","#2b7aa8"],["ka","Kahoot","#7a4fc2"],["sk","Skill / Projekt","#1d8a7a"],["ap","Lern-App","#e5532f"],["sp","Lernspiel","#d4a017"],["ls","Lernspaziergang","#3f9a4a"],["ml","HTML-Mail","#c2477a"],["kl","Klassenarbeit-App","#24577a"],["so","Etwas anderes","#7b8794"]],IWT=Object.fromEntries(IW.map(t=>[t[0],t]));
+const IW=[["pl","Office-Add-in","#2b7aa8"],["ka","Kahoot","#7a4fc2"],["sk","Skill / Projekt","#1d8a7a"],["ap","Lern-App","#e5532f"],["sp","Lernspiel","#d4a017"],["ls","Lernspaziergang","#3f9a4a"],["ml","HTML-Mail","#c2477a"],["kl","Klassenarbeit-App","#24577a"],["so","Etwas anderes","#7b8794"],["id","Idee","#e5532f"]],IWT=Object.fromEntries(IW.map(t=>[t[0],t]));
 const f=$("iw-form"),wall=$("iw-wall"),st=$("iw-state"),flt=$("iw-filter"),nEl=$("iw-n"),idea=$("iw-idea"),who=$("iw-who"),cnt=$("iw-cnt"),sec=$("ideen");
 if(f&&wall){
 const uid=()=>store.get("kiw-uid","");
 let sig="",busy=0,at=0,seen=null,view=false,cur="all",last=[];
-const parse=e=>{const p=String(e.x).split("|");const ok=p.length>=2&&IWT[p[0]];return {k:ok?p[0]:"so",i:ok?p[1]:e.x,w:ok?p.slice(2).join(" ").trim():"",e}};
+const parse=e=>{const p=String(e.x).split("|");const ok=p.length>=2&&IWT[p[0]];return {k:ok?p[0]:"id",i:ok?p[1]:e.x,w:ok?p.slice(2).join(" ").trim():"",e}};
 function draw(){
   const all=last.map(parse),mineT=new Set(all.filter(n=>n.e.mine).map(n=>n.k));
   nEl.textContent=all.length===1?"1 Idee an der Wand":all.length+" Ideen an der Wand";
   const by={};all.forEach(n=>by[n.k]=(by[n.k]||0)+1);
   if(cur!=="all"&&!by[cur])cur="all";
-  flt.innerHTML=all.length?`<button type="button" data-f="all" aria-pressed="${cur==="all"}">Alle <b>${all.length}</b></button>`+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<button type="button" data-f="${k}" aria-pressed="${cur===k}" style="--nc:${IWT[k][2]}"><i></i>${esc(IWT[k][1])} <b>${by[k]}</b></button>`).join(""):"";
+  flt.innerHTML=Object.keys(by).length>1?`<button type="button" data-f="all" aria-pressed="${cur==="all"}">Alle <b>${all.length}</b></button>`+Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>`<button type="button" data-f="${k}" aria-pressed="${cur===k}" style="--nc:${IWT[k][2]}"><i></i>${esc(IWT[k][1])} <b>${by[k]}</b></button>`).join(""):"";
   const vis=all.filter(n=>cur==="all"||n.k===cur).reverse();
   wall.innerHTML=vis.length?vis.map(n=>{const t=IWT[n.k],key=n.e.t+"|"+n.e.d+"|"+n.e.x;
-    return `<article class="iw-note${n.e.mine?" mine":""}${seen&&!seen.has(key)?" bnew":""}" style="--nc:${t[2]}"><span class="iw-t">${esc(t[1])}</span><p>${esc(n.i)}</p><div class="iw-foot"><span class="who">${esc(n.w)}</span>${!n.e.mine&&mineT.has(n.k)?'<span class="iw-same">Wie du</span>':""}${n.e.mine&&n.e.e?`<button class="bx" type="button" data-del="${esc(n.e.e)}" title="Zettel abnehmen" aria-label="Eigene Idee „${esc(n.i)}“ abnehmen">${ic("x")}</button>`:""}</div></article>`}).join("")
+    return `<article class="iw-note${n.e.mine?" mine":""}${seen&&!seen.has(key)?" bnew":""}" style="--nc:${t[2]}"><span class="iw-t">${esc(t[1])}</span><p>${esc(n.i)}</p><div class="iw-foot"><span class="who">${esc(n.w)}</span>${n.e.mine&&n.e.e?`<button class="bx" type="button" data-del="${esc(n.e.e)}" title="Zettel abnehmen" aria-label="Eigene Idee „${esc(n.i)}“ abnehmen">${ic("x")}</button>`:""}</div></article>`}).join("")
     :'<div class="iw-empty">Noch keine Ideen. Schreib die erste an die Wand!</div>';
   seen=new Set(all.map(n=>n.e.t+"|"+n.e.d+"|"+n.e.x));
 }
@@ -2417,12 +2415,11 @@ const clean=v=>v.replace(/[|]/g,"/").replace(/\s+/g," ").trim();
 idea.addEventListener("input",()=>{cnt.textContent=idea.value.length+" / 80"});
 idea.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();who.focus()}});
 f.addEventListener("submit",ev=>{ev.preventDefault();
-  const tg=f.querySelector("input[name=iw-tag]:checked"),x=clean(idea.value),w=clean(who.value);
-  if(!tg){say("Bitte zuerst ein Thema wählen (Schritt 1).","alert");f.querySelector("input[name=iw-tag]").focus();return}
-  if(!x){say("Bitte deine Idee eintragen (Schritt 2).","alert");idea.focus();return}
+  const x=clean(idea.value),w=clean(who.value);
+  if(!x){say("Bitte deine Idee eintragen.","alert");idea.focus();return}
   const btn=f.querySelector("button[type=submit]");btn.disabled=true;
-  post({action:"board",task:"ideen",text:(tg.value+"|"+x+"|"+w).slice(0,100)}).then(r=>{btn.disabled=false;
-    if(r&&r.ok){idea.value="";cnt.textContent="0 / 80";tg.checked=false;cur="all";show(r);say("Deine Idee hängt an der Wand");wall.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"start"})}
+  post({action:"board",task:"ideen",text:("id|"+x+"|"+w).slice(0,100)}).then(r=>{btn.disabled=false;
+    if(r&&r.ok){idea.value="";cnt.textContent="0 / 80";cur="all";show(r);say("Deine Idee hängt an der Wand");wall.scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"start"})}
     else say(r&&r.error?r.error:"Das hat nicht geklappt. Bitte noch einmal versuchen.","alert")})});
 flt.addEventListener("click",ev=>{const b=ev.target.closest("[data-f]");if(!b)return;cur=b.dataset.f;draw()});
 wall.addEventListener("click",ev=>{const b=ev.target.closest("[data-del]");if(!b)return;b.disabled=true;
